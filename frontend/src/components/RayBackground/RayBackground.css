@@ -1,0 +1,264 @@
+/* Ray Background Component */
+.ray-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #0a0a0f 0%,
+    #12121a 50%,
+    #0a0a0f 100%
+  );
+}
+
+/* Rayons coniques */
+.ray-background__conic {
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgba(138, 43, 226, 0.08) 20deg,
+    transparent 40deg,
+    rgba(0, 206, 209, 0.06) 80deg,
+    transparent 100deg,
+    rgba(138, 43, 226, 0.08) 140deg,
+    transparent 160deg,
+    rgba(0, 206, 209, 0.06) 200deg,
+    transparent 220deg,
+    rgba(138, 43, 226, 0.08) 260deg,
+    transparent 280deg,
+    rgba(0, 206, 209, 0.06) 320deg,
+    transparent 340deg,
+    rgba(138, 43, 226, 0.08) 360deg
+  );
+  animation: conic-rotate 60s linear infinite;
+}
+
+@keyframes conic-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Rayons linéaires */
+.ray-background__linear {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ray {
+  position: absolute;
+  width: 2px;
+  height: 200vh;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(138, 43, 226, 0.3) 20%,
+    rgba(0, 206, 209, 0.4) 50%,
+    rgba(138, 43, 226, 0.3) 80%,
+    transparent 100%
+  );
+  transform-origin: top center;
+  animation: ray-move 15s ease-in-out infinite;
+  opacity: 0.3;
+}
+
+.ray--1 {
+  left: 10%;
+  animation-delay: 0s;
+  transform: rotate(-15deg);
+}
+
+.ray--2 {
+  left: 25%;
+  animation-delay: -2.5s;
+  transform: rotate(-8deg);
+}
+
+.ray--3 {
+  left: 40%;
+  animation-delay: -5s;
+  transform: rotate(-3deg);
+}
+
+.ray--4 {
+  right: 40%;
+  animation-delay: -7.5s;
+  transform: rotate(3deg);
+}
+
+.ray--5 {
+  right: 25%;
+  animation-delay: -10s;
+  transform: rotate(8deg);
+}
+
+.ray--6 {
+  right: 10%;
+  animation-delay: -12.5s;
+  transform: rotate(15deg);
+}
+
+@keyframes ray-move {
+  0%, 100% {
+    transform: translateY(-20%) rotate(var(--rotation, 0deg));
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(0) rotate(var(--rotation, 0deg));
+    opacity: 0.4;
+  }
+}
+
+/* Orbes lumineux */
+.ray-background__orbs {
+  position: absolute;
+  inset: 0;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: orb-float 20s ease-in-out infinite;
+}
+
+.orb--1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(138, 43, 226, 0.4) 0%, transparent 70%);
+  top: -10%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.orb--2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 206, 209, 0.3) 0%, transparent 70%);
+  bottom: -10%;
+  right: -10%;
+  animation-delay: -6.6s;
+}
+
+.orb--3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(186, 85, 211, 0.3) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -13.3s;
+}
+
+@keyframes orb-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+  50% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+  75% {
+    transform: translate(-30px, -20px) scale(1.05);
+  }
+}
+
+/* Spotlight interactif */
+.ray-background__spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(138, 43, 226, 0.15) 0%,
+    rgba(0, 206, 209, 0.05) 40%,
+    transparent 70%
+  );
+  transition: background 0.3s ease;
+}
+
+/* Grille 3D perspective */
+.ray-background__grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(138, 43, 226, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 43, 226, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(500px) rotateX(60deg) translateZ(0);
+  transform-origin: center top;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 30%,
+    black 70%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+/* Bruit/grain */
+.ray-background__noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+}
+
+/* Variantes */
+.ray-background--subtle .orb {
+  opacity: 0.2;
+}
+
+.ray-background--subtle .ray {
+  opacity: 0.15;
+}
+
+.ray-background--intense .orb {
+  opacity: 0.6;
+  filter: blur(60px);
+}
+
+.ray-background--intense .ray {
+  opacity: 0.5;
+}
+
+.ray-background--intense .ray-background__conic {
+  opacity: 1.5;
+}
+
+.ray-background--spotlight .ray-background__conic,
+.ray-background--spotlight .ray-background__linear,
+.ray-background--spotlight .ray-background__orbs {
+  opacity: 0.3;
+}
+
+.ray-background--spotlight .ray-background__spotlight {
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(138, 43, 226, 0.3) 0%,
+    rgba(0, 206, 209, 0.15) 30%,
+    transparent 60%
+  );
+}
+
+/* Animation d'entrée */
+.ray-background {
+  animation: bg-fade-in 2s ease-out forwards;
+}
+
+@keyframes bg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

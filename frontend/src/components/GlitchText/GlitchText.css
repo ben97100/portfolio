@@ -1,0 +1,143 @@
+/* Glitch Text Component */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  color: var(--text-primary, #fff);
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+.glitch-text::before {
+  color: #ff00ff;
+  animation: glitch-1 2s infinite linear alternate-reverse;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  transform: translate(-2px, -1px);
+}
+
+.glitch-text::after {
+  color: #00ffff;
+  animation: glitch-2 3s infinite linear alternate-reverse;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  transform: translate(2px, 1px);
+}
+
+/* Intensity: Low */
+.glitch-text--low::before,
+.glitch-text--low::after {
+  opacity: 0.4;
+}
+
+.glitch-text--low::before {
+  animation-duration: 4s;
+}
+
+.glitch-text--low::after {
+  animation-duration: 5s;
+}
+
+/* Intensity: High */
+.glitch-text--high::before,
+.glitch-text--high::after {
+  opacity: 1;
+}
+
+.glitch-text--high::before {
+  animation-duration: 0.5s;
+}
+
+.glitch-text--high::after {
+  animation-duration: 0.7s;
+}
+
+/* Hover only */
+.glitch-text--hover::before,
+.glitch-text--hover::after {
+  opacity: 0;
+  animation: none;
+}
+
+.glitch-text--hover:hover::before {
+  opacity: 0.8;
+  animation: glitch-1 0.3s infinite linear alternate-reverse;
+}
+
+.glitch-text--hover:hover::after {
+  opacity: 0.8;
+  animation: glitch-2 0.3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-1 {
+  0% {
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    transform: translate(-2px, -1px);
+  }
+  20% {
+    clip-path: polygon(0 15%, 100% 15%, 100% 20%, 0 20%);
+    transform: translate(2px, 0);
+  }
+  40% {
+    clip-path: polygon(0 40%, 100% 40%, 100% 55%, 0 55%);
+    transform: translate(-1px, 1px);
+  }
+  60% {
+    clip-path: polygon(0 70%, 100% 70%, 100% 80%, 0 80%);
+    transform: translate(1px, -1px);
+  }
+  80% {
+    clip-path: polygon(0 85%, 100% 85%, 100% 100%, 0 100%);
+    transform: translate(-2px, 0);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 15%, 0 15%);
+    transform: translate(2px, 1px);
+  }
+}
+
+@keyframes glitch-2 {
+  0% {
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    transform: translate(2px, 1px);
+  }
+  25% {
+    clip-path: polygon(0 45%, 100% 45%, 100% 60%, 0 60%);
+    transform: translate(-1px, 0);
+  }
+  50% {
+    clip-path: polygon(0 20%, 100% 20%, 100% 35%, 0 35%);
+    transform: translate(1px, -1px);
+  }
+  75% {
+    clip-path: polygon(0 75%, 100% 75%, 100% 90%, 0 90%);
+    transform: translate(-2px, 1px);
+  }
+  100% {
+    clip-path: polygon(0 5%, 100% 5%, 100% 20%, 0 20%);
+    transform: translate(2px, 0);
+  }
+}
+
+/* Scanline effect */
+.glitch-text--scanlines::before {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  mix-blend-mode: overlay;
+  animation: none;
+  transform: none;
+  clip-path: none;
+  color: transparent;
+}

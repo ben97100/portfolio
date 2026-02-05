@@ -1,0 +1,19 @@
+/* Animated Counter Component */
+.animated-counter {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.animated-counter__value {
+  font-weight: 700;
+  background: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.animated-counter__prefix,
+.animated-counter__suffix {
+  color: var(--text-secondary);
+}

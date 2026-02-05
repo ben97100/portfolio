@@ -1,0 +1,10 @@
+/* Parallax Section Component */
+.parallax-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-section__content {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}

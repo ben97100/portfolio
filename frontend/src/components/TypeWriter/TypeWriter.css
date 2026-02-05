@@ -1,0 +1,36 @@
+/* TypeWriter Component */
+.typewriter {
+  display: inline-flex;
+  align-items: center;
+}
+
+.typewriter__text {
+  background: linear-gradient(135deg, #a855f7, #ec4899, #06b6d4);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.typewriter__cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent, #a855f7);
+  font-weight: 100;
+  animation: none;
+}
+
+.typewriter__cursor.blink {
+  animation: cursor-blink 0.7s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
