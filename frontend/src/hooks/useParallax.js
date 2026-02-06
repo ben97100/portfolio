@@ -1,8 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
-/**
- * Hook pour créer des effets parallax
- */
+
 export const useParallax = (speed = 0.5) => {
   const [offset, setOffset] = useState(0);
   const elementRef = useRef(null);

@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  name: "DJ BEN",
+  name: "Benoit Maillot",
   title: "Développeur & DJ",
   location: "La Réunion",
   email: "contact@djben.dev",
@@ -13,9 +13,9 @@ export const SITE_CONFIG = {
   },
   
   seo: {
-    title: "DJ BEN - Portfolio | Développeur & DJ",
+    title: "Benoit Maillot - Portfolio | Développeur & DJ",
     description: "Développeur Web Full-Stack & DJ basé à La Réunion. Créateur d'expériences digitales uniques.",
-    keywords: ["DJ BEN", "développeur web", "full-stack", "React", "Node.js", "DJ", "La Réunion", "portfolio"],
+    keywords: ["Benoit Maillot", "développeur web", "full-stack", "React", "Node.js", "DJ", "La Réunion", "portfolio"],
     ogImage: "/og-image.png",
   },
   

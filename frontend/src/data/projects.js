@@ -16,6 +16,21 @@ export const QUESTS_DATA = [
   },
   {
     id: 2,
+    title: { FR: "My Printf", EN: "My Printf" },
+    description: {
+      FR: "Recoder printf en C avec gestion des flags et conversions.",
+      EN: "Recode printf in C with flags and conversions handling.",
+    },
+    difficulty: "epic",
+    xp: 350,
+    tech: ["C", "Variadic", "Makefile"],
+    status: "completed",
+    progress: 100,
+    image: "📝",
+    rewards: ["C Mastery", "Parsing"],
+  },
+  {
+    id: 3,
     title: { FR: "API REST Sécurisée", EN: "Secure REST API" },
     description: {
       FR: "Développer une API Node.js avec authentification JWT.",
@@ -28,21 +43,6 @@ export const QUESTS_DATA = [
     progress: 100,
     image: "🔐",
     rewards: ["Backend", "Security"],
-  },
-  {
-    id: 3,
-    title: { FR: "App Mobile React Native", EN: "React Native Mobile App" },
-    description: {
-      FR: "Application mobile cross-platform pour la gestion d'événements DJ.",
-      EN: "Cross-platform mobile app for DJ event management.",
-    },
-    difficulty: "epic",
-    xp: 400,
-    tech: ["React Native", "Expo", "Firebase"],
-    status: "locked",
-    progress: 0,
-    image: "📱",
-    rewards: ["Mobile Dev", "Cross-Platform"],
   },
   {
     id: 4,
@@ -61,6 +61,21 @@ export const QUESTS_DATA = [
   },
   {
     id: 5,
+    title: { FR: "Malloc Implementation", EN: "Malloc Implementation" },
+    description: {
+      FR: "Implémentation de malloc/free/realloc en C.",
+      EN: "Implementation of malloc/free/realloc in C.",
+    },
+    difficulty: "legendary",
+    xp: 500,
+    tech: ["C", "Memory", "mmap"],
+    status: "in-progress",
+    progress: 40,
+    image: "🧮",
+    rewards: ["Memory Management", "Optimization"],
+  },
+  {
+    id: 6,
     title: { FR: "Dashboard Analytics", EN: "Analytics Dashboard" },
     description: {
       FR: "Tableau de bord temps réel pour les stats DJ.",

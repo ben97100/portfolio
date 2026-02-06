@@ -50,7 +50,7 @@ const GlobeIcon = () => (
   </svg>
 );
 
-const NAV_SECTIONS = ["home", "experiences", "projects", "skills", "contact"];
+const NAV_SECTIONS = ["home", "projects", "services", "blog", "contact"];
 
 const getInitialTheme = () => {
   if (typeof window !== "undefined") {
@@ -79,10 +79,10 @@ function NavLink({ section, activeSection, onClick, t }) {
 function SocialLinks() {
   return (
     <div className="header__socials">
-      <a href="https://github.com/ton-username" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="social-link">
+      <a href="https://github.com/ben97100" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="social-link">
         <GitHubIcon />
       </a>
-      <a href="https://linkedin.com/in/ton-username" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-link">
+      <a href="https://linkedin.com/in/benoit-maillot-5551bb347" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-link">
         <LinkedInIcon />
       </a>
     </div>
@@ -194,7 +194,7 @@ export default function Header({ activeSection, isScrolled }) {
 
       <header className={`header ${isScrolled ? "header--scrolled" : ""}`}>
         <div className="header__logo">
-          DJ BEN<span>.</span>
+          Benoit Maillot<span>.</span>
           <span className="header__tagline">DJ / Dev</span>
         </div>
 

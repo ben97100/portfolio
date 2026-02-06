@@ -40,6 +40,16 @@ export default defineConfig({
   server: {
     open: true,
     port: 5173,
+    // SPA fallback - redirige toutes les routes vers index.html
+    historyApiFallback: true,
   },
+  
+  // Configuration preview (npm run preview)
+  preview: {
+    port: 4173,
+  },
+  
+  // Ajouter le fichier _redirects pour Netlify/Vercel
+  appType: 'spa',
 })
 

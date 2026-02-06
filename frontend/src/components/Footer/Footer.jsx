@@ -1,12 +1,13 @@
+import { Link } from "react-router-dom";
 import { useLanguage } from "../../hooks";
 import "./Footer.css";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 const SOCIAL_LINKS = [
-  { name: "GitHub", url: "https://github.com/djben", icon: "github" },
-  { name: "LinkedIn", url: "https://linkedin.com/in/djben", icon: "linkedin" },
-  { name: "Instagram", url: "https://instagram.com/djben", icon: "instagram" },
+  { name: "GitHub", url: "https://github.com/ben97100", icon: "github" },
+  { name: "LinkedIn", url: "https://linkedin.com/in/benoit-maillot-5551bb347", icon: "linkedin" },
+  { name: "Instagram", url: "https://www.instagram.com/djben_officiel/", icon: "instagram" },
 ];
 
 const ICONS = {
@@ -38,7 +39,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__container">
         <div className="footer__brand">
-          <span className="footer__logo">DJ BEN</span>
+          <span className="footer__logo">Benoit Maillot</span>
           <p className="footer__tagline">{t.footer?.tagline || "Développeur & DJ"}</p>
         </div>
 
@@ -58,8 +59,9 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copyright">
-            © {CURRENT_YEAR} DJ BEN. {t.footer?.rights || "Tous droits réservés."}
+            © {CURRENT_YEAR} Benoit Maillot. {t.footer?.rights || "Tous droits réservés."}
           </p>
+          <Link to="/legal" className="footer__legal-link">Mentions légales</Link>
           <p className="footer__made">
             {t.footer?.made || "Fait avec"} <span className="heart">❤️</span> {t.footer?.location || "à La Réunion"}
           </p>

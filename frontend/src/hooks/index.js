@@ -8,3 +8,5 @@ export { useForm, useClipboard, useMediaQuery, useDevice } from "./useFormUtils"
 export { useTilt } from "./useTilt";
 export { useKonamiCode } from "./useKonamiCode";
 export { useParallax, useMouseParallax } from "./useParallax";
+export { useSmoothScroll } from "./useSmoothScroll";
+export { useIntersectionObserver, useIntersectionObserverMultiple } from "./useIntersectionObserver";

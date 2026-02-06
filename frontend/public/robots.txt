@@ -1,4 +1,10 @@
+# Robots.txt for DJ Ben Portfolio
 User-agent: *
 Allow: /
 
-Sitemap: https://djben.dev/sitemap.xml
+# Sitemap
+Sitemap: https://djben.re/sitemap.xml
+
+# Disallow admin/private areas
+Disallow: /api/
+Disallow: /_redirects
