@@ -1,4 +1,4 @@
-# 🎵 DJ BEN Portfolio
+# 🎵 Benoit Maillot Portfolio
 
 Portfolio interactif développeur & DJ créé avec React.
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'djben-portfolio-v1';
+const CACHE_NAME = 'benoitmaillot-portfolio-v1';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -100,7 +100,7 @@ self.addEventListener('push', (event) => {
   };
 
   event.waitUntil(
-    self.registration.showNotification('DJ BEN Portfolio', options)
+    self.registration.showNotification('Benoit Maillot Portfolio', options)
   );
 });
 

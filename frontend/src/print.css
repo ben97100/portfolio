@@ -14,25 +14,7 @@
   }
 
   /* Cacher les éléments interactifs */
-  .header,
-  .back-to-top,
-  .terminal,
-  .accessibility-widget,
-  .cookie-consent,
-  .custom-cursor,
-  .ray-background,
-  .particle-field,
-  .gradient-blob,
-  .scroll-progress,
-  .share-buttons,
-  .preloader,
-  .keyboard-shortcuts__trigger,
-  .footer__social,
-  .newsletter,
-  .audio-player,
-  button:not(.print-show),
-  video,
-  iframe {
+  .header {
     display: none !important;
   }
 
