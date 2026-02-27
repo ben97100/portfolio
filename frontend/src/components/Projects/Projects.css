@@ -1,0 +1,50 @@
+body, .projects-section {
+  background: #1976d2;
+  color: #1976d2;
+}
+.projects-section h2, .projects-section p, .projects-section label, .projects-section span {
+  color: #1976d2;
+}
+.projects-section .project-card {
+  background: #2196f3;
+  color: #1976d2;
+  transition: box-shadow 0.3s, transform 0.3s;
+  transform: scale(1);
+}
+.projects-section .project-card:hover {
+  box-shadow: 0 8px 32px #111;
+  transform: scale(1.05) rotate(-2deg);
+  background: #1976d2;
+  color: #fff;
+}
+.projects-section .project-card:hover {
+  box-shadow: 0 4px 24px #111;
+  transform: scale(1.04);
+}
+.projects-section button, .projects-section a {
+  background: #111;
+  color: #fff;
+}
+.projects-section button:hover, .projects-section a:hover {
+  background: #333;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .projects-section {
+    padding: 2rem 1rem;
+  }
+  .project-card {
+    margin-bottom: 1.2rem;
+  }
+}
+@media (max-width: 600px) {
+  .projects-section {
+    font-size: 0.95em;
+    padding: 1rem 0.5rem;
+  }
+  .project-card {
+    width: 100%;
+    min-width: 0;
+  }
+}

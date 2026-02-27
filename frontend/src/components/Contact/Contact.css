@@ -1,0 +1,38 @@
+body, .contact-section {
+  background: #1976d2;
+  color: #1976d2;
+}
+.contact-section h2, .contact-section label, .contact-section span {
+  color: #1976d2;
+}
+.contact-section a, .contact-section button {
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 2rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+.contact-section a:hover, .contact-section button:hover {
+  background: #222;
+  color: #fff;
+  transform: scale(1.08) rotate(-2deg);
+}
+
+@media (max-width: 900px) {
+  .contact-section {
+    padding: 2rem 1rem;
+  }
+}
+@media (max-width: 600px) {
+  .contact-section {
+    font-size: 0.95em;
+    padding: 1rem 0.5rem;
+  }
+  form {
+    max-width: 100%;
+  }
+}

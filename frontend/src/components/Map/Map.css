@@ -1,0 +1,25 @@
+/* Carte interactive */
+.map-section {
+  background: #1976d2;
+  color: #fff;
+  padding: 4rem 0;
+}
+.map-container {
+  max-width: 700px;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #1a237e33;
+  background: #283593;
+  padding: 2rem;
+}
+iframe {
+  border-radius: 12px;
+}
+@media (max-width: 700px) {
+  .map-container {
+    padding: 1rem;
+  }
+  iframe {
+    height: 220px;
+  }
+}

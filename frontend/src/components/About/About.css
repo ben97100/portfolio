@@ -1,0 +1,38 @@
+body, .about-section {
+  background: #1976d2;
+  color: #fff;
+}
+.about-section h2, .about-section p, .about-section label, .about-section span {
+  color: #fff;
+}
+.about-section button {
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px #0002;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  margin-top: 1rem;
+}
+.about-section button:hover {
+  background: #222;
+  color: #fff;
+  transform: scale(1.04);
+}
+
+@media (max-width: 900px) {
+  .about-section {
+    padding: 2rem 1rem;
+    border-radius: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .about-section {
+    font-size: 0.95em;
+    padding: 1rem 0.5rem;
+  }
+}
