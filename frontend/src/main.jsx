@@ -8,47 +8,43 @@ import Accueil from './components/Accueil/Accueil';
 import About from './components/About/About';
 import Projects from './components/Projects/Projects';
 import Skills from './components/Skills/Skills';
+import Timeline from './components/Timeline/Timeline';
+import Certifications from './components/Certifications/Certifications';
+import Map from './components/Map/Map';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
-import Timeline from './components/Timeline/Timeline';
-import Map from './components/Map/Map';
-import './components/Map/Map.css';
-import './components/Timeline/Timeline.css';
 import Loader from './components/Loader/Loader';
-import './components/About/About.css';
-import './components/Projects/Projects.css';
-import './components/Skills/Skills.css';
-import './components/Contact/Contact.css';
-import './components/Footer/Footer.css';
+import FadeIn from './components/Animations/FadeIn';
+import BackToTop from './components/BackToTop/BackToTop';
+import Stats from './components/Stats/Stats';
+import './styles.css';
 
+export const LanguageContext = React.createContext('fr');
 
 function Home() {
   return (
     <>
       <Accueil />
-      <About />
-      <Timeline />
-      <Map />
-      <Projects />
-      <Skills />
-      <Contact />
+      <FadeIn><About /></FadeIn>
+      <FadeIn delay={100}><Projects /></FadeIn>
+      <FadeIn delay={200}><Skills /></FadeIn>
+      <FadeIn delay={150}><Stats /></FadeIn>
+      <FadeIn delay={300}><Timeline /></FadeIn>
+      <FadeIn delay={400}><Map /></FadeIn>
+      <FadeIn delay={500}><Contact /></FadeIn>
       <Footer />
     </>
   );
 }
 
-
-
-
 function App() {
+  const isDev = import.meta.env.DEV;
 
   const [darkMode, setDarkMode] = React.useState(() => {
     const stored = localStorage.getItem('darkMode');
     return stored ? JSON.parse(stored) : false;
   });
-  const [language, setLanguage] = React.useState(() => {
-    return localStorage.getItem('language') || 'fr';
-  });
+  const [language, setLanguage] = React.useState(() => localStorage.getItem('language') || 'fr');
   const [showOnline, setShowOnline] = React.useState(() => {
     const stored = localStorage.getItem('showOnline');
     return stored ? JSON.parse(stored) : true;
@@ -57,67 +53,39 @@ function App() {
     const stored = localStorage.getItem('showSocial');
     return stored ? JSON.parse(stored) : true;
   });
-  const [isAdmin, setIsAdmin] = React.useState(false);
+  // Admin state removed
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
     localStorage.setItem('darkMode', JSON.stringify(darkMode));
-    if (darkMode) {
-      document.body.classList.add('dark');
-    } else {
-      document.body.classList.remove('dark');
-    }
+    document.body.classList.toggle('dark', darkMode);
   }, [darkMode]);
 
-  React.useEffect(() => {
-    localStorage.setItem('language', language);
-  }, [language]);
-
-  React.useEffect(() => {
-    localStorage.setItem('showOnline', JSON.stringify(showOnline));
-  }, [showOnline]);
-
-  React.useEffect(() => {
-    localStorage.setItem('showSocial', JSON.stringify(showSocial));
-  }, [showSocial]);
+  React.useEffect(() => localStorage.setItem('language', language), [language]);
+  React.useEffect(() => localStorage.setItem('showOnline', JSON.stringify(showOnline)), [showOnline]);
+  React.useEffect(() => localStorage.setItem('showSocial', JSON.stringify(showSocial)), [showSocial]);
+  // Admin effect removed
 
   React.useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1200);
     return () => clearTimeout(timer);
   }, []);
 
-  const headerProps = { showOnline, showSocial, language };
+  if (loading) return <Loader />;
 
-  if (loading) {
-    return <Loader />;
-  }
   return (
-    <BrowserRouter>
-      <div style={{ position: 'fixed', top: 10, right: 10, zIndex: 1000 }}>
-        <button onClick={() => setIsAdmin(a => !a)} style={{ padding: '0.5rem 1rem', borderRadius: 6, border: '1px solid #888', background: isAdmin ? '#4caf50' : '#eee', color: isAdmin ? '#fff' : '#222', cursor: 'pointer' }}>
-          {isAdmin ? 'Mode Admin : ON' : 'Mode Admin : OFF'}
-        </button>
-      </div>
-      <Header {...headerProps} />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/settings" element={
-          <Settings
-            darkMode={darkMode}
-            setDarkMode={setDarkMode}
-            language={language}
-            setLanguage={setLanguage}
-            showOnline={showOnline}
-            setShowOnline={setShowOnline}
-            showSocial={showSocial}
-            setShowSocial={setShowSocial}
-            isAdmin={isAdmin}
-          />
-        } />
-      </Routes>
-    </BrowserRouter>
+    <LanguageContext.Provider value={{ language, setLanguage }}>
+      <BrowserRouter>
+        {/* Admin button removed */}
+        <Header showOnline={showOnline} showSocial={showSocial} language={language} onLanguageChange={setLanguage} />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/settings" element={<Settings darkMode={darkMode} setDarkMode={setDarkMode} language={language} setLanguage={setLanguage} showOnline={showOnline} setShowOnline={setShowOnline} showSocial={showSocial} setShowSocial={setShowSocial} />} />
+        </Routes>
+        <BackToTop />
+      </BrowserRouter>
+    </LanguageContext.Provider>
   );
 }
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<App />);
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);

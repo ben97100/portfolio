@@ -1,206 +1,97 @@
+import React, { useContext } from 'react';
+import { LanguageContext } from '../../main.jsx';
+import { FaPalette, FaGlobe, FaTextHeight, FaEye, FaUndo } from 'react-icons/fa';
+import FadeIn from '../Animations/FadeIn';
+import './Settings.css';
 
-import React, { useRef, useState } from 'react';
+const texts = {
+  fr: { title: 'Paramètres', theme: 'Thème', light: 'Clair', dark: 'Sombre', language: 'Langue', fontSize: 'Taille police', normal: 'Normale', large: 'Grande', highContrast: 'Contraste élevé', showOnline: 'Statut en ligne', showSocial: 'Réseaux sociaux', reset: 'Réinitialiser' },
+  en: { title: 'Settings', theme: 'Theme', light: 'Light', dark: 'Dark', language: 'Language', fontSize: 'Font size', normal: 'Normal', large: 'Large', highContrast: 'High contrast', showOnline: 'Online status', showSocial: 'Social networks', reset: 'Reset' },
+  es: { title: 'Ajustes', theme: 'Tema', light: 'Claro', dark: 'Oscuro', language: 'Idioma', fontSize: 'Tamaño fuente', normal: 'Normal', large: 'Grande', highContrast: 'Alto contraste', showOnline: 'Estado en línea', showSocial: 'Redes sociales', reset: 'Restablecer' },
+};
 
-// Simple sanitize function to prevent XSS
-function sanitizeInput(str) {
-  if (typeof str !== 'string') return '';
-  return str.replace(/[<>]/g, '');
-}
-import styles from './Settings.module.css';
+export default function Settings({ prefs, setPrefs, language, setLanguage, isAdmin }) {
+  const { language: currentLang } = useContext(LanguageContext);
+  const t = texts[currentLang] || texts.fr;
 
-const defaultSocials = [
-  { name: 'GitHub', url: 'https://github.com/' },
-  { name: 'LinkedIn', url: 'https://linkedin.com/' },
-];
-
-// Ajoute une prop isAdmin (par défaut false)
-export default function Settings({ darkMode, setDarkMode, language, setLanguage, showOnline, setShowOnline, showSocial, setShowSocial, isAdmin = false }) {
-  const [theme, setTheme] = useState(darkMode ? 'dark' : 'light');
-  const [displayName, setDisplayName] = useState('Benoit Maillot');
-  const [avatar, setAvatar] = useState('/assets/avatar.jpg');
-  const [socials, setSocials] = useState(defaultSocials);
-  const [newSocial, setNewSocial] = useState({ name: '', url: '' });
-  const [fontSize, setFontSize] = useState('normal');
-  const [highContrast, setHighContrast] = useState(false);
-  const fileInputRef = useRef();
+  // Gestion de la taille de police & contraste via useEffect
+  const [fontSize, setFontSize] = React.useState('normal');
+  const [highContrast, setHighContrast] = React.useState(false);
 
   React.useEffect(() => {
-    setTheme(darkMode ? 'dark' : 'light');
-  }, [darkMode]);
-
-
-
-  React.useEffect(() => {
-    document.body.style.fontSize = fontSize === 'large' ? '1.2em' : '1em';
-    if (highContrast) {
-      document.body.classList.add('high-contrast');
-    } else {
-      document.body.classList.remove('high-contrast');
-    }
+    document.body.style.fontSize = fontSize === 'large' ? '1.15rem' : '1rem';
+    document.body.classList.toggle('high-contrast', highContrast);
   }, [fontSize, highContrast]);
 
-  function handleThemeChange(e) {
-    const val = e.target.value;
-    setTheme(val);
-    setDarkMode(val === 'dark');
-  }
-
-  function handleAvatarChange(e) {
-    const file = e.target.files[0];
-      if (file) {
-      const reader = new FileReader();
-      reader.onload = ev => setAvatar(ev.target.result);
-      reader.readAsDataURL(file);
-    }
-  }
-
-  function handleAddSocial(e) {
-    e.preventDefault();
-    if (newSocial.name && newSocial.url) {
-      setSocials([...socials, newSocial]);
-      setNewSocial({ name: '', url: '' });
-    }
-  }
-
-  function handleRemoveSocial(idx) {
-    setSocials(socials.filter((_, i) => i !== idx));
-  }
-
-  function handleReset() {
-    setTheme('light');
-    setDarkMode(false);
+  const handleReset = () => {
+    setPrefs({ darkMode: false, showOnline: true, showSocial: true });
     setLanguage('fr');
-    setShowOnline(true);
-    setShowSocial(true);
-    setDisplayName('Benoit Maillot');
-    setAvatar('/assets/avatar.jpg');
-    setSocials(defaultSocials);
     setFontSize('normal');
     setHighContrast(false);
-  }
+  };
 
   return (
-    <div className={styles['settings-container']}>
-      <h1>Paramètres</h1>
+    <div className="settings-page">
+      <FadeIn>
+        <div className="settings-container">
+          <h1 className="settings-title">{t.title}</h1>
 
-      {isAdmin && <>
-        <div className={styles['settings-section']}>
-          <label className={styles['settings-label']} style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
-            <span>Nom affiché</span>
-            <input type="text" value={displayName} onChange={e => setDisplayName(sanitizeInput(e.target.value))} style={{ fontSize: '1rem', padding: '0.5rem' }} />
-          </label>
-        </div>
-
-        <div className={styles['settings-section']}>
-          <label className={styles['settings-label']} style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
-            <span>Photo de profil</span>
-            <img src={avatar} alt="avatar" className={styles['settings-avatar']} />
-            <input type="file" accept="image/*" ref={fileInputRef} onChange={handleAvatarChange} />
-          </label>
-        </div>
-
-        <div className={styles['settings-section']}>
-          <label className={styles['settings-label']}>
-            <input type="checkbox" checked={showSocial} onChange={e => setShowSocial(e.target.checked)} />
-            Afficher les liens sociaux
-          </label>
-          {showSocial && (
-            <div style={{ marginTop: 12 }}>
-              <ul className={styles['settings-social-list']}>
-                {socials.map((s, i) => (
-                  <li key={i}>
-                    <span>{s.name}:</span>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a>
-                    <button onClick={() => handleRemoveSocial(i)}>✕</button>
-                  </li>
-                ))}
-              </ul>
-              <form onSubmit={handleAddSocial} className={styles['settings-form-row']}>
-                <input type="text" placeholder="Nom" value={newSocial.name} onChange={e => setNewSocial({ ...newSocial, name: sanitizeInput(e.target.value) })} style={{ fontSize: '1rem' }} />
-                <input type="url" placeholder="URL" value={newSocial.url} onChange={e => setNewSocial({ ...newSocial, url: sanitizeInput(e.target.value) })} style={{ fontSize: '1rem' }} />
-                <button type="submit">Ajouter</button>
-              </form>
+          {/* Section Apparence */}
+          <div className="settings-group">
+            <h3><FaPalette /> {t.theme}</h3>
+            <div className="settings-row">
+              <span>{t.dark}</span>
+              <label className="switch">
+                <input 
+                  type="checkbox" 
+                  checked={prefs.darkMode} 
+                  onChange={() => setPrefs({...prefs, darkMode: !prefs.darkMode})} 
+                />
+                <span className="slider"></span>
+              </label>
             </div>
-          )}
-        </div>
-      </>}
-      <div className={styles['settings-section']}>
-        <label className={styles['settings-label']}>
-          <span>Thème</span>
-          <select value={theme} onChange={handleThemeChange} style={{ fontSize: '1rem' }}>
-            <option value="light">Clair</option>
-            <option value="dark">Sombre</option>
-          </select>
-        </label>
-        <label className={styles['settings-label']} style={{ marginTop: 8 }}>
-          <input type="checkbox" checked={highContrast} onChange={e => setHighContrast(e.target.checked)} />
-          Mode contraste élevé (accessibilité)
-        </label>
-      </div>
-
-      <div className={styles['settings-section']}>
-        <label className={styles['settings-label']}>
-          <span>Langue</span>
-          <select value={language} onChange={e => setLanguage(e.target.value)} style={{ fontSize: '1rem' }}>
-            <option value="fr">Français</option>
-            <option value="en">English</option>
-            <option value="es">Español</option>
-          </select>
-        </label>
-      </div>
-
-      <div className={styles['settings-section']}>
-        <label className={styles['settings-label']}>
-          <input type="checkbox" checked={showOnline} onChange={e => setShowOnline(e.target.checked)} />
-          Afficher le statut en ligne
-        </label>
-      </div>
-
-      <div className={styles['settings-section']}>
-        <label className={styles['settings-label']}>
-          <input type="checkbox" checked={showSocial} onChange={e => setShowSocial(e.target.checked)} />
-          Afficher les liens sociaux
-        </label>
-        {showSocial && (
-          <div style={{ marginTop: 12 }}>
-            <ul className={styles['settings-social-list']}>
-              {socials.map((s, i) => (
-                <li key={i}>
-                  <span>{s.name}:</span>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a>
-                  <button onClick={() => handleRemoveSocial(i)}>✕</button>
-                </li>
-              ))}
-            </ul>
-            <form onSubmit={handleAddSocial} className={styles['settings-form-row']}>
-              <input type="text" placeholder="Nom" value={newSocial.name} onChange={e => setNewSocial({ ...newSocial, name: e.target.value })} style={{ fontSize: '1rem' }} />
-              <input type="url" placeholder="URL" value={newSocial.url} onChange={e => setNewSocial({ ...newSocial, url: e.target.value })} style={{ fontSize: '1rem' }} />
-              <button type="submit">Ajouter</button>
-            </form>
+            <div className="settings-row">
+              <span>{t.highContrast}</span>
+              <input type="checkbox" checked={highContrast} onChange={e => setHighContrast(e.target.checked)} />
+            </div>
           </div>
-        )}
-      </div>
 
-      <div className={styles['settings-section']}>
-        <label className={styles['settings-label']}>
-          <span>Taille de police</span>
-          <select value={fontSize} onChange={e => setFontSize(e.target.value)} style={{ fontSize: '1rem' }}>
-            <option value="normal">Normale</option>
-            <option value="large">Grande</option>
-          </select>
-        </label>
-        <label className={styles['settings-label']} style={{ marginTop: 8 }}>
-          <input type="checkbox" checked={highContrast} onChange={e => setHighContrast(e.target.checked)} />
-          Contraste élevé
-        </label>
-      </div>
+          {/* Section Langue & Texte */}
+          <div className="settings-group">
+            <h3><FaGlobe /> {t.language}</h3>
+            <select value={language} onChange={e => setLanguage(e.target.value)} className="settings-select">
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
 
-      <div className={styles['settings-section']}>
-        <button onClick={handleReset} className={styles['settings-reset-btn']}>
-          Réinitialiser les paramètres
-        </button>
-      </div>
+          <div className="settings-group">
+            <h3><FaTextHeight /> {t.fontSize}</h3>
+            <div className="font-buttons">
+              <button className={fontSize === 'normal' ? 'active' : ''} onClick={() => setFontSize('normal')}>{t.normal}</button>
+              <button className={fontSize === 'large' ? 'active' : ''} onClick={() => setFontSize('large')}>{t.large}</button>
+            </div>
+          </div>
 
+          {/* Section Visibilité */}
+          <div className="settings-group">
+            <h3><FaEye /> Affichage</h3>
+            <label className="settings-checkbox">
+              <input type="checkbox" checked={prefs.showOnline} onChange={e => setPrefs({...prefs, showOnline: e.target.checked})} />
+              {t.showOnline}
+            </label>
+            <label className="settings-checkbox">
+              <input type="checkbox" checked={prefs.showSocial} onChange={e => setPrefs({...prefs, showSocial: e.target.checked})} />
+              {t.showSocial}
+            </label>
+          </div>
+
+          <button className="reset-btn" onClick={handleReset}>
+            <FaUndo /> {t.reset}
+          </button>
+        </div>
+      </FadeIn>
     </div>
   );
 }

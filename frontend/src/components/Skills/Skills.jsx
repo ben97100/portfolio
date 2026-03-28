@@ -1,25 +1,38 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { LanguageContext } from '../../main.jsx';
+import FadeIn from '../Animations/FadeIn';
+import './Skills.css';
 
-const skills = [
-  { name: 'React', icon: '⚛️' },
-  { name: 'JavaScript', icon: '🟨' },
-  { name: 'CSS', icon: '🎨' },
-  { name: 'Node.js', icon: '🟩' },
-  { name: 'Git', icon: '🔧' },
-  { name: 'TypeScript', icon: '🔷' },
+const skillsData = [
+  'React', 'JavaScript', 'Node.js', 'Python', 
+  'C/C++', 'Java', 'PostgreSQL', 'MongoDB', 
+  'Docker', 'Git', 'Figma'
 ];
 
+const titles = { 
+  fr: 'Compétences', 
+  en: 'Skills', 
+  es: 'Habilidades' 
+};
+
 export default function Skills() {
+  const { language } = useContext(LanguageContext);
+  const title = titles[language] || titles.fr;
+
   return (
     <section id="skills" className="skills-section">
-      <div style={{maxWidth: 900, margin: '0 auto'}}>
-        <h2 style={{textAlign: 'center'}}>Compétences</h2>
-        <div style={{display:'flex',flexWrap:'wrap',gap:'1.5rem',justifyContent:'center',marginTop:'2rem'}}>
-          {skills.map((s, i) => (
-            <span key={i} style={{background:'#283593',color:'#fff',padding:'1rem 2rem',borderRadius:'10px',fontSize:'1.2rem',boxShadow:'0 2px 8px #0001',display:'flex',alignItems:'center',gap:'1rem',minWidth:'160px'}}>
-              <span style={{fontSize:'2rem'}}>{s.icon}</span>
-              <span>{s.name}</span>
-            </span>
+      <div className="skills-container">
+        <FadeIn>
+          <h2 className="skills-title">{title}</h2>
+        </FadeIn>
+        
+        <div className="skills-grid">
+          {skillsData.map((skill, i) => (
+            <FadeIn key={i} delay={i * 50}>
+              <div className="skill-badge">
+                {skill}
+              </div>
+            </FadeIn>
           ))}
         </div>
       </div>

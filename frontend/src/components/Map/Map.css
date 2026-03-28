@@ -1,25 +1,43 @@
-/* Carte interactive */
+/* Map.css */
 .map-section {
-  background: #1976d2;
-  color: #fff;
-  padding: 4rem 0;
+  padding: 6rem 1rem;
+  background-color: #0a192f; /* Fond Dark Tech */
+  color: #ccd6f6;
 }
-.map-container {
-  max-width: 700px;
+
+.map-container-wrapper {
+  max-width: 1000px;
   margin: 0 auto;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px #1a237e33;
-  background: #283593;
-  padding: 2rem;
 }
-iframe {
-  border-radius: 12px;
+
+.map-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #64ffda;
+  margin-bottom: 1rem;
 }
-@media (max-width: 700px) {
-  .map-container {
-    padding: 1rem;
-  }
-  iframe {
-    height: 220px;
-  }
+
+.map-desc {
+  text-align: center;
+  color: #8892b0;
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+}
+
+.map-frame {
+  height: 450px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+}
+
+.leaflet-map {
+  height: 100%;
+  width: 100%;
+}
+
+/* Optionnel : Filtre pour adoucir les tuiles si besoin */
+.leaflet-container {
+  background: #0b111a !important;
 }

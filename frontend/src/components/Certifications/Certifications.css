@@ -1,0 +1,94 @@
+/* Certifications.css */
+.cert-section {
+  padding: 6rem 2rem;
+  background-color: #0a192f; /* Même fond que l'accueil */
+  color: #ccd6f6;
+}
+
+.cert-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 4rem;
+  color: #64ffda; /* Couleur accentuation */
+}
+
+.timeline-container {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  padding-left: 2rem;
+  border-left: 2px solid rgba(100, 255, 218, 0.2); /* La ligne de la timeline */
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3rem;
+  padding-left: 2rem;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -33px; /* Centre le rond sur la ligne */
+  top: 0;
+  width: 24px;
+  height: 24px;
+  background-color: #0a192f;
+  border: 2px solid #64ffda;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64ffda;
+  font-size: 0.7rem;
+  z-index: 2;
+}
+
+.timeline-content {
+  background: rgba(17, 34, 64, 0.5); /* Bleu marine translucide */
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(100, 255, 218, 0.1);
+  transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+  transform: translateX(10px);
+  border-color: #64ffda;
+  background: rgba(17, 34, 64, 0.8);
+}
+
+.cert-year {
+  display: block;
+  color: #64ffda;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.cert-degree {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #e6f1ff;
+}
+
+.cert-school {
+  color: #8892b0;
+  margin: 0.5rem 0;
+}
+
+.cert-level {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: rgba(100, 255, 218, 0.1);
+  color: #64ffda;
+}
+
+@media (max-width: 768px) {
+  .cert-title { font-size: 2rem; }
+  .timeline-container { margin-left: 1rem; }
+}

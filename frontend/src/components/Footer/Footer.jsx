@@ -1,18 +1,43 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { LanguageContext } from '../../main.jsx';
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import './Footer.css';
+
+const texts = {
+  fr: { copyright: '© 2025 Benoit Maillot. Tous droits réservés.', legal: 'Mentions légales & RGPD' },
+  en: { copyright: '© 2025 Benoit Maillot. All rights reserved.', legal: 'Legal Notice & GDPR' },
+  es: { copyright: '© 2025 Benoit Maillot. Todos los derechos reservados.', legal: 'Aviso legal & RGPD' },
+};
 
 export default function Footer() {
+  const { language } = useContext(LanguageContext);
+  const t = texts[language] || texts.fr;
+
   return (
-    <footer id="footer" className="footer">
-      <div style={{maxWidth:900,margin:'0 auto',textAlign:'center',padding:'1.2rem 0'}}>
-        <div style={{marginBottom:'0.7rem',display:'flex',justifyContent:'center',gap:'1.2rem'}}>
-          <a href="https://github.com/benoitmaillot" target="_blank" rel="noopener noreferrer" aria-label="GitHub" style={{fontSize:'1.5rem'}}>🐙</a>
-          <a href="https://linkedin.com/in/benoitmaillot" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{fontSize:'1.5rem'}}>💼</a>
-          <a href="mailto:benoit.maillot@email.com" aria-label="Email" style={{fontSize:'1.5rem'}}>✉️</a>
+    <footer className="footer">
+      <div className="footer-container">
+        {/* Social Links avec Icônes Pro */}
+        <div className="footer-socials">
+          <a href="https://github.com/benoitmaillot" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <FaGithub />
+          </a>
+          <a href="https://linkedin.com/in/benoitmaillot" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <FaLinkedin />
+          </a>
+          <a href="mailto:Benoit.Maillot@epitech.eu" aria-label="Email">
+            <FaEnvelope />
+          </a>
         </div>
-        <div style={{fontSize:'1rem',color:'#e0e0e0'}}>© {new Date().getFullYear()} Benoit Maillot. Tous droits réservés.</div>
-              <div style={{marginTop:'0.7rem'}}>
-                <a href="/mentions-legales.md" target="_blank" rel="noopener noreferrer" style={{color:'#4caf50',fontSize:'0.95rem',textDecoration:'underline'}}>Mentions légales & RGPD</a>
-              </div>
+
+        {/* Texte de Copyright */}
+        <p className="footer-copyright">{t.copyright}</p>
+
+        {/* Liens secondaires */}
+        <div className="footer-bottom-links">
+          <a href="/mentions-legales.md" target="_blank" rel="noopener noreferrer" className="legal-link">
+            {t.legal}
+          </a>
+        </div>
       </div>
     </footer>
   );
