@@ -8,7 +8,7 @@ import Accueil from './components/Accueil/Accueil';
 import About from './components/About/About';
 import Projects from './components/Projects/Projects';
 import Skills from './components/Skills/Skills';
-// import Timeline from './components/Timeline/Timeline';
+import Timeline from './components/Timeline/Timeline';
 import Certifications from './components/Certifications/Certifications';
 import Map from './components/Map/Map';
 import Contact from './components/Contact/Contact';
@@ -29,7 +29,8 @@ function Portfolio() {
       <FadeIn delay={100}><Projects /></FadeIn>
       <FadeIn delay={200}><Skills /></FadeIn>
       <FadeIn delay={150}><Stats /></FadeIn>
-      {/* <FadeIn delay={300}><Timeline /></FadeIn> */}
+      <FadeIn delay={300}><Timeline /></FadeIn>
+      <FadeIn delay={350}><Certifications /></FadeIn>
       <FadeIn delay={400}><Map /></FadeIn>
       <FadeIn delay={500}><Contact /></FadeIn>
       <Footer />

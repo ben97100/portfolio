@@ -1,5 +1,6 @@
 import React, { useContext } from 'react';
 import { LanguageContext } from '../../main.jsx';
+import { assetUrl } from '../../utils/asset';
 import './About.css';
 
 const texts = {
@@ -45,7 +46,7 @@ export default function About() {
           <figure className="flex-shrink-0 flex flex-col items-center group">
             <div className="relative">
               <img
-                src="/assets/avatar.jpg"
+                src={assetUrl('assets/avatar.jpg')}
                 alt={t.alt}
                 className="w-36 h-36 md:w-44 md:h-44 rounded-full object-cover shadow-2xl border-4 border-white group-hover:scale-105 group-hover:shadow-cyan-400/40 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-cyan-300"
                 loading="lazy"
@@ -58,7 +59,7 @@ export default function About() {
           <div className="flex-1 min-w-[220px] flex flex-col gap-4">
             <p className="text-lg text-white/90 mb-2 font-medium animate-fade-in delay-100">{t.desc}</p>
             <a
-              href="/assets/CV_Benoit_Maillot.pdf"
+              href={assetUrl('assets/CV_Benoit_Maillot.pdf')}
               download
               className="inline-block mt-2 px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-600 text-white font-bold rounded-xl shadow-lg hover:scale-105 hover:from-blue-500 hover:to-cyan-400 transition-all duration-200 text-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 animate-bounce"
               aria-label={t.cv}

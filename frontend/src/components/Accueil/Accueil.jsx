@@ -1,6 +1,7 @@
 import React, { useState, useContext, useEffect } from 'react';
 import { LanguageContext } from '../../main.jsx';
 import { useNavigate } from 'react-router-dom';
+import { assetUrl } from '../../utils/asset';
 // import './Accueil.css';
 
 export default function Accueil() {
@@ -51,7 +52,7 @@ export default function Accueil() {
         {/* Avatar à gauche avec fade-in left */}
         <div className="flex-1 flex flex-col items-center md:items-end md:pr-8 animate-fade-in-left">
           <div className="w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-white shadow-2xl animate-avatar-pop">
-            <img src="/assets/avatar.jpg" alt="Benoit Maillot" className="w-full h-full object-cover" />
+            <img src={assetUrl('assets/avatar.jpg')} alt="Benoit Maillot" className="w-full h-full object-cover" />
           </div>
           <div className="mt-6 flex items-center gap-2 animate-fade-in">
             <span className="inline-block w-3 h-3 rounded-full bg-green-400 animate-pulse"></span>
@@ -86,7 +87,7 @@ export default function Accueil() {
             >
               {t.cta}
             </button>
-            <a href="/assets/CV_Benoit_Maillot.pdf" download className="mt-4 inline-flex items-center px-4 py-3 bg-white/10 text-white rounded-lg hover:bg-white/20 transition">Télécharger CV</a>
+            <a href={assetUrl('assets/CV_Benoit_Maillot.pdf')} download className="mt-4 inline-flex items-center px-4 py-3 bg-white/10 text-white rounded-lg hover:bg-white/20 transition">Télécharger CV</a>
           </div>
         </div>
       </div>

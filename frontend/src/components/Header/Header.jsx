@@ -5,6 +5,7 @@ const sectionIds = ['about', 'projects', 'skills', 'contact'];
 import { HashLink } from 'react-router-hash-link';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FaUser, FaProjectDiagram, FaTools, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { assetUrl } from '../../utils/asset';
 
 // --- Composants Internes ---
 function BurgerMenu({ onClick, open }) {
@@ -208,7 +209,7 @@ function Header({ language = 'fr', onLanguageChange, isOnline = true }) {
         </select>
         {/* Avatar cliquable vers À propos */}
         <HashLink smooth to="/portfolio-react/portfolio#about" className="w-10 h-10 rounded-full overflow-hidden border-2 border-cyan-300 shadow focus:outline-none focus:ring-2 focus:ring-cyan-400">
-          <img src="/assets/avatar.jpg" alt="Avatar" className="w-full h-full object-cover" />
+          <img src={assetUrl('assets/avatar.jpg')} alt="Avatar" className="w-full h-full object-cover" />
         </HashLink>
         <BurgerMenu onClick={() => setMenuOpen(!menuOpen)} open={menuOpen} />
       </div>
