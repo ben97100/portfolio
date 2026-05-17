@@ -8,7 +8,7 @@ import Accueil from './components/Accueil/Accueil';
 import About from './components/About/About';
 import Projects from './components/Projects/Projects';
 import Skills from './components/Skills/Skills';
-import Timeline from './components/Timeline/Timeline';
+// import Timeline from './components/Timeline/Timeline';
 import Certifications from './components/Certifications/Certifications';
 import Map from './components/Map/Map';
 import Contact from './components/Contact/Contact';
@@ -21,15 +21,15 @@ import './styles.css';
 
 export const LanguageContext = React.createContext('fr');
 
-function Home() {
+
+function Portfolio() {
   return (
     <>
-      <Accueil />
       <FadeIn><About /></FadeIn>
       <FadeIn delay={100}><Projects /></FadeIn>
       <FadeIn delay={200}><Skills /></FadeIn>
       <FadeIn delay={150}><Stats /></FadeIn>
-      <FadeIn delay={300}><Timeline /></FadeIn>
+      {/* <FadeIn delay={300}><Timeline /></FadeIn> */}
       <FadeIn delay={400}><Map /></FadeIn>
       <FadeIn delay={500}><Contact /></FadeIn>
       <Footer />
@@ -79,8 +79,10 @@ function App() {
         {/* Admin button removed */}
         <Header showOnline={showOnline} showSocial={showSocial} language={language} onLanguageChange={setLanguage} />
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Accueil />} />
+          <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/settings" element={<Settings darkMode={darkMode} setDarkMode={setDarkMode} language={language} setLanguage={setLanguage} showOnline={showOnline} setShowOnline={setShowOnline} showSocial={showSocial} setShowSocial={setShowSocial} />} />
+          <Route path="*" element={<Accueil />} />
         </Routes>
         <BackToTop />
       </BrowserRouter>

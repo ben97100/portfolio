@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { LanguageContext } from '../../main.jsx';
 import { FaUniversity, FaGraduationCap } from 'react-icons/fa';
-import FadeIn from '../Animations/FadeIn'; // Importe ton nouveau composant d'animation
+import FadeIn from '../Animations/FadeIn';
 import './Certifications.css';
 
 const certData = {

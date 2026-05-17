@@ -11,9 +11,9 @@ const statsData = {
 };
 
 const stats = [
-  { key: 'projects', value: 15, icon: FaProjectDiagram },
-  { key: 'years', value: 4, icon: FaCode }, // Mis à jour à 4 ans
-  { key: 'skills', value: 11, icon: FaLaptopCode }, // Mis à jour pour correspondre à ta liste de skills
+  { key: 'projects', value: 10, icon: FaProjectDiagram },
+  { key: 'years', value: 2, icon: FaCode },
+  { key: 'skills', value: 8, icon: FaLaptopCode },
 ];
 
 export default function Stats() {
@@ -21,24 +21,24 @@ export default function Stats() {
   const t = statsData[language] || statsData.fr;
 
   return (
-    <section id="stats" className="stats-section">
-      <div className="stats-container">
+    <section id="stats" className="py-16 bg-gradient-to-br from-blue-800 to-cyan-700">
+      <div className="max-w-4xl mx-auto px-6">
         <FadeIn>
-          <h2 className="stats-title">{t.title}</h2>
+          <h2 className="text-3xl font-extrabold text-white mb-6">{t.title}</h2>
         </FadeIn>
-        
-        <div className="stats-grid">
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {stats.map((stat, i) => {
             const Icon = stat.icon;
             const label = t[stat.key];
             return (
               <FadeIn key={i} delay={i * 150}>
-                <div className="stat-card">
-                  <div className="stat-icon-wrapper">
-                    <Icon className="stat-icon" />
+                <div className="bg-white/6 rounded-2xl p-6 shadow-lg flex flex-col items-center gap-3">
+                  <div className="p-3 bg-cyan-400 rounded-xl text-blue-900 shadow-md">
+                    <Icon className="w-6 h-6" />
                   </div>
-                  <div className="stat-value">{stat.value}+</div>
-                  <div className="stat-label">{label}</div>
+                  <div className="text-3xl font-extrabold text-white">{stat.value}+</div>
+                  <div className="text-sm text-white/80">{label}</div>
                 </div>
               </FadeIn>
             );

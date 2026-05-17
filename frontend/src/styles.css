@@ -1,46 +1,9 @@
-/* =========================================
-   DESIGN SYSTEM (Variables Globales)
-   ========================================= */
-:root {
-  /* Couleurs Theme Dark (Epitech Style) */
-  --bg-navy: #0a192f;
-  --bg-light-navy: #112240;
-  --cyan: #64ffda;
-  --text-main: #ccd6f6;
-  --text-dim: #8892b0;
-  --white: #e6f1ff;
-  --error: #f44336;
 
-  /* Transitions & Animation Speed */
-  --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-/* =========================================
-   RESET & BASE
-   ========================================= */
-* { 
-  margin: 0; 
-  padding: 0; 
-  box-sizing: border-box; 
-}
-
-html {
-  scroll-behavior: smooth;
-  /* Personnalisation de la scrollbar pour Windows */
-  scrollbar-width: thin;
-  scrollbar-color: var(--cyan) var(--bg-navy);
-}
-
-body {
-  font-family: 'Inter', -apple-system, system-ui, sans-serif;
-  background-color: var(--bg-navy);
-  color: var(--text-main);
-  line-height: 1.6;
-  transition: background 0.3s ease, color 0.3s ease;
-  overflow-x: hidden;
-}
-
-/* Sélection de texte */
+/* Ajoutez ici vos styles personnalisés si besoin */
 ::selection {
   background-color: rgba(100, 255, 218, 0.2);
   color: var(--cyan);

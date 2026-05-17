@@ -10,11 +10,10 @@ const texts = {
   es: { title: 'Ajustes', theme: 'Tema', light: 'Claro', dark: 'Oscuro', language: 'Idioma', fontSize: 'Tamaño fuente', normal: 'Normal', large: 'Grande', highContrast: 'Alto contraste', showOnline: 'Estado en línea', showSocial: 'Redes sociales', reset: 'Restablecer' },
 };
 
-export default function Settings({ prefs, setPrefs, language, setLanguage, isAdmin }) {
+export default function Settings({ prefs, setPrefs, language, setLanguage}) {
   const { language: currentLang } = useContext(LanguageContext);
   const t = texts[currentLang] || texts.fr;
 
-  // Gestion de la taille de police & contraste via useEffect
   const [fontSize, setFontSize] = React.useState('normal');
   const [highContrast, setHighContrast] = React.useState(false);
 

@@ -14,29 +14,27 @@ export default function Footer() {
   const t = texts[language] || texts.fr;
 
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        {/* Social Links avec Icônes Pro */}
-        <div className="footer-socials">
-          <a href="https://github.com/benoitmaillot" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <FaGithub />
-          </a>
-          <a href="https://linkedin.com/in/benoitmaillot" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <FaLinkedin />
-          </a>
-          <a href="mailto:Benoit.Maillot@epitech.eu" aria-label="Email">
-            <FaEnvelope />
-          </a>
+    <footer className="bg-blue-900/70 backdrop-blur-lg py-8 mt-12 border-t border-white/5">
+      <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <div className="text-white font-bold text-lg">Benoit Maillot</div>
+          <div className="flex items-center gap-3 text-white/80">
+            <a href="https://github.com/ben97100" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-cyan-300 transition">
+              <FaGithub />
+            </a>
+            <a href="https://www.linkedin.com/in/benoît-maillot-5551bb347" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-cyan-300 transition">
+              <FaLinkedin />
+            </a>
+            <a href="mailto:Benoit.Maillot@epitech.eu" aria-label="Email" className="hover:text-cyan-300 transition">
+              <FaEnvelope />
+            </a>
+          </div>
         </div>
 
-        {/* Texte de Copyright */}
-        <p className="footer-copyright">{t.copyright}</p>
+        <p className="text-white/70 text-sm">{t.copyright}</p>
 
-        {/* Liens secondaires */}
-        <div className="footer-bottom-links">
-          <a href="/mentions-legales.md" target="_blank" rel="noopener noreferrer" className="legal-link">
-            {t.legal}
-          </a>
+        <div>
+          <a href="/mentions-legales.md" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-cyan-300 transition">{t.legal}</a>
         </div>
       </div>
     </footer>

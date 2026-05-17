@@ -9,7 +9,6 @@ export default function FadeIn({ children, delay = 0 }) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          // On utilise le délai ici
           setTimeout(() => setVisible(true), delay);
           observer.unobserve(domRef.current);
         }

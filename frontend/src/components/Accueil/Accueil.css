@@ -1,7 +1,6 @@
-/* Accueil.css */
 .hero-section {
   min-height: 100vh;
-  background-color: #0a192f; /* Bleu très sombre "Tech" */
+  background-color: #0a192f;
   display: flex;
   align-items: center;
   position: relative;
@@ -9,7 +8,6 @@
   color: #e6f1ff;
 }
 
-/* Effet de lueur en arrière-plan */
 .hero-glow {
   position: absolute;
   top: 0;
@@ -28,7 +26,6 @@
   z-index: 1;
 }
 
-/* Badge de statut */
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -39,7 +36,7 @@
   border-radius: 50px;
   font-size: 0.9rem;
   font-weight: 500;
-  color: #64ffda; /* Cyan Epitech-style */
+  color: #64ffda;
   margin-bottom: 2rem;
 }
 
@@ -78,7 +75,6 @@
   margin-bottom: 1.5rem;
 }
 
-/* Slider de texte */
 .hero-slider {
   height: 40px;
   position: relative;
@@ -100,7 +96,6 @@
   transform: translateY(0);
 }
 
-/* Boutons et Scroll */
 .btn-primary {
   display: inline-block;
   padding: 1.2rem 2.5rem;
@@ -143,39 +138,25 @@
   100% { transform: translate(-50%, 20px); opacity: 0; }
 }
 
-/* Avatar Frame */
 .avatar-frame {
   position: relative;
   width: 300px;
   height: 300px;
 }
 
-.avatar-frame::before {
-  content: '';
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  right: -20px;
-  bottom: -20px;
-  border: 2px solid #64ffda;
-  border-radius: 4px;
-  z-index: -1;
-}
 
 .hero-avatar {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 4px;
-  filter: grayscale(100%) contrast(1.2);
-  transition: all 0.3s ease;
+  /* No filter for normal color image */
+  box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  display: block;
 }
 
-.hero-avatar:hover {
-  filter: none;
-}
+/* Remove hover effect for Accueil avatar */
 
-/* Responsive */
 @media (max-width: 968px) {
   .hero-main {
     grid-template-columns: 1fr;

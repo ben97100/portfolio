@@ -3,7 +3,6 @@ import { LanguageContext } from '../../main.jsx';
 import FadeIn from '../Animations/FadeIn';
 import './Contact.css';
 
-
 const texts = {
   fr: {
     title: 'Contact',
@@ -57,8 +56,7 @@ export default function Contact() {
     e.preventDefault();
     const formData = new FormData(e.target);
     const data = Object.fromEntries(formData);
-    
-    // Ton système de validation actuel est parfait
+
     const validationErrors = validate(data);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -80,65 +78,46 @@ export default function Contact() {
       } else {
         setStatus('error');
       }
-    } catch {
+    } catch (err) {
       setStatus('error');
     }
-  };
+  }
 
   return (
-    <section id="contact" className="contact-section">
-      <div className="contact-container">
+    <section id="contact" className="py-16 bg-gradient-to-br from-blue-700 to-cyan-600">
+      <div className="max-w-3xl mx-auto px-6">
         <FadeIn>
-          <h2 className="contact-title">{t.title}</h2>
-          <p className="contact-subtitle">{t.note}</p>
-        </FadeIn>
+          <h2 className="text-3xl font-extrabold text-white mb-2">{t.title}</h2>
+          <p className="text-white/90 mb-6">{t.note}</p>
 
-        <FadeIn delay={200}>
-          <form onSubmit={handleSubmit} className="contact-form">
-            <div className="form-group">
-              <label htmlFor="name">{t.nameLabel}</label>
-              <input 
-                id="name" 
-                name="name" 
-                className={errors.name ? 'error' : ''} 
-                placeholder={t.namePlaceholder} 
-              />
-              {errors.name && <span className="error-message">{errors.name}</span>}
-            </div>
+          <form className="grid grid-cols-1 gap-4 bg-white/6 p-6 rounded-2xl shadow-lg" onSubmit={handleSubmit} noValidate>
+            <label className="flex flex-col text-white">
+              <span className="mb-1">{t.nameLabel}</span>
+              <input className="p-3 rounded-md bg-white/10 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-cyan-300" type="text" name="name" placeholder={t.namePlaceholder} aria-invalid={errors.name ? 'true' : 'false'} />
+              {errors.name && <small className="text-red-300 mt-1">{errors.name}</small>}
+            </label>
 
-            <div className="form-group">
-              <label htmlFor="email">{t.emailLabel}</label>
-              <input 
-                id="email" 
-                name="email" 
-                type="email"
-                className={errors.email ? 'error' : ''} 
-                placeholder={t.emailPlaceholder} 
-              />
-              {errors.email && <span className="error-message">{errors.email}</span>}
-            </div>
+            <label className="flex flex-col text-white">
+              <span className="mb-1">{t.emailLabel}</span>
+              <input className="p-3 rounded-md bg-white/10 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-cyan-300" type="email" name="email" placeholder={t.emailPlaceholder} aria-invalid={errors.email ? 'true' : 'false'} />
+              {errors.email && <small className="text-red-300 mt-1">{errors.email}</small>}
+            </label>
 
-            <div className="form-group">
-              <label htmlFor="message">{t.message}</label>
-              <textarea 
-                id="message" 
-                name="message" 
-                rows={5}
-                className={errors.message ? 'error' : ''} 
-                placeholder={t.messagePlaceholder} 
-              />
-              {errors.message && <span className="error-message">{errors.message}</span>}
-            </div>
+            <label className="flex flex-col text-white">
+              <span className="mb-1">{t.message}</span>
+              <textarea className="p-3 rounded-md bg-white/10 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-cyan-300 min-h-[140px]" name="message" placeholder={t.messagePlaceholder} aria-invalid={errors.message ? 'true' : 'false'} />
+              {errors.message && <small className="text-red-300 mt-1">{errors.message}</small>}
+            </label>
 
-            <button type="submit" className="submit-btn" disabled={status === 'sending'}>
-              {status === 'sending' ? t.sending : t.send}
-            </button>
-
-            {status && status !== 'sending' && (
-              <div className={`status-msg ${status}`}>
-                {status === 'sent' ? t.sent : t.error}
+            <div className="flex items-center justify-between">
+              <button type="submit" className="px-5 py-3 bg-gradient-to-r from-cyan-400 to-blue-600 text-white font-bold rounded-lg shadow hover:scale-105 transition-transform" disabled={status === 'sending'}>
+                {status === 'sending' ? t.sending : t.send}
+              </button>
+              <div className="text-sm">
+                {status === 'sent' && <span className="text-green-300">{t.sent}</span>}
+                {status === 'error' && <span className="text-red-300">{t.error}</span>}
               </div>
-            )}
+            </div>
           </form>
         </FadeIn>
       </div>

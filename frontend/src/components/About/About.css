@@ -33,7 +33,7 @@
 .about-description {
   font-size: 1.15rem;
   color: #fff;
-  flex: 1; /* Permet au texte de prendre l'espace restant */
+  flex: 1;
   min-width: 250px;
 }
 
@@ -58,33 +58,31 @@
 }
 
 
-/*===================================================================================*/
-/*==============================Responsive Design====================================*/
 @media (max-width: 768px) {
   .about-content {
-    flex-direction: column; /* Empile l'image et le texte verticalement */
-    text-align: center;     /* Centre le texte pour un meilleur look mobile */
+    flex-direction: column;
+    text-align: center;
     gap: 1.5rem;
   }
 
   .about-avatar {
-    width: 120px;           /* On réduit légèrement la taille sur mobile */
+    width: 120px;
     height: 120px;
-    margin: 0 auto;         /* Centre l'image horizontalement */
+    margin: 0 auto;
   }
 
   .about-description {
-    font-size: 1rem;        /* Texte un peu plus petit pour la lisibilité */
-    min-width: 100%;        /* Prend toute la largeur disponible */
+    font-size: 1rem;
+    min-width: 100%;
   }
 
   .about-title {
-    font-size: 1.8rem;      /* Titre mieux proportionné */
+    font-size: 1.8rem;
   }
 
   .cv-button {
-    width: 100%;            /* Le bouton prend toute la largeur (plus facile à cliquer) */
+    width: 100%;
     max-width: 250px;
-    margin: 2rem auto 0;    /* Centre le bouton */
+    margin: 2rem auto 0;
   }
 }
