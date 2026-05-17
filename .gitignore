@@ -1,0 +1,41 @@
+# Node
+node_modules/
+npm-debug.log*
+.yarn-debug.log*
+.yarn-error.log*
+.pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+frontend/dist/
+
+# Vite and cache
+.vite/
+.cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs
+*.log
+
+# OS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Tests
+coverage/
+
+# Misc
+*.tgz
+*.lock
+
+# local settings
+/local.settings.json
