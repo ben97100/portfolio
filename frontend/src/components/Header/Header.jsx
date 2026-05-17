@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 // Utilitaire pour détecter la section active (scrollspy)
-const sectionIds = ['about', 'projects', 'skills', 'contact'];
+const sectionIds = ['about', 'projects', 'skills', 'timeline', 'certifications', 'blog', 'contact'];
 
 import { HashLink } from 'react-router-hash-link';
 import { useLocation, useNavigate } from 'react-router-dom';

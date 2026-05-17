@@ -17,6 +17,9 @@ import Loader from './components/Loader/Loader';
 import FadeIn from './components/Animations/FadeIn';
 import BackToTop from './components/BackToTop/BackToTop';
 import Stats from './components/Stats/Stats';
+import Blog from './components/Blog/Blog';
+import Chatbot from './components/Chatbot/Chatbot';
+import MusicPlayer from './components/MusicPlayer/MusicPlayer';
 import './styles.css';
 
 export const LanguageContext = React.createContext('fr');
@@ -32,8 +35,11 @@ function Portfolio() {
       <FadeIn delay={300}><Timeline /></FadeIn>
       <FadeIn delay={350}><Certifications /></FadeIn>
       <FadeIn delay={400}><Map /></FadeIn>
+      <FadeIn delay={500}><Blog /></FadeIn>
       <FadeIn delay={500}><Contact /></FadeIn>
       <Footer />
+      <Chatbot />
+      <MusicPlayer />
     </>
   );
 }
