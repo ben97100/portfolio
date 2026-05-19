@@ -1,6 +1,5 @@
 
 import { useEffect, useRef, useState } from "react";
-import { useLanguage } from "../../hooks";
 import "./Header.css";
 
 const DownloadIcon = () => (

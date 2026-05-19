@@ -1,6 +1,7 @@
 import React, { useContext, useState, useEffect } from 'react';
 import { LanguageContext } from '../../main.jsx';
-import { FaReact, FaJs, FaNodeJs, FaPython, FaDocker, FaGitAlt, FaFigma, SiPostgresql } from 'react-icons/fa';
+import { FaReact, FaJs, FaNodeJs, FaPython, FaDocker, FaGitAlt, FaFigma } from 'react-icons/fa';
+import { SiPostgresql } from 'react-icons/si';
 import FadeIn from '../Animations/FadeIn';
 import './Skills.css';
 
