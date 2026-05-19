@@ -9,7 +9,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/B-POR-200-RUN-1-1-portfolio-4/',
+  base: '/',
 
   
   // Alias pour imports plus propres
