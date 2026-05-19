@@ -1,31 +1,56 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 
-// https://vitejs.dev/config/
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import { resolve, dirname } from 'path'
+import { fileURLToPath } from 'url'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
+
+// https://vite.dev/config/
 export default defineConfig({
-  // 'base' est crucial pour le déploiement GitHub Pages
-  // Si ton dépôt s'appelle "portfolio-react", mets '/portfolio-react/'
-  base: '/B-POR-200-RUN-1-1-portfolio-4/', 
-  
   plugins: [react()],
   
-  server: {
-    port: 5174,
-    open: true, // Ouvre le navigateur automatiquement au lancement
-    host: true, // Permet l'accès via ton réseau local (pratique pour tester sur mobile)
+  // Alias pour imports plus propres
+  resolve: {
+    alias: {
+      '@': resolve(__dirname, './src'),
+      '@components': resolve(__dirname, './src/components'),
+      '@hooks': resolve(__dirname, './src/hooks'),
+      '@data': resolve(__dirname, './src/data'),
+      '@context': resolve(__dirname, './src/context'),
+      '@assets': resolve(__dirname, './src/assets'),
+    },
   },
-
+  
+  // Optimisations build
   build: {
-    outDir: 'dist',
-    sourcemap: false, // Désactive les sourcemaps en prod pour plus de légèreté
-    minify: 'terser', // Compression maximale
+    target: 'esnext',
+    minify: 'esbuild',
+    cssMinify: true,
     rollupOptions: {
       output: {
-        // Organise tes fichiers dans le dossier dist
-        chunkFileNames: 'assets/js/[name]-[hash].js',
-        entryFileNames: 'assets/js/[name]-[hash].js',
-        assetFileNames: 'assets/[ext]/[name]-[hash].[ext]',
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom'],
+          'leaflet-vendor': ['leaflet', 'react-leaflet'],
+        },
       },
     },
   },
-});
+  
+  // Optimisation dev
+  server: {
+    open: true,
+    port: 5173,
+    // SPA fallback - redirige toutes les routes vers index.html
+    historyApiFallback: true,
+  },
+  
+  // Configuration preview (npm run preview)
+  preview: {
+    port: 4173,
+  },
+  
+  // Ajouter le fichier _redirects pour Netlify/Vercel
+  appType: 'spa',
+})
+

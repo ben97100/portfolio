@@ -1,270 +1,262 @@
-import React, { useState, useEffect } from 'react';
-// Utilitaire pour détecter la section active (scrollspy)
-const sectionIds = ['about', 'projects', 'skills', 'timeline', 'certifications', 'blog', 'contact'];
 
-import { HashLink } from 'react-router-hash-link';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { FaUser, FaProjectDiagram, FaTools, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
-import { assetUrl } from '../../utils/asset';
+import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../../hooks";
+import "./Header.css";
 
-// --- Composants Internes ---
-function BurgerMenu({ onClick, open }) {
+const DownloadIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="7 10 12 15 17 10" />
+    <line x1="12" y1="15" x2="12" y2="3" />
+  </svg>
+);
+
+const SunIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="5" />
+    <line x1="12" y1="1" x2="12" y2="3" />
+    <line x1="12" y1="21" x2="12" y2="23" />
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+    <line x1="1" y1="12" x2="3" y2="12" />
+    <line x1="21" y1="12" x2="23" y2="12" />
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+  </svg>
+);
+
+const MoonIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </svg>
+);
+
+const GitHubIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+  </svg>
+);
+
+const LinkedInIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+  </svg>
+);
+
+const GlobeIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10" />
+    <line x1="2" y1="12" x2="22" y2="12" />
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+  </svg>
+);
+
+const NAV_SECTIONS = ["home", "projects", "services", "blog", "contact"];
+
+const getInitialTheme = () => {
+  if (typeof window !== "undefined") {
+    const saved = localStorage.getItem("theme");
+    if (saved) {
+      document.documentElement.setAttribute("data-theme", saved);
+      return saved === "dark";
+    }
+  }
+  return true;
+};
+
+function NavLink({ section, activeSection, onClick, t }) {
+  const label = t.nav[section] || (section === "skills" ? "Skills" : section);
+  return (
+    <a
+      href={`#${section}`}
+      className={activeSection === section ? "active" : ""}
+      onClick={onClick}
+    >
+      {label}
+    </a>
+  );
+}
+
+function SocialLinks() {
+  return (
+    <div className="header__socials">
+      <a href="https://github.com/ben97100" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="social-link">
+        <GitHubIcon />
+      </a>
+      <a href="https://linkedin.com/in/benoit-maillot-5551bb347" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-link">
+        <LinkedInIcon />
+      </a>
+    </div>
+  );
+}
+
+function LanguageSelector({ lang, langMenuOpen, setLangMenuOpen, handleLangChange }) {
+  return (
+    <div className="lang-selector">
+      <button
+        className="lang-btn"
+        onClick={() => setLangMenuOpen(!langMenuOpen)}
+        aria-expanded={langMenuOpen}
+        aria-haspopup="listbox"
+      >
+        <GlobeIcon />
+        <span>{lang}</span>
+      </button>
+      {langMenuOpen && (
+        <div className="lang-dropdown" role="listbox">
+          {["FR", "EN"].map((l) => (
+            <button
+              key={l}
+              className={`lang-option ${lang === l ? "active" : ""}`}
+              onClick={() => handleLangChange(l)}
+              role="option"
+              aria-selected={lang === l}
+            >
+              {l === "FR" ? "🇫🇷 FR" : "🇬🇧 EN"}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ThemeToggle({ isDark, toggleTheme }) {
   return (
     <button
-      className="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
-      onClick={onClick}
-      aria-label="Menu"
-      aria-expanded={open}
+      className="theme-toggle"
+      onClick={toggleTheme}
+      aria-label={isDark ? "Activer le mode clair" : "Activer le mode sombre"}
     >
-      <span
-        className={`block w-7 h-1 bg-white rounded transition-all duration-300 mb-1 ${open ? 'rotate-45 translate-y-2' : ''}`}
-      ></span>
-      <span
-        className={`block w-7 h-1 bg-white rounded transition-all duration-300 mb-1 ${open ? 'opacity-0' : ''}`}
-      ></span>
-      <span
-        className={`block w-7 h-1 bg-white rounded transition-all duration-300 ${open ? '-rotate-45 -translate-y-2' : ''}`}
-      ></span>
+      {isDark ? <SunIcon /> : <MoonIcon />}
     </button>
   );
 }
 
-function OnlineStatus({ isOnline }) {
+
+function Burger({ isOpen, onClick, btnRef }) {
   return (
-    <span
-      className={`inline-block w-3 h-3 rounded-full mr-2 ${isOnline ? 'bg-green-400' : 'bg-red-400'} animate-pulse`}
-      aria-label={isOnline ? 'En ligne' : 'Hors ligne'}
-      title={isOnline ? 'En ligne' : 'Hors ligne'}
-    />
+    <button
+      ref={btnRef}
+      className={`burger ${isOpen ? "burger--open" : ""}`}
+      type="button"
+      aria-label={isOpen ? "Close menu" : "Open menu"}
+      aria-expanded={isOpen}
+      aria-controls="mobile-menu"
+      onClick={onClick}
+    >
+      <span className="burger__line" />
+      <span className="burger__line" />
+      <span className="burger__line" />
+    </button>
   );
 }
 
-const navLabels = {
-  fr: { home: 'Accueil', about: 'À propos', projects: 'Projets', skills: 'Compétences', contact: 'Contact', settings: 'Paramètres' },
-  en: { home: 'Home', about: 'About', projects: 'Projects', skills: 'Skills', contact: 'Contact', settings: 'Settings' },
-  es: { home: 'Inicio', about: 'Acerca de', projects: 'Proyectos', skills: 'Habilidades', contact: 'Contacto', settings: 'Ajustes' },
-};
+export default function Header({ activeSection, isScrolled }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isDark, setIsDark] = useState(getInitialTheme);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const btnRef = useRef(null);
+  const { lang, changeLang, t } = useLanguage();
 
-function Header({ language = 'fr', onLanguageChange, isOnline = true }) {
-  const navigate = useNavigate();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [darkMode, setDarkMode] = useState(() => {
-    const stored = localStorage.getItem('darkMode');
-    return stored ? JSON.parse(stored) : false;
-  });
-  const [activeSection, setActiveSection] = useState('about');
-  const t = navLabels[language] || navLabels.fr;
-  const location = useLocation();
-  const isLanding = location.pathname === '/';
+  const toggleTheme = () => {
+    const newTheme = isDark ? "light" : "dark";
+    setIsDark(!isDark);
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+  };
 
-  // Effet de shadow dynamique au scroll
+  const handleLangChange = (newLang) => {
+    changeLang(newLang);
+    setLangMenuOpen(false);
+  };
+
+  const closeMenu = () => setIsOpen(false);
+
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-      // Scrollspy
-      let found = 'about';
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 80 && rect.bottom > 80) {
-            found = id;
-            break;
-          }
-        }
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [isOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+        setLangMenuOpen(false);
+        btnRef.current?.focus();
       }
-      setActiveSection(found);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Switch dark/light mode
-  useEffect(() => {
-    localStorage.setItem('darkMode', JSON.stringify(darkMode));
-    document.body.classList.toggle('dark', darkMode);
-  }, [darkMode]);
-
-  // Fermer le menu après clic (mobile)
-  const closeMenu = () => setMenuOpen(false);
-
-  // Affiche le header sur la landing page, mais adapte la navigation
-
-  // Animation d'apparition slide/fade
   return (
-    <header className={`sticky top-0 z-40 w-full bg-blue-800/60 backdrop-blur-2xl bg-opacity-80 ${scrolled ? 'shadow-2xl' : 'shadow'} flex items-center justify-between px-4 md:px-10 h-16 animate-fade-in transition-shadow duration-300 border-b border-blue-600 motion-safe:animate-slide-down rounded-b-2xl`} style={{backdropFilter:'blur(18px)'}}>
-      <div className="flex items-center gap-3">
-        {/* Titre dynamique de la section active */}
-        <span className="hidden md:inline-block text-cyan-200 font-semibold text-base mr-4 animate-fade-in" aria-live="polite">
-          {activeSection === 'about' && t.about}
-          {activeSection === 'projects' && t.projects}
-          {activeSection === 'skills' && t.skills}
-          {activeSection === 'contact' && t.contact}
-        </span>
-        {/* Logo ou icône */}
-        <button
-          className="flex items-center gap-2 text-cyan-300 hover:text-cyan-400 focus:outline-none"
-          onClick={() => window.location.href = '/'}
-          aria-label="Retour à l'accueil"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7">
-            <path d="M12 3l9 9-1.5 1.5L18 12.5V20a1 1 0 01-1 1h-3v-5H10v5H7a1 1 0 01-1-1v-7.5l-1.5 1.5L3 12l9-9z" />
-          </svg>
-          <span className="font-extrabold text-white text-lg md:text-2xl tracking-tight">Benoit Maillot</span>
-        </button>
-        <OnlineStatus isOnline={isOnline} />
-      </div>
-      <nav className="hidden md:flex items-center gap-6">
-        <button
-          className={`group flex items-center gap-2 text-white hover:text-cyan-400 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 px-2 py-1 rounded relative ${activeSection === 'about' ? 'font-bold underline underline-offset-8' : ''}`}
-          onClick={() => {
-            if (location.pathname === '/portfolio') {
-              document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-            } else {
-              navigate('/portfolio');
-              setTimeout(() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }), 300);
-            }
-            closeMenu();
-          }}
-          aria-label={t.about}
-        >
-          <FaUser className="text-cyan-300 group-hover:scale-110 transition-transform" />
-          <span className="group-hover:underline group-hover:underline-offset-8 group-hover:translate-y-[-2px] transition-all">{t.about}</span>
-        </button>
-        <button
-          className={`group flex items-center gap-2 text-white hover:text-cyan-400 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 px-2 py-1 rounded relative ${activeSection === 'projects' ? 'font-bold underline underline-offset-8' : ''}`}
-          onClick={() => {
-            if (location.pathname === '/portfolio') {
-              document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-            } else {
-              navigate('/portfolio');
-              setTimeout(() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }), 300);
-            }
-            closeMenu();
-          }}
-          aria-label={t.projects}
-        >
-          <FaProjectDiagram className="text-cyan-300 group-hover:scale-110 transition-transform" />
-          <span className="group-hover:underline group-hover:underline-offset-8 group-hover:translate-y-[-2px] transition-all">{t.projects}</span>
-        </button>
-        <button
-          className={`group flex items-center gap-2 text-white hover:text-cyan-400 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 px-2 py-1 rounded relative ${activeSection === 'skills' ? 'font-bold underline underline-offset-8' : ''}`}
-          onClick={() => {
-            if (location.pathname === '/portfolio') {
-              document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
-            } else {
-              navigate('/portfolio');
-              setTimeout(() => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }), 300);
-            }
-            closeMenu();
-          }}
-          aria-label={t.skills}
-        >
-          <FaTools className="text-cyan-300 group-hover:scale-110 transition-transform" />
-          <span className="group-hover:underline group-hover:underline-offset-8 group-hover:translate-y-[-2px] transition-all">{t.skills}</span>
-        </button>
-        <button
-          className={`group flex items-center gap-2 text-white hover:text-cyan-400 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 px-2 py-1 rounded relative ${activeSection === 'contact' ? 'font-bold underline underline-offset-8' : ''}`}
-          onClick={() => {
-            if (location.pathname === '/portfolio') {
-              document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-            } else {
-              navigate('/portfolio');
-              setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 300);
-            }
-            closeMenu();
-          }}
-          aria-label={t.contact}
-        >
-          <FaEnvelope className="text-cyan-300 group-hover:scale-110 transition-transform" />
-          <span className="group-hover:underline group-hover:underline-offset-8 group-hover:translate-y-[-2px] transition-all">{t.contact}</span>
-        </button>
-      </nav>
-      <div className="flex items-center gap-4">
-        {/* Switch dark/light mode */}
-        <button
-          className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-700 hover:bg-blue-600 text-yellow-300 dark:text-blue-300 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400"
-          onClick={() => setDarkMode(d => !d)}
-          aria-label={darkMode ? 'Activer le mode clair' : 'Activer le mode sombre'}
-        >
-          {darkMode ? (
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-6 h-6">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.07l-.71.71M21 12h-1M4 12H3m16.66 5.66l-.71-.71M4.05 4.93l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-          ) : (
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-6 h-6">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
-            </svg>
-          )}
-        </button>
-        <select
-          className="bg-blue-700 text-white rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-cyan-400"
-          value={language}
-          onChange={e => onLanguageChange(e.target.value)}
-        >
-          <option value="fr">FR</option>
-          <option value="en">EN</option>
-          <option value="es">ES</option>
-        </select>
-        {/* Avatar cliquable vers À propos */}
-        <HashLink smooth to="/portfolio-react/portfolio#about" className="w-10 h-10 rounded-full overflow-hidden border-2 border-cyan-300 shadow focus:outline-none focus:ring-2 focus:ring-cyan-400">
-          <img src={assetUrl('assets/avatar.jpg')} alt="Avatar" className="w-full h-full object-cover" />
-        </HashLink>
-        <BurgerMenu onClick={() => setMenuOpen(!menuOpen)} open={menuOpen} />
-      </div>
-      {/* Menu mobile animé */}
-      <div className={`fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 ${menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
-        onClick={closeMenu}
-        aria-hidden={!menuOpen}
-      />
-      <nav className={`fixed top-0 right-0 w-64 h-full bg-blue-900/95 flex flex-col items-center gap-6 py-16 shadow-2xl md:hidden z-50 transform transition-transform duration-300 ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`} aria-hidden={!menuOpen} style={{backdropFilter:'blur(12px)'}}>
-        <button
-          className="flex items-center gap-2 text-cyan-300 hover:text-cyan-400 focus:outline-none mb-2"
-          onClick={() => { window.location.href = '/portfolio-react/'; closeMenu(); }}
-          aria-label="Retour à l'accueil"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
-            <path d="M12 3l9 9-1.5 1.5L18 12.5V20a1 1 0 01-1 1h-3v-5H10v5H7a1 1 0 01-1-1v-7.5l-1.5 1.5L3 12l9-9z" />
-          </svg>
-          <span className="font-bold text-white">Accueil</span>
-        </button>
-        <HashLink smooth to="/portfolio-react/portfolio#about" className="group flex items-center gap-2 text-white text-lg hover:text-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 px-2 py-1 rounded" onClick={closeMenu} aria-label={t.about}>
-          <FaUser className="text-cyan-300 group-hover:scale-110 transition-transform" />
-          <span className="group-hover:underline group-hover:underline-offset-8 group-hover:translate-y-[-2px] transition-all">{t.about}</span>
-        </HashLink>
-        <HashLink smooth to="/portfolio-react/portfolio#projects" className="group flex items-center gap-2 text-white text-lg hover:text-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 px-2 py-1 rounded" onClick={closeMenu} aria-label={t.projects}>
-          <FaProjectDiagram className="text-cyan-300 group-hover:scale-110 transition-transform" />
-          <span className="group-hover:underline group-hover:underline-offset-8 group-hover:translate-y-[-2px] transition-all">{t.projects}</span>
-        </HashLink>
-        <HashLink smooth to="/portfolio-react/portfolio#skills" className="group flex items-center gap-2 text-white text-lg hover:text-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 px-2 py-1 rounded" onClick={closeMenu} aria-label={t.skills}>
-          <FaTools className="text-cyan-300 group-hover:scale-110 transition-transform" />
-          <span className="group-hover:underline group-hover:underline-offset-8 group-hover:translate-y-[-2px] transition-all">{t.skills}</span>
-        </HashLink>
-        <HashLink smooth to="/portfolio-react/portfolio#contact" className="group flex items-center gap-2 text-white text-lg hover:text-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 px-2 py-1 rounded" onClick={closeMenu} aria-label={t.contact}>
-          <FaEnvelope className="text-cyan-300 group-hover:scale-110 transition-transform" />
-          <span className="group-hover:underline group-hover:underline-offset-8 group-hover:translate-y-[-2px] transition-all">{t.contact}</span>
-        </HashLink>
+    <>
+      <a href="#main-content" className="skip-link">Skip to content</a>
 
-        {/* Switch dark/light mode mobile */}
-        <button
-          className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-700 hover:bg-blue-600 text-yellow-300 dark:text-blue-300 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400 mt-4"
-          onClick={() => { setDarkMode(d => !d); closeMenu(); }}
-          aria-label={darkMode ? 'Activer le mode clair' : 'Activer le mode sombre'}
-        >
-          {darkMode ? (
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-6 h-6">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.07l-.71.71M21 12h-1M4 12H3m16.66 5.66l-.71-.71M4.05 4.93l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-          ) : (
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-6 h-6">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
-            </svg>
-          )}
-        </button>
-      </nav>
-    </header>
+      <header className={`header ${isScrolled ? "header--scrolled" : ""}`}>
+        <div className="header__logo">
+          Benoit Maillot<span>.</span>
+          <span className="header__tagline">DJ / Dev</span>
+        </div>
+
+        <nav className="header__nav" aria-label="Primary navigation">
+          {NAV_SECTIONS.map((section) => (
+            <NavLink key={section} section={section} activeSection={activeSection} t={t} />
+          ))}
+        </nav>
+
+        <div className="header__cta">
+          <SocialLinks />
+          <LanguageSelector
+            lang={lang}
+            langMenuOpen={langMenuOpen}
+            setLangMenuOpen={setLangMenuOpen}
+            handleLangChange={handleLangChange}
+          />
+          <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
+          <a className="btn btn--ghost" href="/cv.pdf" download>
+            <DownloadIcon /> {t.cv}
+          </a>
+        </div>
+
+        <Burger isOpen={isOpen} onClick={() => setIsOpen((v) => !v)} btnRef={btnRef} />
+
+        <div
+          className={`overlay ${isOpen ? "overlay--open" : ""}`}
+          onClick={closeMenu}
+          aria-hidden={!isOpen}
+        />
+
+        <nav id="mobile-menu" className={`mobileMenu ${isOpen ? "mobileMenu--open" : ""}`} aria-label="Mobile navigation">
+          {NAV_SECTIONS.map((section) => (
+            <NavLink key={section} section={section} activeSection={activeSection} onClick={closeMenu} t={t} lang={lang} />
+          ))}
+
+          <div className="mobileMenu__controls">
+            <div className="mobileMenu__socials">
+              <a href="https://github.com/ton-username" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="social-link">
+                <GitHubIcon />
+              </a>
+              <a href="https://linkedin.com/in/ton-username" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-link">
+                <LinkedInIcon />
+              </a>
+            </div>
+
+            <div className="mobileMenu__settings">
+              <button className="lang-btn" onClick={() => handleLangChange(lang === "FR" ? "EN" : "FR")}>
+                <GlobeIcon />
+                <span>{lang === "FR" ? "EN" : "FR"}</span>
+              </button>
+              <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
+            </div>
+          </div>
+
+          <a className="btn btn--solid" href="/cv.pdf" download onClick={closeMenu}>
+            <DownloadIcon /> {t.downloadCv}
+          </a>
+        </nav>
+      </header>
+    </>
   );
 }
-
-export default Header;
