@@ -69,10 +69,11 @@ export default function Contact() {
     setStatus('sending');
 
     try {
-      const response = await fetch('https://formspree.io/f/xjgellre', {
+      const apiUrl = import.meta.env.VITE_API_URL;
+      const response = await fetch(`${apiUrl}/api/contact`, {
         method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' }
+        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/json' }
       });
       if (response.ok) {
         setStatus('sent');

@@ -1,28 +1,9 @@
-import React, { useContext, useState } from 'react';
-import { LanguageContext } from '../../main.jsx';
+import React, { useContext, useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import FadeIn from '../Animations/FadeIn';
 import { assetUrl } from '../../utils/asset';
 import './Projects.css';
-
-const projectsData = {
-  fr: [
-    { title: 'Portfolio React', description: 'Site portfolio moderne avec React, Vite, multilingue et mode sombre.', link: 'https://benoitmaillot.github.io/portfolio-react/', github: 'https://github.com/benoitmaillot/portfolio-react', tags: ['React', 'Vite', 'JavaScript'], category: 'frontend', cover: 'assets/projects/portfolio-react.jpg' },
-    { title: 'TARDIS', description: 'Prédiction des retards de trains pour la SNCF avec dashboard Streamlit.', link: '#', github: 'https://github.com/EpitechBachelorPromo2028/B-DAT-200-RUN-2-1-tardis-1', tags: ['Python', 'Streamlit', 'ML'], category: 'DATA IA', cover: 'assets/projects/tardis.jpg' },
-    { title: 'NextBuy', description: 'Plateforme e-commerce complète pour les courses en ligne.', link: '#', github: 'https://github.com/benoitmaillot/B-DAT-201-RUN-2-1-nextbuy-1', tags: ['React', 'Node.js', 'MongoDB'], category: 'DATA IA', cover: 'assets/projects/nextbuy.jpg' },
-    { title: 'Todo App', description: 'Application de gestion de tâches avec stockage local et filtres.', link: '#', github: 'https://github.com/benoitmaillot/todo-app', tags: ['React', 'Localstorage', 'CSS'], category: 'frontend', cover: 'assets/projects/todo-app.jpg' },
-    { title: 'Yowl', description: 'Application de notation et review de films (Projet Epitech).', link: '#', github: 'https://github.com/benoitmaillot/B-TBM-100-RUN-1-1-yowl-3', tags: ['React', 'API', 'Web'], category: 'marketing', cover: 'assets/projects/yowl.jpg' },
-    { title: 'Owasp challenge', description: 'Challenge de cybersécurité OWASP avec vulnérabilités à exploiter.', link: '#', github: 'https://github.com/benoitmaillot/owasp-challenge', tags: ['Python', 'Security', 'Web'], category: 'cybersecurity', cover: 'assets/projects/owasp-challenge.jpg' }
-  ],
-  en: [
-    { title: 'React Portfolio', description: 'Modern portfolio with React, Vite, multilingual and dark mode.', link: 'https://benoitmaillot.github.io/portfolio-react/', github: 'https://github.com/benoitmaillot/portfolio-react', tags: ['React', 'Vite', 'JavaScript'], category: 'frontend', cover: 'assets/projects/portfolio-react.jpg' },
-    { title: 'TARDIS', description: 'Train delay prediction for SNCF with Streamlit dashboard.', link: '#', github: 'https://github.com/EpitechBachelorPromo2028/B-DAT-200-RUN-2-1-tardis-1', tags: ['Python', 'Streamlit', 'ML'], category: 'DATA IA', cover: 'assets/projects/tardis.jpg' },
-    { title: 'NextBuy', description: 'Full e-commerce platform for online shopping.', link: '#', github: 'https://github.com/benoitmaillot/B-DAT-201-RUN-2-1-nextbuy-1', tags: ['React', 'Node.js', 'MongoDB'], category: 'DATA IA', cover: 'assets/projects/nextbuy.jpg' },
-    { title: 'Todo App', description: 'Task management app with local storage and filters.', link: '#', github: 'https://github.com/benoitmaillot/todo-app', tags: ['React', 'Localstorage', 'CSS'], category: 'frontend', cover: 'assets/projects/todo-app.jpg' },
-    { title: 'Yowl', description: 'Movie rating and review application (Epitech Project).', link: '#', github: 'https://github.com/benoitmaillot/B-TBM-100-RUN-1-1-yowl-3', tags: ['React', 'API', 'Web'], category: 'marketing', cover: 'assets/projects/yowl.jpg' },
-    { title: 'Owasp challenge', description: 'OWASP cybersecurity challenge with exploitable vulnerabilities.', link: '#', github: 'https://github.com/benoitmaillot/owasp-challenge', tags: ['Python', 'Security', 'Web'], category: 'cybersecurity', cover: 'assets/projects/owasp-challenge.jpg' }
-  ],
-};
 
 const categories = {
   fr: { all: 'Tous', frontend: 'Frontend', backend: 'DATA IA', cybersecurity: 'Cybersécurité', marketing: 'Marketing' },
@@ -32,9 +13,23 @@ const categories = {
 export default function Projects() {
   const { language } = useContext(LanguageContext);
   const [filter, setFilter] = useState('all');
+  const [projects, setProjects] = useState([]);
   const [brokenCovers, setBrokenCovers] = useState({});
   
-  const t = projectsData[language] || projectsData.fr;
+  useEffect(() => {
+    const apiUrl = import.meta.env.VITE_API_URL;
+    fetch(`${apiUrl}/api/projects`)
+      .then(response => response.json())
+      .then(data => setProjects(data))
+      .catch(error => console.error('Error fetching projects:', error));
+  }, []);
+
+  const t = projects.map(p => ({
+    ...p,
+    title: p[language]?.title || p.en.title,
+    description: p[language]?.description || p.en.description
+  }));
+  
   const cats = categories[language] || categories.fr;
   
   const filteredData = filter === 'all' ? t : t.filter(p => p.category === filter);
@@ -140,10 +135,10 @@ export default function Projects() {
                       <FaGithub />
                       GitHub
                     </a>
-                    <a href={featuredProject.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-semibold text-blue-950 transition hover:bg-cyan-300">
+                    <Link to={`/project/${featuredProject.id}`} className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-semibold text-blue-950 transition hover:bg-cyan-300">
                       <FaExternalLinkAlt />
-                      Live
-                    </a>
+                      {language === 'fr' ? 'Voir le projet' : 'View Project'}
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -154,58 +149,56 @@ export default function Projects() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredData.slice(1).map((p, i) => (
             <FadeIn key={i} delay={i * 100}>
-              <article className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 shadow-lg backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/30 hover:shadow-cyan-400/10">
-                <div className="relative mb-5 h-52 overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
-                  {p.cover && !isBroken(`${p.title}-${i}`) ? (
-                    <img
-                      src={assetUrl(p.cover)}
-                      alt={p.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                      onError={() => markBroken(`${p.title}-${i}`)}
-                    />
-                  ) : (
-                    <div className="flex h-full items-end bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.25),_transparent_35%),linear-gradient(135deg,_rgba(14,165,233,0.35),_rgba(30,41,59,1))] p-5">
-                      <div>
-                        <div className="mb-3 inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-100 border border-white/10">
-                          {p.category}
+              <Link to={`/project/${p.id}`} className="block transition-all duration-300 hover:!opacity-100 group">
+                <article className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 shadow-lg backdrop-blur-xl transition-all duration-300 h-full group-hover:-translate-y-1 group-hover:border-cyan-300/30 group-hover:shadow-cyan-400/10">
+                  <div className="relative mb-5 h-52 overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
+                    {p.cover && !isBroken(`${p.title}-${i}`) ? (
+                      <img
+                        src={assetUrl(p.cover)}
+                        alt={p.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        onError={() => markBroken(`${p.title}-${i}`)}
+                      />
+                    ) : (
+                      <div className="flex h-full items-end bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.25),_transparent_35%),linear-gradient(135deg,_rgba(14,165,233,0.35),_rgba(30,41,59,1))] p-5">
+                        <div>
+                          <div className="mb-3 inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-100 border border-white/10">
+                            {p.category}
+                          </div>
+                          <h3 className="text-2xl font-black text-white">{p.title}</h3>
+                          <p className="mt-2 max-w-sm text-sm text-white/75">{p.description}</p>
                         </div>
-                        <h3 className="text-2xl font-black text-white">{p.title}</h3>
-                        <p className="mt-2 max-w-sm text-sm text-white/75">{p.description}</p>
                       </div>
+                    )}
+                  </div>
+
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="text-xl font-bold text-white mb-2">{p.title}</h3>
+                      <p className="text-sm leading-6 text-white/75">{p.description}</p>
                     </div>
-                  )}
-                </div>
-
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="text-xl font-bold text-white mb-2">{p.title}</h3>
-                    <p className="text-sm leading-6 text-white/75">{p.description}</p>
+                    <div className="hidden sm:flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-cyan-200 text-sm font-black border border-white/10 flex-shrink-0">
+                      {p.title.split(' ').slice(0, 2).map((word) => word[0]).join('')}
+                    </div>
                   </div>
-                  <div className="hidden sm:flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-cyan-200 text-sm font-black border border-white/10">
-                    {p.title.split(' ').slice(0, 2).map((word) => word[0]).join('')}
-                  </div>
-                </div>
 
-                <div className="flex flex-wrap gap-2 my-5">
-                  {p.tags.map((tag, idx) => (
-                    <span key={idx} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-white/85">
-                      {tag}
+                  <div className="flex flex-wrap gap-2 my-5">
+                    {p.tags.map((tag, idx) => (
+                      <span key={idx} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-white/85">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  
+                  <div className="absolute bottom-6 right-6 flex flex-wrap gap-3 items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-blue-950">
+                      <FaExternalLinkAlt />
+                      {language === 'fr' ? 'Détails' : 'Details'}
                     </span>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap gap-3 items-center">
-                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15" aria-label="GitHub">
-                    <FaGithub />
-                    GitHub
-                  </a>
-                  <a href={p.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-blue-950 transition hover:bg-cyan-300" aria-label="Live site">
-                    <FaExternalLinkAlt />
-                    Live
-                  </a>
-                </div>
-              </article>
+                  </div>
+                </article>
+              </Link>
             </FadeIn>
           ))}
         </div>

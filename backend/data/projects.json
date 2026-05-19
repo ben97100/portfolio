@@ -1,0 +1,98 @@
+[
+  {
+    "id": "portfolio-react",
+    "tags": ["React", "Vite", "JavaScript"],
+    "category": "frontend",
+    "cover": "assets/projects/portfolio-react.jpg",
+    "fr": {
+      "title": "Portfolio React",
+      "description": "Site portfolio moderne avec React, Vite, multilingue et mode sombre."
+    },
+    "en": {
+      "title": "React Portfolio",
+      "description": "Modern portfolio with React, Vite, multilingual and dark mode."
+    },
+    "link": "https://benoitmaillot.github.io/portfolio-react/",
+    "github": "https://github.com/benoitmaillot/portfolio-react"
+  },
+  {
+    "id": "tardis",
+    "tags": ["Python", "Streamlit", "ML"],
+    "category": "DATA IA",
+    "cover": "assets/projects/tardis.jpg",
+    "fr": {
+      "title": "TARDIS",
+      "description": "Prédiction des retards de trains pour la SNCF avec dashboard Streamlit."
+    },
+    "en": {
+      "title": "TARDIS",
+      "description": "Train delay prediction for SNCF with Streamlit dashboard."
+    },
+    "link": "#",
+    "github": "https://github.com/EpitechBachelorPromo2028/B-DAT-200-RUN-2-1-tardis-1"
+  },
+  {
+    "id": "nextbuy",
+    "tags": ["React", "Node.js", "MongoDB"],
+    "category": "DATA IA",
+    "cover": "assets/projects/nextbuy.jpg",
+    "fr": {
+      "title": "NextBuy",
+      "description": "Plateforme e-commerce complète pour les courses en ligne."
+    },
+    "en": {
+      "title": "NextBuy",
+      "description": "Full e-commerce platform for online shopping."
+    },
+    "link": "#",
+    "github": "https://github.com/benoitmaillot/B-DAT-201-RUN-2-1-nextbuy-1"
+  },
+  {
+    "id": "todo-app",
+    "tags": ["React", "Localstorage", "CSS"],
+    "category": "frontend",
+    "cover": "assets/projects/todo-app.jpg",
+    "fr": {
+      "title": "Todo App",
+      "description": "Application de gestion de tâches avec stockage local et filtres."
+    },
+    "en": {
+      "title": "Todo App",
+      "description": "Task management app with local storage and filters."
+    },
+    "link": "#",
+    "github": "https://github.com/benoitmaillot/todo-app"
+  },
+  {
+    "id": "yowl",
+    "tags": ["React", "API", "Web"],
+    "category": "marketing",
+    "cover": "assets/projects/yowl.jpg",
+    "fr": {
+      "title": "Yowl",
+      "description": "Application de notation et review de films (Projet Epitech)."
+    },
+    "en": {
+      "title": "Yowl",
+      "description": "Movie rating and review application (Epitech Project)."
+    },
+    "link": "#",
+    "github": "https://github.com/benoitmaillot/B-TBM-100-RUN-1-1-yowl-3"
+  },
+  {
+    "id": "owasp-challenge",
+    "tags": ["Python", "Security", "Web"],
+    "category": "cybersecurity",
+    "cover": "assets/projects/owasp-challenge.jpg",
+    "fr": {
+      "title": "Owasp challenge",
+      "description": "Challenge de cybersécurité OWASP avec vulnérabilités à exploiter."
+    },
+    "en": {
+      "title": "Owasp challenge",
+      "description": "OWASP cybersecurity challenge with exploitable vulnerabilities."
+    },
+    "link": "#",
+    "github": "https://github.com/benoitmaillot/owasp-challenge"
+  }
+]

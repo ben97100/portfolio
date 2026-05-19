@@ -1,0 +1,19 @@
+[
+  {
+    "id": "welcome-to-my-blog",
+    "date": "2026-05-20",
+    "author": "Benoit Maillot",
+    "cover": "assets/blog/cover1.jpg",
+    "tags": ["Portfolio", "React", "Node.js"],
+    "fr": {
+      "title": "Bienvenue sur mon nouveau blog",
+      "summary": "Découvrez les coulisses de la création de ce portfolio, de l'idée initiale au déploiement d'une application full-stack.",
+      "content": "### Le point de départ\n\nTout a commencé avec une simple consigne : créer un portfolio. Mais je voulais aller plus loin qu'une simple page statique. L'objectif était de construire une application web complète, dynamique et maintenable, qui pourrait me servir de vitrine mais aussi de terrain de jeu pour expérimenter.\n\n### Les choix technologiques\n\n*   **Frontend :** J'ai choisi **React** avec **Vite** pour sa rapidité et son écosystème riche. **Tailwind CSS** s'est imposé pour le style, permettant de créer un design sur mesure de manière très efficace.\n*   **Backend :** **Node.js** avec **Express** a été une évidence pour créer une API REST simple et performante. Pas besoin de plus pour ce projet.\n\n### Les fonctionnalités clés\n\n1.  **Gestion de contenu dynamique :** Toutes les données (projets, compétences, et maintenant articles) sont servies par l'API. Cela signifie que pour ajouter un projet, je n'ai qu'à modifier un fichier JSON sur le serveur.\n2.  **Multilingue :** Le site est disponible en plusieurs langues, avec un système de contexte React simple mais efficace.\n3.  **Formulaire de contact fonctionnel :** Une fonctionnalité backend classique qui envoie un e-mail via Nodemailer.\n\nCeci n'est que le début. J'ai prévu d'ajouter des tests, d'optimiser les performances et peut-être même de connecter le backend à une vraie base de données. Restez à l'écoute !"
+    },
+    "en": {
+      "title": "Welcome to my new blog",
+      "summary": "Discover the behind-the-scenes of creating this portfolio, from the initial idea to deploying a full-stack application.",
+      "content": "### The starting point\n\nIt all started with a simple instruction: create a portfolio. But I wanted to go beyond a simple static page. The goal was to build a complete, dynamic, and maintainable web application that could serve as my showcase but also as a playground for experimentation.\n\n### Technological choices\n\n*   **Frontend:** I chose **React** with **Vite** for its speed and rich ecosystem. **Tailwind CSS** was a natural choice for styling, allowing for the creation of a custom design very efficiently.\n*   **Backend:** **Node.js** with **Express** was the obvious choice for creating a simple and performant REST API. Nothing more was needed for this project.\n\n### Key features\n\n1.  **Dynamic Content Management:** All data (projects, skills, and now articles) are served by the API. This means that to add a project, I only need to modify a JSON file on the server.\n2.  **Multilingual:** The site is available in several languages, with a simple but effective React context system.\n3.  **Functional Contact Form:** A classic backend feature that sends an email via Nodemailer.\n\nThis is just the beginning. I plan to add tests, optimize performance, and maybe even connect the backend to a real database. Stay tuned!"
+    }
+  }
+]

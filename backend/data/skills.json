@@ -1,0 +1,90 @@
+[
+  {
+    "name": "React",
+    "icon": "FaReact",
+    "color": "#61DAFB",
+    "en": {
+      "desc": "Library for building interactive UIs — components, hooks and SPA patterns."
+    },
+    "fr": {
+      "desc": "Bibliothèque pour construire des interfaces utilisateur interactives — composants, hooks et modèles SPA."
+    }
+  },
+  {
+    "name": "JavaScript",
+    "icon": "FaJs",
+    "color": "#F7DF1E",
+    "en": {
+      "desc": "Vanilla JS, ES6+, DOM, asynchronous programming and web APIs."
+    },
+    "fr": {
+      "desc": "JS natif, ES6+, DOM, programmation asynchrone et API web."
+    }
+  },
+  {
+    "name": "Node.js",
+    "icon": "FaNodeJs",
+    "color": "#339933",
+    "en": {
+      "desc": "Server-side JavaScript, REST APIs, and lightweight backend services."
+    },
+    "fr": {
+      "desc": "JavaScript côté serveur, API REST et services backend légers."
+    }
+  },
+  {
+    "name": "Python",
+    "icon": "FaPython",
+    "color": "#3776AB",
+    "en": {
+      "desc": "Scripting, data tooling and simple backend scripts; used for automation and ML prototypes."
+    },
+    "fr": {
+      "desc": "Scripting, outils de données et scripts backend simples ; utilisé pour l'automatisation et les prototypes de ML."
+    }
+  },
+  {
+    "name": "PostgreSQL",
+    "icon": "SiPostgresql",
+    "color": "#336791",
+    "en": {
+      "desc": "Reliable relational DB with strong querying and transactions support."
+    },
+    "fr": {
+      "desc": "Base de données relationnelle fiable avec un support robuste pour les requêtes et les transactions."
+    }
+  },
+  {
+    "name": "Docker",
+    "icon": "FaDocker",
+    "color": "#2496ED",
+    "en": {
+      "desc": "Containerization for predictable environments and deployments."
+    },
+    "fr": {
+      "desc": "Conteneurisation pour des environnements et des déploiements prévisibles."
+    }
+  },
+  {
+    "name": "Git",
+    "icon": "FaGitAlt",
+    "color": "#F05032",
+    "en": {
+      "desc": "Version control workflow: branching, PRs, rebases and release flows."
+    },
+    "fr": {
+      "desc": "Flux de travail de contrôle de version : branches, PR, rebasages et flux de publication."
+    }
+  },
+  {
+    "name": "Figma",
+    "icon": "FaFigma",
+    "color": "#F24E1E",
+    "en": {
+      "desc": "UI/UX design and prototyping for pixel-perfect interfaces."
+    },
+    "fr": {
+      "desc": "Conception UI/UX et prototypage pour des interfaces parfaites au pixel près."
+    }
+  }
+]

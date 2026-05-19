@@ -1,20 +1,12 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState, useEffect } from 'react';
 import { LanguageContext } from '../../main.jsx';
-import { FaReact, FaJs, FaNodeJs, FaPython, FaDocker, FaGitAlt, FaFigma } from 'react-icons/fa';
-import { SiPostgresql } from 'react-icons/si';
+import { FaReact, FaJs, FaNodeJs, FaPython, FaDocker, FaGitAlt, FaFigma, SiPostgresql } from 'react-icons/fa';
 import FadeIn from '../Animations/FadeIn';
 import './Skills.css';
 
-const skillsData = [
-  { name: 'React', icon: FaReact, color: '#61DAFB', desc: "Library for building interactive UIs — components, hooks and SPA patterns." },
-  { name: 'JavaScript', icon: FaJs, color: '#F7DF1E', desc: "Vanilla JS, ES6+, DOM, asynchronous programming and web APIs." },
-  { name: 'Node.js', icon: FaNodeJs, color: '#339933', desc: "Server-side JavaScript, REST APIs, and lightweight backend services." },
-  { name: 'Python', icon: FaPython, color: '#3776AB', desc: "Scripting, data tooling and simple backend scripts; used for automation and ML prototypes." },
-  { name: 'PostgreSQL', icon: SiPostgresql, color: '#336791', desc: "Reliable relational DB with strong querying and transactions support." },
-  { name: 'Docker', icon: FaDocker, color: '#2496ED', desc: "Containerization for predictable environments and deployments." },
-  { name: 'Git', icon: FaGitAlt, color: '#F05032', desc: "Version control workflow: branching, PRs, rebases and release flows." },
-  { name: 'Figma', icon: FaFigma, color: '#F24E1E', desc: "UI/UX design and prototyping for pixel-perfect interfaces." }
-];
+const iconComponents = {
+  FaReact, FaJs, FaNodeJs, FaPython, FaDocker, FaGitAlt, FaFigma, SiPostgresql
+};
 
 const titles = { 
   fr: 'Compétences', 
@@ -24,7 +16,16 @@ const titles = {
 
 export default function Skills() {
   const { language } = useContext(LanguageContext);
+  const [skills, setSkills] = useState([]);
   const title = titles[language] || titles.fr;
+
+  useEffect(() => {
+    const apiUrl = import.meta.env.VITE_API_URL;
+    fetch(`${apiUrl}/api/skills`)
+      .then(response => response.json())
+      .then(data => setSkills(data))
+      .catch(error => console.error('Error fetching skills:', error));
+  }, []);
 
   return (
     <section id="skills" className="py-20 bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.15),_transparent_35%),linear-gradient(180deg,_#07111f_0%,_#0f2747_100%)]">
@@ -44,8 +45,11 @@ export default function Skills() {
         </FadeIn>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          {skillsData.map((skill, i) => {
-            const Icon = skill.icon;
+          {skills.map((skill, i) => {
+            const Icon = iconComponents[skill.icon];
+            const description = skill[language]?.desc || skill.en.desc;
+            if (!Icon) return null;
+
             return (
               <FadeIn key={i} delay={i * 50}>
                 <div className="relative group" role="listitem">
@@ -54,7 +58,7 @@ export default function Skills() {
                     <span className="block font-semibold">{skill.name}</span>
                   </div>
                   <div className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 absolute left-1/2 -translate-x-1/2 mt-2 w-56 bg-slate-900/95 text-white rounded-xl p-4 text-sm shadow-xl z-20 border border-white/10">
-                    <p>{skill.desc}</p>
+                    <p>{description}</p>
                   </div>
                 </div>
               </FadeIn>

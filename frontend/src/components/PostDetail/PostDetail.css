@@ -1,0 +1,54 @@
+/* Styles for react-markdown output */
+.post-detail-page .prose {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.post-detail-page .prose h1,
+.post-detail-page .prose h2,
+.post-detail-page .prose h3 {
+  color: #fff;
+  font-weight: 800;
+  margin-top: 2em;
+  margin-bottom: 1em;
+}
+
+.post-detail-page .prose p {
+  margin-bottom: 1.25em;
+}
+
+.post-detail-page .prose a {
+  color: #22d3ee; /* cyan-400 */
+  text-decoration: none;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.4);
+  transition: all 0.2s;
+}
+
+.post-detail-page .prose a:hover {
+  color: #67e8f9; /* cyan-300 */
+  background-color: rgba(34, 211, 238, 0.1);
+}
+
+.post-detail-page .prose code {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f8fafc; /* slate-50 */
+  padding: 0.2em 0.4em;
+  border-radius: 0.3em;
+  font-size: 0.9em;
+}
+
+.post-detail-page .prose pre {
+  background-color: #0f172a; /* slate-900 */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1em;
+  border-radius: 0.5em;
+  overflow-x: auto;
+}
+
+.post-detail-page .prose blockquote {
+  border-left: 4px solid #22d3ee; /* cyan-400 */
+  padding-left: 1em;
+  margin-left: 0;
+  color: rgba(255, 255, 255, 0.9);
+}

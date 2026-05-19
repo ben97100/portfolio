@@ -1,0 +1,11 @@
+# Ignorer les dépendances locales, elles seront installées dans le conteneur
+node_modules
+
+# Fichiers de logs
+npm-debug.log
+
+# Fichiers d'environnement locaux (les secrets seront gérés par le service de déploiement)
+.env
+
+# Fichiers de configuration de l'éditeur
+.vscode

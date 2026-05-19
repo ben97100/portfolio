@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   // 'base' est crucial pour le déploiement GitHub Pages
   // Si ton dépôt s'appelle "portfolio-react", mets '/portfolio-react/'
-  base: '/portfolio-react/', 
+  base: '/B-POR-200-RUN-1-1-portfolio-4/', 
   
   plugins: [react()],
   

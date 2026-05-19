@@ -20,6 +20,8 @@ import Stats from './components/Stats/Stats';
 import Blog from './components/Blog/Blog';
 import Chatbot from './components/Chatbot/Chatbot';
 import MusicPlayer from './components/MusicPlayer/MusicPlayer';
+import ProjectDetail from './components/ProjectDetail/ProjectDetail';
+import PostDetail from './components/PostDetail/PostDetail';
 import './styles.css';
 
 export const LanguageContext = React.createContext('fr');
@@ -88,10 +90,11 @@ function App() {
         <Routes>
           <Route path="/" element={<Accueil />} />
           <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/settings" element={<Settings darkMode={darkMode} setDarkMode={setDarkMode} language={language} setLanguage={setLanguage} showOnline={showOnline} setShowOnline={setShowOnline} showSocial={showSocial} setShowSocial={setShowSocial} />} />
-          <Route path="*" element={<Accueil />} />
+          <Route path="/project/:id" element={<ProjectDetail />} />
+          <Route path="/blog/:id" element={<PostDetail />} />
         </Routes>
         <BackToTop />
+        <Settings darkMode={darkMode} setDarkMode={setDarkMode} language={language} setLanguage={setLanguage} />
       </BrowserRouter>
     </LanguageContext.Provider>
   );
