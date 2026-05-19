@@ -1,0 +1,66 @@
+services:
+  # Service Backend (API Node.js)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: portfolio-backend
+    restart: unless-stopped
+    # Utilise les variables du fichier .env du backend
+    env_file:
+      - ./backend/.env
+    environment:
+      # Remplace le MONGO_URI pour utiliser le service 'mongo' de Docker
+      # au lieu d'une adresse externe.
+      MONGO_URI: mongodb://mongo:27017/portfolioDB
+    ports:
+      # Expose le port 3001 du conteneur sur le port 3001 de la machine hôte
+      - "3001:5000"
+    networks:
+      - app-network
+    depends_on:
+      - mongo # S'assure que le service mongo est démarré avant le backend
+
+  # Service Frontend (React + Nginx)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Passe l'URL de l'API au moment du build.
+        # 'backend' est le nom du service défini ci-dessus.
+        # Docker gère la résolution de nom.
+        VITE_API_URL: http://backend:5000
+    container_name: portfolio-frontend
+    restart: unless-stopped
+    ports:
+      # Expose le port 80 du conteneur Nginx sur le port 5174 de la machine hôte
+      - "5174:80"
+    networks:
+      - app-network
+    depends_on:
+      - backend # S'assure que le backend est démarré avant le frontend
+
+  # Service Base de données (MongoDB)
+  mongo:
+    image: mongo:latest
+    container_name: portfolio-database
+    restart: unless-stopped
+    ports:
+      # Expose le port de MongoDB pour un accès direct si nécessaire (ex: avec Compass)
+      - "27017:27017"
+    volumes:
+      # Persiste les données de la base de données dans un volume nommé 'mongo-data'
+      - mongo-data:/data/db
+    networks:
+      - app-network
+
+# Définition des réseaux
+networks:
+  app-network:
+    driver: bridge
+
+# Définition des volumes
+volumes:
+  mongo-data:
+    driver: local

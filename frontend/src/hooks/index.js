@@ -1,0 +1,1 @@
+export { useLanguage, default } from './useLanguage';

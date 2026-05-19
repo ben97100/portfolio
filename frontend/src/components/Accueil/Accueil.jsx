@@ -11,7 +11,7 @@ export default function Accueil() {
   const [backendMessage, setBackendMessage] = useState('');
 
   useEffect(() => {
-    fetch('http://localhost:5000/')
+    fetch('http://localhost:3001/')
       .then(response => response.text())
       .then(data => setBackendMessage(data))
       .catch(error => console.error('Error fetching from backend:', error));

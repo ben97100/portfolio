@@ -10,7 +10,7 @@ const texts = {
   es: { title: 'Ajustes', theme: 'Tema', light: 'Claro', dark: 'Oscuro', language: 'Idioma', fontSize: 'Tamaño fuente', normal: 'Normal', large: 'Grande', highContrast: 'Alto contraste', showOnline: 'Estado en línea', showSocial: 'Redes sociales', reset: 'Restablecer' },
 };
 
-export default function Settings({ prefs, setPrefs, language, setLanguage}) {
+export default function Settings({ darkMode, setDarkMode, language, setLanguage}) {
   const { language: currentLang } = useContext(LanguageContext);
   const t = texts[currentLang] || texts.fr;
 
@@ -23,7 +23,7 @@ export default function Settings({ prefs, setPrefs, language, setLanguage}) {
   }, [fontSize, highContrast]);
 
   const handleReset = () => {
-    setPrefs({ darkMode: false, showOnline: true, showSocial: true });
+    setDarkMode(false);
     setLanguage('fr');
     setFontSize('normal');
     setHighContrast(false);
@@ -43,8 +43,8 @@ export default function Settings({ prefs, setPrefs, language, setLanguage}) {
               <label className="switch">
                 <input 
                   type="checkbox" 
-                  checked={prefs.darkMode} 
-                  onChange={() => setPrefs({...prefs, darkMode: !prefs.darkMode})} 
+                  checked={darkMode}
+                  onChange={() => setDarkMode(!darkMode)} 
                 />
                 <span className="slider"></span>
               </label>
@@ -76,14 +76,7 @@ export default function Settings({ prefs, setPrefs, language, setLanguage}) {
           {/* Section Visibilité */}
           <div className="settings-group">
             <h3><FaEye /> Affichage</h3>
-            <label className="settings-checkbox">
-              <input type="checkbox" checked={prefs.showOnline} onChange={e => setPrefs({...prefs, showOnline: e.target.checked})} />
-              {t.showOnline}
-            </label>
-            <label className="settings-checkbox">
-              <input type="checkbox" checked={prefs.showSocial} onChange={e => setPrefs({...prefs, showSocial: e.target.checked})} />
-              {t.showSocial}
-            </label>
+            <p className="settings-note">Ces options sont gérées via l'en-tête</p>
           </div>
 
           <button className="reset-btn" onClick={handleReset}>

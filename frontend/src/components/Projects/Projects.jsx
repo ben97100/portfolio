@@ -1,4 +1,5 @@
 import React, { useContext, useState, useEffect } from 'react';
+import { LanguageContext } from '../../main.jsx';
 import { Link } from 'react-router-dom';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import FadeIn from '../Animations/FadeIn';
