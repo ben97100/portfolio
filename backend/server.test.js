@@ -1,5 +1,6 @@
 const request = require('supertest');
 const app = require('./server');
+const mongoose = require('mongoose');
 
 describe('API Endpoints', () => {
 
@@ -47,4 +48,13 @@ describe('API Endpoints', () => {
   // We won't test the contact form endpoint in this example
   // because it sends a real email and would require mocking nodemailer.
 
+});
+
+afterAll(async () => {
+  // Close Mongoose connection to allow Jest to exit cleanly in CI
+  try {
+    await mongoose.connection.close();
+  } catch (err) {
+    // ignore errors during shutdown
+  }
 });

@@ -9,9 +9,8 @@ const timelineData = {
     badge: 'Mon parcours',
     title: 'Expérience professionnelle',
     items: [
-      { year: '2024 - Present', role: 'Développeur Full Stack', company: 'Projets Epitech', type: 'stage', icon: FaCode, desc: 'Développement de projets web et applications React, Node.js, PostgreSQL' },
-      { year: '2023', role: 'Développeur Web', company: 'Stage - Entreprise locale', type: 'stage', icon: FaLaptopCode, desc: 'Création de sites web et maintenance' },
-      { year: '2022', role: 'Initiation à la cybersécurité', company: 'Epitech', type: 'formation', icon: FaShieldAlt, desc: 'Premiers pas en sécurité informatique et OWASP' },
+      { year: '2024 - Present', role: 'Etudiant Epitech', company: 'Epitech', type: 'ecole', icon: FaCode, desc: 'Développement de projets web et applications React, Node.js, PostgreSQL' },
+      { year: '2023', role: 'Administratif', company: 'Mairie de Saint-André', type: 'stage', icon: FaLaptopCode, desc: 'Aide à la personne' },
     ]
   },
   en: {
@@ -19,9 +18,8 @@ const timelineData = {
     title: 'Professional experience',
     items: [
       { year: '2024 - Present', role: 'Full Stack Developer', company: 'Epitech Projects', type: 'stage', icon: FaCode, desc: 'Development of web projects and React, Node.js, PostgreSQL applications' },
-      { year: '2023', role: 'Web Developer', company: 'Internship - Local company', type: 'stage', icon: FaLaptopCode, desc: 'Website creation and maintenance' },
-      { year: '2022', role: 'Cybersecurity introduction', company: 'Epitech', type: 'formation', icon: FaShieldAlt, desc: 'First steps in IT security and OWASP' },
-    ]
+      { year: '2023', role: 'Web Developer', company: 'Mairie de Saint-André', type: 'stage', icon: FaLaptopCode, desc: 'Website creation and maintenance' },
+  ]
   },
 };
 
