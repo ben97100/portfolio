@@ -85,23 +85,39 @@ export default function Certifications() {
             {language === 'fr' ? 'Certifications' : 'Certifications'}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {t.certs.map((cert, i) => {
-              const Icon = cert.icon;
-              return (
-                <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-xl hover:bg-white/10 hover:border-cyan-300/30 transition-all duration-300 group">
-                  <div className="flex items-start gap-3">
-                    <div className="p-2 bg-cyan-400/20 rounded-lg text-cyan-200 group-hover:bg-cyan-400/30 transition-colors">
-                      <Icon className="text-xl" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-white">{cert.name}</h4>
-                      <p className="text-sm text-white/70">{cert.issuer}</p>
-                      <span className="text-xs text-cyan-200">{cert.year}</span>
+            {Array.isArray(t.certs) && t.certs.length > 0 ? (
+              t.certs.map((cert, i) => {
+                const Icon = cert.icon;
+                return (
+                  <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-xl hover:bg-white/10 hover:border-cyan-300/30 transition-all duration-300 group">
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 bg-cyan-400/20 rounded-lg text-cyan-200 group-hover:bg-cyan-400/30 transition-colors">
+                        <Icon className="text-xl" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-white">{cert.name}</h4>
+                        <p className="text-sm text-white/70">{cert.issuer}</p>
+                        <span className="text-xs text-cyan-200">{cert.year}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })
+            ) : (
+              <div className="md:col-span-3 bg-white/5 border border-white/10 rounded-2xl p-6 text-center text-white/75">
+                {language === 'fr' ? (
+                  <>
+                    <p className="font-semibold text-white">Aucune certification pour le moment</p>
+                    <p className="mt-2 text-sm">Tu peux supprimer cette section ou l'ajouter plus tard depuis le fichier du composant.</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="font-semibold text-white">No certifications for now</p>
+                    <p className="mt-2 text-sm">You can remove this section or add certifications later from the component file.</p>
+                  </>
+                )}
+              </div>
+            )}
           </div>
         </FadeIn>
       </div>

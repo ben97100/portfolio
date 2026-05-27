@@ -32,8 +32,22 @@ export default function Projects() {
   }));
   
   const cats = categories[language] || categories.fr;
-  
-  const filteredData = filter === 'all' ? t : t.filter(p => p.category === filter);
+  // Map project category strings from data to the filter keys used in the UI
+  const categoryMap = {
+    frontend: 'frontend',
+    'DATA IA': 'backend',
+    'Data IA': 'backend',
+    backend: 'backend',
+    cybersecurity: 'cybersecurity',
+    marketing: 'marketing',
+  };
+
+  const tWithKeys = t.map(p => ({
+    ...p,
+    categoryKey: categoryMap[p.category] || (p.category || '').toLowerCase()
+  }));
+
+  const filteredData = filter === 'all' ? tWithKeys : tWithKeys.filter(p => p.categoryKey === filter);
   const featuredProject = filteredData[0] || t[0];
   const projectCount = filteredData.length;
 
@@ -113,9 +127,9 @@ export default function Projects() {
                       </div>
                     </div>
                   )}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
                   <div className="absolute left-6 top-6 rounded-full border border-white/10 bg-slate-950/70 px-4 py-2 text-xs font-semibold text-cyan-100 backdrop-blur">
-                    {featuredProject.category}
+                    {cats[featuredProject.categoryKey] || featuredProject.category}
                   </div>
                 </div>
 
@@ -165,7 +179,7 @@ export default function Projects() {
                       <div className="flex h-full items-end bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.25),_transparent_35%),linear-gradient(135deg,_rgba(14,165,233,0.35),_rgba(30,41,59,1))] p-5">
                         <div>
                           <div className="mb-3 inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-100 border border-white/10">
-                            {p.category}
+                            {cats[p.categoryKey] || p.category}
                           </div>
                           <h3 className="text-2xl font-black text-white">{p.title}</h3>
                           <p className="mt-2 max-w-sm text-sm text-white/75">{p.description}</p>

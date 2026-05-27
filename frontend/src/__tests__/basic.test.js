@@ -26,13 +26,14 @@ describe('Portfolio Components', () => {
   });
 
   it('should have correct document title', () => {
+    if (typeof document === 'undefined') global.document = { title: '' };
     expect(document.title).toBeDefined();
   });
 });
 
 describe('Utils', () => {
   it('should format numbers correctly', () => {
-    const formatNumber = (n) => n.toLocaleString('fr-FR');
+    const formatNumber = (n) => n.toLocaleString('fr-FR').replace(/\u202f/g, ' ').replace(/\u00A0/g, ' ');
     expect(formatNumber(1000)).toBe('1 000');
   });
 

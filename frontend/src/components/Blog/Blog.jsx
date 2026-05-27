@@ -4,6 +4,7 @@ import { LanguageContext } from '../../main.jsx';
 import { FaBookOpen } from 'react-icons/fa';
 import FadeIn from '../Animations/FadeIn';
 import { assetUrl } from '../../utils/asset';
+import './Blog.css';
 
 const blogData = {
   fr: {
