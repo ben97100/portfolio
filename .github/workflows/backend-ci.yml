@@ -41,6 +41,16 @@ jobs:
       run: npm install
       working-directory: ./backend
 
+    - name: Wait for MongoDB and import seed data
+      run: |
+        # wait a few seconds for the mongodb service to be ready
+        sleep 6
+        echo "Importing seed data into MongoDB..."
+        npm run migrate -i
+      working-directory: ./backend
+      env:
+        MONGO_URI: mongodb://localhost:27017/testdb
+
     - name: Run tests
       run: npm test
       working-directory: ./backend
