@@ -39,3 +39,6 @@ coverage/
 
 # local settings
 /local.settings.json
+
+# Cache Vite du frontend
+frontend/.vite/
