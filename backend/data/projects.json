@@ -1,7 +1,13 @@
 [
   {
     "id": "level-up-rpg",
-    "tags": ["React 19", "Vite", "Tailwind", "Electron", "CI/CD"],
+    "tags": [
+      "React 19",
+      "Vite",
+      "Tailwind",
+      "Electron",
+      "CI/CD"
+    ],
     "category": "frontend",
     "cover": "",
     "fr": {
@@ -17,7 +23,13 @@
   },
   {
     "id": "persona",
-    "tags": ["n8n", "PostgreSQL", "Ollama", "Docker", "RGPD"],
+    "tags": [
+      "n8n",
+      "PostgreSQL",
+      "Ollama",
+      "Docker",
+      "RGPD"
+    ],
     "category": "DATA IA",
     "cover": "",
     "fr": {
@@ -33,7 +45,13 @@
   },
   {
     "id": "trading-terminal",
-    "tags": ["Python", "FastAPI", "React", "TypeScript", "API"],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "API"
+    ],
     "category": "DATA IA",
     "cover": "",
     "fr": {
@@ -49,23 +67,33 @@
   },
   {
     "id": "portfolio-react",
-    "tags": ["React", "Vite", "JavaScript"],
+    "tags": [
+      "React",
+      "Vite",
+      "Node.js",
+      "MongoDB",
+      "CI/CD"
+    ],
     "category": "frontend",
     "cover": "assets/projects/portfolio-react.jpg",
     "fr": {
-      "title": "Portfolio React",
-      "description": "Site portfolio moderne avec React, Vite, multilingue et mode sombre."
+      "title": "Portfolio",
+      "description": "Ce site : frontend React/Vite bilingue, API Express + MongoDB, conteneurisé avec Docker et déployé par CI/CD (GitHub Actions)."
     },
     "en": {
-      "title": "React Portfolio",
-      "description": "Modern portfolio with React, Vite, multilingual and dark mode."
+      "title": "Portfolio",
+      "description": "This website: bilingual React/Vite frontend, Express + MongoDB API, containerised with Docker and deployed through CI/CD (GitHub Actions)."
     },
-    "link": "https://benoitmaillot.github.io/portfolio-react/",
-    "github": "https://github.com/benoitmaillot/portfolio-react"
+    "link": "https://friendly-umbrella-92v9jz6.pages.github.io/",
+    "github": "https://github.com/EpitechBachelorPromo2028/B-POR-200-RUN-1-1-portfolio-4"
   },
   {
     "id": "tardis",
-    "tags": ["Python", "Streamlit", "ML"],
+    "tags": [
+      "Python",
+      "Streamlit",
+      "ML"
+    ],
     "category": "DATA IA",
     "cover": "assets/projects/tardis.jpg",
     "fr": {
@@ -81,23 +109,32 @@
   },
   {
     "id": "nextbuy",
-    "tags": ["React", "Node.js", "MongoDB"],
+    "tags": [
+      "Python",
+      "pandas",
+      "scikit-learn",
+      "Jupyter"
+    ],
     "category": "DATA IA",
     "cover": "assets/projects/nextbuy.jpg",
     "fr": {
       "title": "NextBuy",
-      "description": "Plateforme e-commerce complète pour les courses en ligne."
+      "description": "Analyse des habitudes d’achat (taux de réachat, panier moyen) et modèle Random Forest qui prédit le prochain produit ajouté au panier."
     },
     "en": {
       "title": "NextBuy",
-      "description": "Full e-commerce platform for online shopping."
+      "description": "Shopping behaviour analysis (reorder rate, basket size) and a Random Forest model predicting the next product added to the cart."
     },
     "link": "#",
-    "github": "https://github.com/benoitmaillot/B-DAT-201-RUN-2-1-nextbuy-1"
+    "github": "https://github.com/EpitechBachelorPromo2028/B-DAT-201-RUN-2-1-nextbuy-1"
   },
   {
     "id": "todo-app",
-    "tags": ["React", "Localstorage", "CSS"],
+    "tags": [
+      "React",
+      "Localstorage",
+      "CSS"
+    ],
     "category": "frontend",
     "cover": "assets/projects/todo-app.jpg",
     "fr": {
@@ -113,7 +150,11 @@
   },
   {
     "id": "yowl",
-    "tags": ["React", "API", "Web"],
+    "tags": [
+      "React",
+      "API",
+      "Web"
+    ],
     "category": "marketing",
     "cover": "assets/projects/yowl.jpg",
     "fr": {
@@ -125,11 +166,15 @@
       "description": "Movie rating and review application (Epitech Project)."
     },
     "link": "#",
-    "github": "https://github.com/benoitmaillot/B-TBM-100-RUN-1-1-yowl-3"
+    "github": "https://github.com/EpitechBachelorPromo2028/B-TBM-100-RUN-1-1-yowl-3"
   },
   {
     "id": "owasp-challenge",
-    "tags": ["Python", "Security", "Web"],
+    "tags": [
+      "Python",
+      "Security",
+      "Web"
+    ],
     "category": "cybersecurity",
     "cover": "assets/projects/owasp-challenge.jpg",
     "fr": {
