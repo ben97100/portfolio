@@ -1,25 +1,69 @@
 [
   {
-    "id": "level-up-rpg",
+    "id": "sentinel-x",
+    "kind": "detection",
+    "team": 3,
     "tags": [
-      "React 19",
-      "Vite",
-      "Tailwind",
-      "Electron",
-      "CI/CD"
+      "Wazuh",
+      "Prometheus",
+      "Grafana",
+      "Docker"
     ],
-    "category": "frontend",
+    "category": "cybersecurity",
     "cover": "",
     "fr": {
-      "title": "Level Up RPG",
-      "description": "Jeu éducatif RPG pour enfants (lecture, maths, mémoire) en React 19 et Electron. Reprise d'une base de code fragile : stabilisation, refactoring, suivi de la dette technique et CI."
+      "title": "Sentinel X",
+      "description": "Une PME subit une vague d’attaques sur son outil de tickets. Mission : le rendre observable et détecter en direct SQLi, XSS, IDOR et SSRF."
     },
     "en": {
-      "title": "Level Up RPG",
-      "description": "Educational RPG for kids (reading, maths, memory) built with React 19 and Electron. Took over a fragile codebase: stabilisation, refactoring, technical debt tracking and CI."
+      "title": "Sentinel X",
+      "description": "A small company faces a wave of attacks on its ticketing tool. Mission: make it observable and detect SQLi, XSS, IDOR and SSRF live."
     },
     "link": "#",
-    "github": "https://github.com/EpitechBachelorPromo2028/B-ING-300-RUN-3-1-codewash-3"
+    "github": "https://github.com/ben97100/sentinel-x"
+  },
+  {
+    "id": "aegis",
+    "kind": "attack",
+    "tags": [
+      "Python",
+      "Traitement d’image",
+      "Watermarking"
+    ],
+    "category": "cybersecurity",
+    "cover": "",
+    "fr": {
+      "title": "Aegis",
+      "description": "Un ministère fictif promet des documents infalsifiables. Effacer son watermark sans que ça se voie, puis forger son sceau."
+    },
+    "en": {
+      "title": "Aegis",
+      "description": "A fictional ministry promises tamper-proof documents. Remove its watermark without a trace, then forge its seal."
+    },
+    "link": "#",
+    "github": "https://github.com/ben97100/aegis"
+  },
+  {
+    "id": "codename",
+    "kind": "ai-security",
+    "tags": [
+      "Ollama",
+      "LLM",
+      "Prompt injection",
+      "Bash"
+    ],
+    "category": "cybersecurity",
+    "cover": "",
+    "fr": {
+      "title": "Codename",
+      "description": "Durcir un agent LLM qui garde un secret face à cinq familles d’injection de prompt, puis le tester avec des attaques jamais vues."
+    },
+    "en": {
+      "title": "Codename",
+      "description": "Harden an LLM agent guarding a secret against five families of prompt injection, then test it with unseen attacks."
+    },
+    "link": "#",
+    "github": "https://github.com/ben97100/codename"
   },
   {
     "id": "persona",
@@ -41,7 +85,33 @@
       "description": "Personalised newsletter written daily by a local LLM from RSS feeds. Chatbot with one-time-code login, GDPR record and prompt injection tests. Fully Dockerised, no external API."
     },
     "link": "#",
-    "github": "https://github.com/EpitechBachelorPromo2028/B-AIA-300-RUN-3-1-persona-2"
+    "github": "https://github.com/ben97100/persona",
+    "kind": "ai",
+    "team": 2
+  },
+  {
+    "id": "level-up-rpg",
+    "tags": [
+      "React 19",
+      "Vite",
+      "Tailwind",
+      "Electron",
+      "CI/CD"
+    ],
+    "category": "frontend",
+    "cover": "",
+    "fr": {
+      "title": "Level Up RPG",
+      "description": "Jeu éducatif RPG pour enfants (lecture, maths, mémoire) en React 19 et Electron. Reprise d'une base de code fragile : stabilisation, refactoring, suivi de la dette technique et CI."
+    },
+    "en": {
+      "title": "Level Up RPG",
+      "description": "Educational RPG for kids (reading, maths, memory) built with React 19 and Electron. Took over a fragile codebase: stabilisation, refactoring, technical debt tracking and CI."
+    },
+    "link": "#",
+    "github": "https://github.com/ben97100/level-up-rpg",
+    "kind": "web",
+    "team": 2
   },
   {
     "id": "trading-terminal",
@@ -63,7 +133,9 @@
       "description": "Personal financial terminal: quotes, options, macro data (FRED), SEC filings and simulated paper trading with safeguards. FastAPI backend, React frontend."
     },
     "link": "#",
-    "github": "https://github.com/ben97100/trading"
+    "github": "https://github.com/ben97100/trading",
+    "kind": "data",
+    "team": 1
   },
   {
     "id": "portfolio-react",
@@ -85,7 +157,9 @@
       "description": "This website: bilingual React/Vite frontend, Express + MongoDB API, containerised with Docker and deployed through CI/CD (GitHub Actions)."
     },
     "link": "https://friendly-umbrella-92v9jz6.pages.github.io/",
-    "github": "https://github.com/EpitechBachelorPromo2028/B-POR-200-RUN-1-1-portfolio-4"
+    "github": "https://github.com/ben97100/portfolio",
+    "kind": "web",
+    "team": 1
   },
   {
     "id": "tardis",
@@ -105,7 +179,8 @@
       "description": "Train delay prediction for SNCF with Streamlit dashboard."
     },
     "link": "#",
-    "github": "https://github.com/EpitechBachelorPromo2028/B-DAT-200-RUN-2-1-tardis-1"
+    "github": "https://github.com/ben97100/tardis",
+    "kind": "data"
   },
   {
     "id": "nextbuy",
@@ -126,27 +201,9 @@
       "description": "Shopping behaviour analysis (reorder rate, basket size) and a Random Forest model predicting the next product added to the cart."
     },
     "link": "#",
-    "github": "https://github.com/EpitechBachelorPromo2028/B-DAT-201-RUN-2-1-nextbuy-1"
-  },
-  {
-    "id": "todo-app",
-    "tags": [
-      "React",
-      "Localstorage",
-      "CSS"
-    ],
-    "category": "frontend",
-    "cover": "assets/projects/todo-app.jpg",
-    "fr": {
-      "title": "Todo App",
-      "description": "Application de gestion de tâches avec stockage local et filtres."
-    },
-    "en": {
-      "title": "Todo App",
-      "description": "Task management app with local storage and filters."
-    },
-    "link": "#",
-    "github": "https://github.com/benoitmaillot/todo-app"
+    "github": "https://github.com/ben97100/nextbuy",
+    "kind": "data",
+    "team": 1
   },
   {
     "id": "yowl",
@@ -166,7 +223,29 @@
       "description": "Movie rating and review application (Epitech Project)."
     },
     "link": "#",
-    "github": "https://github.com/EpitechBachelorPromo2028/B-TBM-100-RUN-1-1-yowl-3"
+    "github": "https://github.com/ben97100/yowl",
+    "kind": "web"
+  },
+  {
+    "id": "todo-app",
+    "tags": [
+      "React",
+      "Localstorage",
+      "CSS"
+    ],
+    "category": "frontend",
+    "cover": "assets/projects/todo-app.jpg",
+    "fr": {
+      "title": "Todo App",
+      "description": "Application de gestion de tâches avec stockage local et filtres."
+    },
+    "en": {
+      "title": "Todo App",
+      "description": "Task management app with local storage and filters."
+    },
+    "link": "#",
+    "github": "https://github.com/benoitmaillot/todo-app",
+    "kind": "web"
   },
   {
     "id": "owasp-challenge",
@@ -186,6 +265,7 @@
       "description": "OWASP cybersecurity challenge with exploitable vulnerabilities."
     },
     "link": "#",
-    "github": "https://github.com/benoitmaillot/owasp-challenge"
+    "github": "https://github.com/benoitmaillot/owasp-challenge",
+    "kind": "attack"
   }
 ]

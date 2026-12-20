@@ -7,6 +7,10 @@ const LangSchema = new mongoose.Schema({
 
 const ProjectSchema = new mongoose.Schema({
   id: { type: String, required: true, unique: true },
+  // Type de dossier affiché sur la fiche : detection, attack, ai-security, ai, web, data
+  kind: String,
+  // Taille de l'équipe (1 = solo). Absent si inconnu.
+  team: Number,
   tags: [String],
   category: String,
   cover: String,

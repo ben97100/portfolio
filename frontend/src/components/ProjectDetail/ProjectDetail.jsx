@@ -1,87 +1,118 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { LanguageContext } from '../../main.jsx';
-import { FaGithub, FaExternalLinkAlt, FaArrowLeft } from 'react-icons/fa';
+import { LanguageContext } from '../../context/LanguageContext';
 import { assetUrl } from '../../utils/asset.js';
-import './ProjectDetail.css';
+import { chargerProjet, chargerProjets, projetsDeSecours } from '../../data/projets';
+import Introuvable from '../Rapport/Introuvable';
+import '../Rapport/Rapport.css';
+
+const TEXTES = {
+  fr: {
+    retour: '← Retour aux dossiers',
+    chargement: 'Déchiffrement du dossier…',
+    dossier: 'Dossier',
+    stack: 'Stack',
+    equipe: 'Équipe',
+    solo: 'Solo',
+    personnes: (n) => `${n} personnes`,
+    code: 'Voir le code sur GitHub',
+    demo: 'Voir le site',
+    precedent: 'Dossier précédent',
+    suivant: 'Dossier suivant',
+  },
+  en: {
+    retour: '← Back to case files',
+    chargement: 'Decrypting case file…',
+    dossier: 'Case file',
+    stack: 'Stack',
+    equipe: 'Team',
+    solo: 'Solo',
+    personnes: (n) => `${n} people`,
+    code: 'View the code on GitHub',
+    demo: 'Visit the site',
+    precedent: 'Previous case',
+    suivant: 'Next case',
+  },
+};
 
 export default function ProjectDetail() {
   const { id } = useParams();
   const { language } = useContext(LanguageContext);
+  const t = TEXTES[language] || TEXTES.fr;
   const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [etat, setEtat] = useState('chargement');
+  const [liste, setListe] = useState(projetsDeSecours);
 
   useEffect(() => {
-    setLoading(true);
-    const apiUrl = import.meta.env.VITE_API_URL;
-    fetch(`${apiUrl}/api/projects/${id}`)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Project not found');
-        }
-        return response.json();
-      })
-      .then(data => {
-        setProject(data);
-        setLoading(false);
-      })
-      .catch(err => {
-        setError(err.message);
-        setLoading(false);
-      });
+    let actif = true;
+    setEtat('chargement');
+    window.scrollTo(0, 0);
+    chargerProjet(id).then((data) => {
+      if (!actif) return;
+      setProject(data);
+      setEtat(data ? 'ok' : 'erreur');
+    });
+    chargerProjets().then((data) => actif && setListe(data));
+    return () => {
+      actif = false;
+    };
   }, [id]);
 
-  if (loading) {
-    return <div className="w-full min-h-screen flex items-center justify-center bg-[#07111f] text-white">Loading...</div>;
-  }
+  const index = liste.findIndex((p) => p.id === id);
+  const precedent = index > 0 ? liste[index - 1] : null;
+  const suivant = index >= 0 && index < liste.length - 1 ? liste[index + 1] : null;
+  const titre = (p) => (p[language] || p.en || p.fr).title;
 
-  if (error) {
-    return <div className="w-full min-h-screen flex items-center justify-center bg-[#07111f] text-white">{error}</div>;
-  }
+  if (etat === 'erreur') return <Introuvable />;
 
-  if (!project) {
-    return null;
-  }
-
-  const t = project[language] || project.en;
+  const texte = project ? project[language] || project.en || project.fr : null;
 
   return (
-    <section className="project-detail-page py-20 bg-[#07111f] text-white">
-      <div className="max-w-4xl mx-auto px-6">
-        <Link to="/" className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 mb-8">
-          <FaArrowLeft />
-          {language === 'fr' ? 'Retour aux projets' : 'Back to projects'}
-        </Link>
+    <div className="rapport">
+      <main className="wrap" style={{ paddingTop: 48, paddingBottom: 96, maxWidth: 960 }}>
+        <Link to="/#dossiers" className="r-btn" style={{ marginBottom: 48 }}>{t.retour}</Link>
 
-        <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-4">{t.title}</h1>
-        <div className="flex flex-wrap gap-2 mb-8">
-          {project.tags.map((tag, idx) => (
-            <span key={idx} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-white/85">{tag}</span>
-          ))}
-        </div>
+        {etat === 'chargement' && <p className="r-etat" role="status">{t.chargement}</p>}
 
-        {project.cover && (
-          <img src={assetUrl(project.cover)} alt={t.title} className="w-full rounded-2xl mb-8 shadow-lg" />
+        {etat === 'ok' && texte && (
+          <article>
+            <p className="r-kicker" style={{ marginBottom: 24 }}>{t.dossier} · {project.id}</p>
+            <h1 className="display" style={{ fontSize: 'clamp(56px, 9vw, 120px)', lineHeight: 1.02, margin: 0 }}>{texte.title}</h1>
+            <p className="r-lead" style={{ maxWidth: 760 }}>{texte.description}</p>
+
+            {project.cover && (
+              <img src={assetUrl(project.cover)} alt={texte.title} style={{ width: '100%', border: '2px solid #141414', marginTop: 40 }} />
+            )}
+
+            <dl className="r-case__meta" style={{ marginTop: 40, border: '2px solid #141414', background: '#f6f2e9', fontSize: 14 }}>
+              <dt>{t.stack}</dt>
+              <dd>{(project.tags || []).join(' · ')}</dd>
+              {project.team ? (
+                <>
+                  <dt>{t.equipe}</dt>
+                  <dd>{project.team === 1 ? t.solo : t.personnes(project.team)}</dd>
+                </>
+              ) : null}
+            </dl>
+
+            <div className="r-cta">
+              {project.github && (
+                <a className="r-btn r-btn--plein" href={project.github} target="_blank" rel="noopener noreferrer">{t.code}</a>
+              )}
+              {project.link && project.link !== '#' && (
+                <a className="r-btn" href={project.link} target="_blank" rel="noopener noreferrer">{t.demo}</a>
+              )}
+            </div>
+          </article>
         )}
 
-        <div className="prose prose-invert max-w-none">
-          <p className="text-lg text-white/75">{t.description}</p>
-        </div>
-
-        <div className="mt-10 flex flex-wrap gap-4">
-          <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-base font-semibold text-white transition hover:bg-white/15">
-            <FaGithub />
-            GitHub
-          </a>
-          {project.link && project.link !== '#' && (
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-base font-semibold text-blue-950 transition hover:bg-cyan-300">
-              <FaExternalLinkAlt />
-              {language === 'fr' ? 'Voir le site' : 'Live demo'}
-            </a>
-          )}
-        </div>
-      </div>
-    </section>
+        {etat === 'ok' && (precedent || suivant) && (
+          <nav aria-label={`${t.precedent} / ${t.suivant}`} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 16, marginTop: 72, paddingTop: 24, borderTop: '2px solid #141414' }}>
+            {precedent ? <Link className="r-btn" to={`/project/${precedent.id}`}>← {titre(precedent)}</Link> : <span />}
+            {suivant && <Link className="r-btn" to={`/project/${suivant.id}`}>{titre(suivant)} →</Link>}
+          </nav>
+        )}
+      </main>
+    </div>
   );
 }

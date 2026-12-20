@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Benoît Maillot — Rapport d'intrusion</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--papier:#efeadf;--encre:#141414;--alerte:#ff3b1f;--gris:#5f594e;--trait:#cfc7b6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--papier);color:var(--encre);font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.6}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+  .bar{background:var(--encre);color:var(--papier);font-size:12px;letter-spacing:.14em}
+  .bar .wrap{display:flex;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+  .bar b{color:var(--alerte);font-weight:700}
+  nav{border-bottom:2px solid var(--encre)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px}
+  .logo{font-family:Anton;font-size:26px;letter-spacing:.02em}
+  .logo span{color:var(--alerte)}
+  nav ul{display:flex;gap:36px;list-style:none;margin:0;padding:0;font-size:13px;letter-spacing:.12em}
+  nav li::before{content:"§ ";color:var(--alerte)}
+  .hero{position:relative;padding:72px 0 64px;display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:end}
+  .kicker{font-size:13px;letter-spacing:.16em;color:var(--gris);margin:0 0 48px}
+  h1{font-family:Anton;font-weight:400;font-size:168px;line-height:1.04;margin:0;letter-spacing:-.005em;text-transform:uppercase}
+  h1 em{font-style:normal;color:var(--alerte)}
+  .lead{font-size:18px;max-width:640px;margin:32px 0 0}
+  .redact{background:var(--encre);color:var(--encre);padding:0 6px;border-radius:1px}
+  .stamp{position:absolute;right:250px;top:250px;transform:rotate(-9deg);border:4px solid var(--alerte);color:var(--alerte);font-family:Anton;font-size:34px;letter-spacing:.08em;padding:6px 18px;opacity:.9;mix-blend-mode:multiply}
+  .stamp small{display:block;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;text-align:center}
+  .fiche{border:2px solid var(--encre);background:#f6f2e9}
+  .fiche h3{margin:0;background:var(--encre);color:var(--papier);font-size:12px;letter-spacing:.16em;padding:10px 16px;font-weight:500}
+  .fiche dl{margin:0;padding:6px 16px 12px;display:grid;grid-template-columns:110px 1fr}
+  .fiche dt,.fiche dd{margin:0;padding:9px 0;border-bottom:1px dashed var(--trait);font-size:13px}
+  .fiche dt{color:var(--gris);letter-spacing:.08em}
+  .fiche dd b{color:var(--alerte)}
+  .cta{display:flex;gap:14px;margin-top:36px}
+  .btn{display:inline-flex;align-items:center;height:50px;padding:0 24px;border:2px solid var(--encre);font-weight:700;font-size:14px;letter-spacing:.06em;color:var(--encre);text-decoration:none}
+  .btn.plein{background:var(--alerte);border-color:var(--alerte);color:var(--encre)}
+  .ticker{background:var(--encre);color:var(--papier);overflow:hidden;white-space:nowrap;font-family:Anton;font-size:30px;letter-spacing:.04em;padding:14px 0}
+  .ticker span i{color:var(--alerte);font-style:normal;margin:0 18px}
+  section{padding:88px 0 24px}
+  .head{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--encre);padding-bottom:14px;margin-bottom:32px}
+  h2{font-family:Anton;font-weight:400;font-size:76px;line-height:.9;margin:0;text-transform:uppercase}
+  .head p{margin:0;color:var(--gris);font-size:13px;letter-spacing:.1em}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .case{border:2px solid var(--encre);background:#f6f2e9;display:flex;flex-direction:column}
+  .case .top{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:2px solid var(--encre);font-size:12px;letter-spacing:.12em}
+  .case .top b{color:var(--alerte)}
+  .case .body{padding:20px 18px;flex:1}
+  .case h4{font-family:Anton;font-weight:400;font-size:40px;line-height:1;margin:0 0 12px;text-transform:uppercase}
+  .case p{margin:0;font-size:13.5px;line-height:1.65}
+  .case .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 18px;border-top:1px dashed var(--trait);font-size:12px}
+  .case .meta span:nth-child(odd){color:var(--gris)}
+  .case .open{padding:14px 18px;border-top:2px solid var(--encre);font-weight:700;font-size:13px;letter-spacing:.08em;display:flex;justify-content:space-between}
+  .case.critique{background:var(--encre);color:var(--papier)}
+  .case.critique .top,.case.critique .open{border-color:var(--papier)}
+  .case.critique .meta span:nth-child(odd){color:#a9a294}
+  .case.critique .meta{border-color:#3a3833}
+  .case.critique .open{color:var(--alerte)}
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--encre)}
+  .skills div{padding:22px 20px;border-right:2px solid var(--encre)}
+  .skills div:last-child{border-right:0}
+  .skills h5{margin:0 0 12px;font-size:12px;letter-spacing:.16em;font-weight:700}
+  .skills h5 b{color:var(--alerte)}
+  .skills p{margin:0;font-size:14px;line-height:2}
+  footer{margin-top:96px;background:var(--encre);color:var(--papier);padding:72px 0 28px}
+  .big{font-family:Anton;font-size:150px;line-height:.92;text-transform:uppercase;margin:0}
+  .big em{font-style:normal;color:var(--alerte)}
+  .foot{display:flex;justify-content:space-between;align-items:end;margin-top:48px;padding-top:20px;border-top:1px solid #3a3833;font-size:12px;letter-spacing:.12em;color:#a9a294}
+  .foot .btn{border-color:var(--papier);color:var(--papier)}
+  .foot .btn.plein{color:var(--encre)}
+  .flag{color:#3a3833}
+</style>
+</head>
+<body>
+  <div class="bar"><div class="wrap"><span>RAPPORT D'INTRUSION · DOSSIER N° BM-2026</span><span>CLASSIFICATION : <b>PUBLIC</b></span><span>ÉMIS À SAINT-DENIS, LA RÉUNION</span></div></div>
+  <nav><div class="wrap"><div class="logo">B.MAILLOT<span>_</span></div><ul><li>DOSSIERS</li><li>ARSENAL</li><li>PARCOURS</li><li>CONTACT</li></ul></div></nav>
+
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">SUJET IDENTIFIÉ — ÉTUDIANT EPITECH, BACHELOR 2<sup>E</sup> ANNÉE</p>
+        <h1>Benoît<br>Maillot<em>.</em></h1>
+        <p class="lead">Je construis des applications, je les surveille, puis je les attaque pour mieux les défendre. Dernière activité suspecte : <span class="redact">un agent LLM</span> durci contre 5 familles d'injection.</p>
+        <div class="cta"><a class="btn plein" href="#">OUVRIR LES DOSSIERS →</a><a class="btn" href="#">TÉLÉCHARGER LE CV</a></div>
+      </div>
+      <div class="fiche">
+        <h3>FICHE SIGNALÉTIQUE</h3>
+        <dl>
+          <dt>RÔLE</dt><dd>Dev &amp; cybersécurité</dd>
+          <dt>ÉCOLE</dt><dd>Epitech · Bachelor, 2<sup>e</sup> année</dd>
+          <dt>DÉFENSE</dt><dd>Wazuh, Grafana, Prometheus</dd>
+          <dt>ATTAQUE</dt><dd>OWASP, prompt injection</dd>
+          <dt>DEV</dt><dd>React, FastAPI, Java, Docker</dd>
+          <dt>STATUT</dt><dd><b>● EN RECHERCHE DE STAGE</b></dd>
+        </dl>
+      </div>
+      <div class="stamp">ACCÈS AUTORISÉ<small>VÉRIFIÉ · 2026</small></div>
+    </div>
+  </div>
+
+  <div class="ticker"><span>ACCESS GRANTED<i>✕</i>WAZUH<i>✕</i>GRAFANA<i>✕</i>NMAP<i>✕</i>OLLAMA<i>✕</i>REACT<i>✕</i>FASTAPI<i>✕</i>DOCKER<i>✕</i>JAVA<i>✕</i>ACCESS GRANTED<i>✕</i>WAZUH<i>✕</i>GRAFANA</span></div>
+
+  <div class="wrap">
+    <section>
+      <div class="head"><h2>Dossiers</h2><p>6 AFFAIRES · CLASSÉES DE LA PLUS RÉCENTE À LA PLUS ANCIENNE</p></div>
+      <div class="grid">
+        <article class="case critique">
+          <div class="top"><span>CASE #06</span><b>■ DÉTECTION</b></div>
+          <div class="body"><h4>Sentinel X</h4><p>Une PME subit une vague d'attaques sur son outil de tickets. Mission : le rendre observable et détecter en direct SQLi, XSS, IDOR et SSRF.</p></div>
+          <div class="meta"><span>STACK</span><span>Wazuh · Prometheus · Grafana</span><span>ÉQUIPE</span><span>3 personnes</span></div>
+          <div class="open"><span>OUVRIR LE DOSSIER</span><span>→</span></div>
+        </article>
+        <article class="case">
+          <div class="top"><span>CASE #05</span><b>■ ATTAQUE</b></div>
+          <div class="body"><h4>Aegis</h4><p>Un ministère fictif promet des documents infalsifiables. Effacer son watermark sans trace, puis forger son sceau.</p></div>
+          <div class="meta"><span>STACK</span><span>Python · traitement d'image</span><span>ÉQUIPE</span><span>Projet Epitech</span></div>
+          <div class="open"><span>OUVRIR LE DOSSIER</span><span>→</span></div>
+        </article>
+        <article class="case">
+          <div class="top"><span>CASE #04</span><b>■ IA · SÉCURITÉ</b></div>
+          <div class="body"><h4>Codename</h4><p>Durcir un agent LLM qui garde un secret, face à cinq familles d'injection de prompt, puis le tester avec des attaques jamais vues.</p></div>
+          <div class="meta"><span>STACK</span><span>Ollama · Modelfile · Bash</span><span>ÉQUIPE</span><span>Solo</span></div>
+          <div class="open"><span>OUVRIR LE DOSSIER</span><span>→</span></div>
+        </article>
+        <article class="case">
+          <div class="top"><span>CASE #03</span><b>■ IA · AUTOMATISATION</b></div>
+          <div class="body"><h4>Persona</h4><p>Newsletter écrite chaque jour par un LLM local. Connexion par code unique, registre RGPD et tests anti-injection.</p></div>
+          <div class="meta"><span>STACK</span><span>n8n · PostgreSQL · Ollama</span><span>ÉQUIPE</span><span>2 personnes</span></div>
+          <div class="open"><span>OUVRIR LE DOSSIER</span><span>→</span></div>
+        </article>
+        <article class="case">
+          <div class="top"><span>CASE #02</span><b>■ DEV · WEB</b></div>
+          <div class="body"><h4>Level Up RPG</h4><p>Jeu éducatif pour enfants. Reprise d'une base de code fragile : refactoring, suivi de la dette technique et CI.</p></div>
+          <div class="meta"><span>STACK</span><span>React 19 · Electron</span><span>ÉQUIPE</span><span>2 personnes</span></div>
+          <div class="open"><span>OUVRIR LE DOSSIER</span><span>→</span></div>
+        </article>
+        <article class="case">
+          <div class="top"><span>CASE #01</span><b>■ DEV · DATA</b></div>
+          <div class="body"><h4>Trading Terminal</h4><p>Terminal financier personnel : cours, macro, filings SEC et paper trading simulé avec garde-fous.</p></div>
+          <div class="meta"><span>STACK</span><span>FastAPI · React · TS</span><span>ÉQUIPE</span><span>Solo</span></div>
+          <div class="open"><span>OUVRIR LE DOSSIER</span><span>→</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="head"><h2>Arsenal</h2><p>OUTILS SAISIS LORS DES INTERVENTIONS</p></div>
+      <div class="skills">
+        <div><h5><b>■</b> BLUE TEAM</h5><p>Wazuh (SIEM)<br>Prometheus · Grafana<br>Règles de détection<br>Analyse de logs</p></div>
+        <div><h5><b>■</b> RED TEAM</h5><p>OWASP Top 10<br>Injection de prompt<br>Attaque de watermarks<br>Exegol</p></div>
+        <div><h5><b>■</b> DEV</h5><p>React · Vite · Tailwind<br>Python · FastAPI<br>Java · POO<br>Docker · CI/CD</p></div>
+        <div><h5><b>■</b> DATA &amp; IA</h5><p>Ollama · LLM locaux<br>n8n<br>pandas · scikit-learn<br>PostgreSQL · MongoDB</p></div>
+      </div>
+    </section>
+  </div>
+
+  <footer><div class="wrap">
+    <p class="big">Accès<br>autorisé<em>.</em></p>
+    <div class="foot"><span>FIN DU RAPPORT · © 2026 BENOÎT MAILLOT<br><span class="flag">flag{tu_as_lu_jusqu_au_bout}</span></span><span style="display:flex;gap:12px"><a class="btn plein" href="#">ME CONTACTER</a><a class="btn" href="#">GITHUB</a><a class="btn" href="#">LINKEDIN</a></span></div>
+  </div></footer>
+</body>
+</html>

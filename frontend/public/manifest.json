@@ -1,20 +1,12 @@
 {
-  "name": "DJ BEN - Portfolio",
-  "short_name": "DJ BEN",
-  "description": "Portfolio de DJ BEN - Développeur Web & DJ basé à La Réunion",
+  "name": "Benoît Maillot — Rapport d'intrusion",
+  "short_name": "B.Maillot",
+  "description": "Portfolio de Benoît Maillot, étudiant Epitech : cybersécurité et développement.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#8b5cf6",
-  "orientation": "portrait-primary",
-  "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ],
+  "background_color": "#efeadf",
+  "theme_color": "#141414",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }],
   "lang": "fr",
-  "categories": ["portfolio", "developer", "dj"]
+  "categories": ["portfolio", "developer", "security"]
 }
