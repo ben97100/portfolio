@@ -1,5 +1,53 @@
 [
   {
+    "id": "level-up-rpg",
+    "tags": ["React 19", "Vite", "Tailwind", "Electron", "CI/CD"],
+    "category": "frontend",
+    "cover": "",
+    "fr": {
+      "title": "Level Up RPG",
+      "description": "Jeu éducatif RPG pour enfants (lecture, maths, mémoire) en React 19 et Electron. Reprise d'une base de code fragile : stabilisation, refactoring, suivi de la dette technique et CI."
+    },
+    "en": {
+      "title": "Level Up RPG",
+      "description": "Educational RPG for kids (reading, maths, memory) built with React 19 and Electron. Took over a fragile codebase: stabilisation, refactoring, technical debt tracking and CI."
+    },
+    "link": "#",
+    "github": "https://github.com/EpitechBachelorPromo2028/B-ING-300-RUN-3-1-codewash-3"
+  },
+  {
+    "id": "persona",
+    "tags": ["n8n", "PostgreSQL", "Ollama", "Docker", "RGPD"],
+    "category": "DATA IA",
+    "cover": "",
+    "fr": {
+      "title": "Persona",
+      "description": "Newsletter personnalisée générée chaque jour par un LLM local à partir de flux RSS. Chatbot avec connexion par code à usage unique, registre RGPD et tests contre l'injection de prompt. 100 % Docker, sans API externe."
+    },
+    "en": {
+      "title": "Persona",
+      "description": "Personalised newsletter written daily by a local LLM from RSS feeds. Chatbot with one-time-code login, GDPR record and prompt injection tests. Fully Dockerised, no external API."
+    },
+    "link": "#",
+    "github": "https://github.com/EpitechBachelorPromo2028/B-AIA-300-RUN-3-1-persona-2"
+  },
+  {
+    "id": "trading-terminal",
+    "tags": ["Python", "FastAPI", "React", "TypeScript", "API"],
+    "category": "DATA IA",
+    "cover": "",
+    "fr": {
+      "title": "Trading Terminal",
+      "description": "Terminal financier personnel : cours, options, données macro (FRED), filings SEC et paper trading simulé avec garde-fous. Backend FastAPI, frontend React."
+    },
+    "en": {
+      "title": "Trading Terminal",
+      "description": "Personal financial terminal: quotes, options, macro data (FRED), SEC filings and simulated paper trading with safeguards. FastAPI backend, React frontend."
+    },
+    "link": "#",
+    "github": "https://github.com/ben97100/trading"
+  },
+  {
     "id": "portfolio-react",
     "tags": ["React", "Vite", "JavaScript"],
     "category": "frontend",
