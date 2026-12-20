@@ -67,8 +67,6 @@ export default function ProjectDetail() {
 
         <div className="prose prose-invert max-w-none">
           <p className="text-lg text-white/75">{t.description}</p>
-          {/* You can add more detailed content here, maybe from the backend */}
-          <p>More detailed information about the project, the challenges, the technologies used, and the outcomes can be added here. This content could also be fetched from the backend for a fully dynamic page.</p>
         </div>
 
         <div className="mt-10 flex flex-wrap gap-4">
@@ -76,10 +74,12 @@ export default function ProjectDetail() {
             <FaGithub />
             GitHub
           </a>
-          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-base font-semibold text-blue-950 transition hover:bg-cyan-300">
-            <FaExternalLinkAlt />
-            Live Demo
-          </a>
+          {project.link && project.link !== '#' && (
+            <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-base font-semibold text-blue-950 transition hover:bg-cyan-300">
+              <FaExternalLinkAlt />
+              {language === 'fr' ? 'Voir le site' : 'Live demo'}
+            </a>
+          )}
         </div>
       </div>
     </section>

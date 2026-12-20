@@ -101,10 +101,10 @@ export default function Chatbot() {
 
           <div className="p-3 border-t border-white/10 flex gap-2">
             <div className="flex gap-2 flex-1">
-              <a href="https://github.com/benoitmaillot" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 text-white rounded-lg hover:bg-white/10 transition-colors">
+              <a href="https://github.com/ben97100" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 text-white rounded-lg hover:bg-white/10 transition-colors">
                 <FaGithub />
               </a>
-              <a href="https://linkedin.com/in/benoitmaillot" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 text-white rounded-lg hover:bg-white/10 transition-colors">
+              <a href="https://www.linkedin.com/in/benoît-maillot-5551bb347" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 text-white rounded-lg hover:bg-white/10 transition-colors">
                 <FaLinkedin />
               </a>
               <a href="mailto:benoit.maillot@epitech.eu" className="p-2 bg-white/5 text-white rounded-lg hover:bg-white/10 transition-colors">
