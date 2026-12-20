@@ -61,7 +61,9 @@ export default function ProjectDetail() {
           ))}
         </div>
 
-        <img src={assetUrl(project.cover)} alt={t.title} className="w-full rounded-2xl mb-8 shadow-lg" />
+        {project.cover && (
+          <img src={assetUrl(project.cover)} alt={t.title} className="w-full rounded-2xl mb-8 shadow-lg" />
+        )}
 
         <div className="prose prose-invert max-w-none">
           <p className="text-lg text-white/75">{t.description}</p>
