@@ -1,0 +1,349 @@
+import React, { useContext, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { LanguageContext } from '../../context/LanguageContext';
+import { assetUrl } from '../../utils/asset';
+import { chargerProjets, projetsDeSecours } from '../../data/projets';
+import { EMAIL, GITHUB, LINKEDIN, FLAG, CV_DISPONIBLE } from './contact';
+import Terminal from './Terminal';
+import './Rapport.css';
+
+// Filtres des dossiers : chaque filtre regroupe un ou plusieurs types (champ « kind » du projet).
+const FILTRES = [
+  { cle: 'tous', kinds: null },
+  { cle: 'defense', kinds: ['detection'] },
+  { cle: 'attaque', kinds: ['attack'] },
+  { cle: 'ia', kinds: ['ai-security', 'ai'] },
+  { cle: 'dev', kinds: ['web', 'data'] },
+];
+
+const OUTILS = ['ACCESS GRANTED', 'WAZUH', 'GRAFANA', 'PROMETHEUS', 'OLLAMA', 'N8N', 'REACT', 'FASTAPI', 'DOCKER', 'JAVA', 'PYTHON'];
+
+const TEXTES = {
+  fr: {
+    bar: ["RAPPORT D'INTRUSION · DOSSIER N° BM-2026", 'CLASSIFICATION :', 'PUBLIC', 'ÉMIS À SAINT-ANDRÉ, LA RÉUNION'],
+    nav: { dossiers: 'Dossiers', arsenal: 'Arsenal', parcours: 'Parcours', console: 'Console', contact: 'Contact' },
+    langue: 'Langue',
+    evitement: 'Aller au contenu',
+    filtres: { tous: 'Tous', defense: 'Défense', attaque: 'Attaque', ia: 'IA', dev: 'Dev' },
+    filtrerPar: 'Filtrer les dossiers',
+    consoleTitre: 'Console',
+    consoleSous: 'Interroge le sujet directement',
+    kicker: 'Sujet identifié — étudiant Epitech, Bachelor 2e année',
+    lead: ['Je construis des applications, je les surveille, puis je les attaque pour mieux les défendre. Dernière activité suspecte : ', 'un agent LLM', ' durci contre 5 familles d’injection de prompt.'],
+    redactLabel: 'Passe la souris ou le focus pour lire le passage caviardé',
+    ctaDossiers: 'Ouvrir les dossiers →',
+    ctaCv: 'Télécharger le CV',
+    fiche: 'Fiche signalétique',
+    champs: [
+      ['Rôle', 'Dev & cybersécurité'],
+      ['École', 'Epitech · Bachelor, 2e année'],
+      ['Défense', 'Wazuh, Grafana, Prometheus'],
+      ['Attaque', 'OWASP, injection de prompt'],
+      ['Dev', 'React, FastAPI, Java, Docker'],
+    ],
+    statut: 'Statut',
+    stage: 'En recherche de stage',
+    periode: 'du 5 avril au 31 juillet 2027',
+    tampon: ['Accès autorisé', 'Vérifié · 2026'],
+    dossiersTitre: 'Dossiers',
+    dossiersSous: (n) => `${n} affaires au dossier`,
+    types: { detection: 'Détection', attack: 'Attaque', 'ai-security': 'IA · Sécurité', ai: 'IA · Automatisation', web: 'Dev · Web', data: 'Dev · Data' },
+    stack: 'Stack',
+    equipe: 'Équipe',
+    solo: 'Solo',
+    personnes: (n) => `${n} personnes`,
+    ouvrir: 'Ouvrir le dossier',
+    arsenalTitre: 'Arsenal',
+    arsenalSous: 'Outils saisis lors des interventions',
+    arsenal: [
+      ['Blue team', ['Wazuh (SIEM)', 'Prometheus · Grafana', 'Règles de détection', 'Analyse de logs']],
+      ['Red team', ['OWASP Top 10', 'Injection de prompt', 'Attaque de watermarks', 'Exegol']],
+      ['Dev', ['React · Vite · Tailwind', 'Python · FastAPI', 'Java · POO', 'Docker · CI/CD']],
+      ['Data & IA', ['Ollama · LLM locaux', 'n8n', 'pandas · scikit-learn', 'PostgreSQL · MongoDB']],
+    ],
+    parcoursTitre: 'Parcours',
+    parcoursSous: 'Chronologie du sujet',
+    parcours: [
+      { quand: 'Avril → juillet 2027', actif: true, titre: 'Stage recherché', detail: 'Du 5 avril au 31 juillet 2027 · cybersécurité ou développement' },
+      { quand: 'Juin 2027', titre: 'Passage en Bachelor 3e année', detail: 'Epitech La Réunion' },
+      { quand: 'Juillet → août 2025', titre: 'Mairie de Saint-André · service administratif', detail: 'Accompagnement des usagers (AAH, retraite) et organisation administrative' },
+      { quand: '2024 → aujourd’hui', titre: 'Epitech · Bachelor', detail: 'Cybersécurité, IA, POO, data et développement web' },
+      { quand: 'Sept. 2022 → aujourd’hui', titre: 'Développeur web freelance', detail: 'Amélioration de sites d’entreprises : design, backend, performances (Next.js, Docker)' },
+      { quand: '2021 → 2024', titre: 'Baccalauréat', detail: 'Lycée Mahatma Gandhi' },
+    ],
+    finGrand: ['Accès', 'autorisé'],
+    fin: 'Fin du rapport',
+    contacter: 'Me contacter',
+  },
+  en: {
+    bar: ['INTRUSION REPORT · FILE NO. BM-2026', 'CLASSIFICATION:', 'PUBLIC', 'ISSUED IN SAINT-ANDRÉ, RÉUNION ISLAND'],
+    nav: { dossiers: 'Cases', arsenal: 'Arsenal', parcours: 'Timeline', console: 'Console', contact: 'Contact' },
+    langue: 'Language',
+    evitement: 'Skip to content',
+    filtres: { tous: 'All', defense: 'Defence', attaque: 'Offence', ia: 'AI', dev: 'Dev' },
+    filtrerPar: 'Filter case files',
+    consoleTitre: 'Console',
+    consoleSous: 'Question the subject directly',
+    kicker: 'Subject identified — Epitech student, Bachelor year 2',
+    lead: ['I build applications, monitor them, then attack them to defend them better. Last suspicious activity: ', 'an LLM agent', ' hardened against 5 families of prompt injection.'],
+    redactLabel: 'Hover or focus to read the redacted passage',
+    ctaDossiers: 'Open the case files →',
+    ctaCv: 'Download my CV',
+    fiche: 'Subject record',
+    champs: [
+      ['Role', 'Dev & cybersecurity'],
+      ['School', 'Epitech · Bachelor, year 2'],
+      ['Defence', 'Wazuh, Grafana, Prometheus'],
+      ['Offence', 'OWASP, prompt injection'],
+      ['Dev', 'React, FastAPI, Java, Docker'],
+    ],
+    statut: 'Status',
+    stage: 'Looking for an internship',
+    periode: 'April 5 to July 31, 2027',
+    tampon: ['Access granted', 'Verified · 2026'],
+    dossiersTitre: 'Case files',
+    dossiersSous: (n) => `${n} cases on file`,
+    types: { detection: 'Detection', attack: 'Offence', 'ai-security': 'AI · Security', ai: 'AI · Automation', web: 'Dev · Web', data: 'Dev · Data' },
+    stack: 'Stack',
+    equipe: 'Team',
+    solo: 'Solo',
+    personnes: (n) => `${n} people`,
+    ouvrir: 'Open the file',
+    arsenalTitre: 'Arsenal',
+    arsenalSous: 'Tools seized during operations',
+    arsenal: [
+      ['Blue team', ['Wazuh (SIEM)', 'Prometheus · Grafana', 'Detection rules', 'Log analysis']],
+      ['Red team', ['OWASP Top 10', 'Prompt injection', 'Watermark attacks', 'Exegol']],
+      ['Dev', ['React · Vite · Tailwind', 'Python · FastAPI', 'Java · OOP', 'Docker · CI/CD']],
+      ['Data & AI', ['Ollama · local LLMs', 'n8n', 'pandas · scikit-learn', 'PostgreSQL · MongoDB']],
+    ],
+    parcoursTitre: 'Timeline',
+    parcoursSous: 'Subject history',
+    parcours: [
+      { quand: 'April → July 2027', actif: true, titre: 'Internship wanted', detail: 'April 5 to July 31, 2027 · cybersecurity or development' },
+      { quand: 'June 2027', titre: 'Moving to Bachelor year 3', detail: 'Epitech Réunion Island' },
+      { quand: 'July → August 2025', titre: 'Saint-André town hall · administrative office', detail: 'Helping residents with paperwork (disability, pension) and office organisation' },
+      { quand: '2024 → today', titre: 'Epitech · Bachelor', detail: 'Cybersecurity, AI, OOP, data and web development' },
+      { quand: 'Sept. 2022 → today', titre: 'Freelance web developer', detail: 'Improving company websites: design, backend, performance (Next.js, Docker)' },
+      { quand: '2021 → 2024', titre: 'High school diploma (baccalauréat)', detail: 'Mahatma Gandhi high school' },
+    ],
+    finGrand: ['Access', 'granted'],
+    fin: 'End of report',
+    contacter: 'Contact me',
+  },
+};
+
+function Ticker() {
+  const ligne = OUTILS.map((o) => (
+    <React.Fragment key={o}>{o}<i>✕</i></React.Fragment>
+  ));
+  return (
+    <div className="r-ticker display r-imprimer-non" aria-hidden="true">
+      <div className="r-ticker__piste"><span>{ligne}</span><span>{ligne}</span></div>
+    </div>
+  );
+}
+
+function Dossier({ projet, numero, t, language }) {
+  const texte = projet[language] || projet.en || projet.fr;
+  const critique = projet.kind === 'detection';
+  return (
+    <article className={`r-case${critique ? ' r-case--critique' : ''}`}>
+      <div className="r-case__top">
+        <span>CASE #{String(numero).padStart(2, '0')}</span>
+        <b>■ {t.types[projet.kind] || projet.category}</b>
+      </div>
+      <div className="r-case__body">
+        <h3 className="display">{texte.title}</h3>
+        <p>{texte.description}</p>
+      </div>
+      <dl className="r-case__meta">
+        <dt>{t.stack}</dt>
+        <dd>{(projet.tags || []).join(' · ')}</dd>
+        {projet.team ? (
+          <>
+            <dt>{t.equipe}</dt>
+            <dd>{projet.team === 1 ? t.solo : t.personnes(projet.team)}</dd>
+          </>
+        ) : null}
+      </dl>
+      <Link className="r-case__open" to={`/project/${projet.id}`}>
+        <span>{t.ouvrir}<span className="sr-only"> : {texte.title}</span></span>
+        <span aria-hidden="true">→</span>
+      </Link>
+    </article>
+  );
+}
+
+export default function Rapport() {
+  const { language, setLanguage } = useContext(LanguageContext);
+  const t = TEXTES[language] || TEXTES.fr;
+  // Les dossiers s'affichent tout de suite grâce à la copie intégrée, puis l'API les met à jour.
+  const [projets, setProjets] = useState(projetsDeSecours);
+  const [filtre, setFiltre] = useState('tous');
+
+  useEffect(() => {
+    document.documentElement.lang = language === 'en' ? 'en' : 'fr';
+  }, [language]);
+
+  useEffect(() => {
+    let actif = true;
+    chargerProjets().then((data) => actif && setProjets(data));
+    return () => {
+      actif = false;
+    };
+  }, []);
+
+  // Arrivée depuis une fiche projet (/#dossiers) : on défile jusqu'à la section demandée.
+  useEffect(() => {
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, []);
+
+  const kinds = FILTRES.find((f) => f.cle === filtre)?.kinds;
+  const visibles = kinds ? projets.filter((p) => kinds.includes(p.kind)) : projets;
+
+  return (
+    <div className="rapport">
+      <a className="r-evitement" href="#contenu">{t.evitement}</a>
+      <div className="r-bar">
+        <div className="wrap">
+          <span>{t.bar[0]}</span>
+          <span>{t.bar[1]} <b>{t.bar[2]}</b></span>
+          <span>{t.bar[3]}</span>
+        </div>
+      </div>
+
+      <header className="r-nav">
+        <div className="wrap">
+          <a className="r-logo display" href="#sujet">B.Maillot<span>_</span></a>
+          <nav aria-label="Navigation principale">
+            <ul>
+              <li><a href="#dossiers">{t.nav.dossiers}</a></li>
+              <li><a href="#arsenal">{t.nav.arsenal}</a></li>
+              <li><a href="#parcours">{t.nav.parcours}</a></li>
+              <li><a href="#console">{t.nav.console}</a></li>
+              <li><a href="#contact">{t.nav.contact}</a></li>
+            </ul>
+          </nav>
+          <div className="r-lang" role="group" aria-label={t.langue}>
+            <button type="button" aria-pressed={language !== 'en'} onClick={() => setLanguage('fr')}>FR</button>
+            <button type="button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="contenu">
+        <div className="wrap">
+          <section id="sujet" className="r-hero">
+            <div>
+              <p className="r-kicker">{t.kicker}</p>
+              <h1 className="display">Benoît<br />Maillot<em>.</em></h1>
+              <p className="r-lead">
+                {t.lead[0]}
+                <span className="r-redact" tabIndex={0} title={t.redactLabel}>{t.lead[1]}</span>
+                {t.lead[2]}
+              </p>
+              <div className="r-cta">
+                <a className="r-btn r-btn--plein" href="#dossiers">{t.ctaDossiers}</a>
+                {CV_DISPONIBLE && <a className="r-btn" href={assetUrl('cv.pdf')} download>{t.ctaCv}</a>}
+              </div>
+            </div>
+            <aside className="r-fiche" aria-labelledby="fiche-titre">
+              <h2 id="fiche-titre">{t.fiche.toUpperCase()}</h2>
+              <dl>
+                {t.champs.map(([cle, valeur]) => (
+                  <React.Fragment key={cle}>
+                    <dt>{cle}</dt>
+                    <dd>{valeur}</dd>
+                  </React.Fragment>
+                ))}
+                <dt>{t.statut}</dt>
+                <dd><b>● {t.stage}</b><br />{t.periode}</dd>
+              </dl>
+            </aside>
+            <div className="r-stamp display" aria-hidden="true">{t.tampon[0]}<small>{t.tampon[1]}</small></div>
+          </section>
+        </div>
+
+        <Ticker />
+
+        <div className="wrap">
+          <section id="dossiers" className="r-section" aria-labelledby="dossiers-titre">
+            <div className="r-head">
+              <h2 id="dossiers-titre" className="display">{t.dossiersTitre}</h2>
+              <p>{t.dossiersSous(visibles.length)}</p>
+            </div>
+            <div className="r-filtres" role="group" aria-label={t.filtrerPar}>
+              {FILTRES.map((f) => (
+                <button key={f.cle} type="button" aria-pressed={filtre === f.cle} onClick={() => setFiltre(f.cle)}>
+                  {t.filtres[f.cle]}
+                </button>
+              ))}
+            </div>
+            <div className="r-grid">
+              {visibles.map((p) => (
+                <Dossier key={p.id} projet={p} numero={projets.length - projets.indexOf(p)} t={t} language={language} />
+              ))}
+            </div>
+          </section>
+
+          <section id="arsenal" className="r-section" aria-labelledby="arsenal-titre">
+            <div className="r-head">
+              <h2 id="arsenal-titre" className="display">{t.arsenalTitre}</h2>
+              <p>{t.arsenalSous}</p>
+            </div>
+            <div className="r-arsenal">
+              {t.arsenal.map(([titre, items]) => (
+                <div key={titre}>
+                  <h3><span aria-hidden="true">■ </span>{titre.toUpperCase()}</h3>
+                  <ul>{items.map((it) => <li key={it}>{it}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="parcours" className="r-section" aria-labelledby="parcours-titre">
+            <div className="r-head">
+              <h2 id="parcours-titre" className="display">{t.parcoursTitre}</h2>
+              <p>{t.parcoursSous}</p>
+            </div>
+            <ol className="r-parcours">
+              {t.parcours.map((e) => (
+                <li key={e.titre}>
+                  <span className={`quand${e.actif ? ' quand--actif' : ''}`}>{e.quand}</span>
+                  <span><strong>{e.titre}</strong><span className="detail">{e.detail}</span></span>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section id="console" className="r-section r-imprimer-non" aria-labelledby="console-titre">
+            <div className="r-head">
+              <h2 id="console-titre" className="display">{t.consoleTitre}</h2>
+              <p>{t.consoleSous}</p>
+            </div>
+            <Terminal projets={projets} language={language} />
+          </section>
+        </div>
+      </main>
+
+      <footer id="contact" className="r-footer">
+        <div className="wrap">
+          <p className="r-big display">{t.finGrand[0]}<br />{t.finGrand[1]}<em>.</em></p>
+          <div className="r-footer__bas">
+            <span>
+              {t.fin.toUpperCase()} · © {new Date().getFullYear()} BENOÎT MAILLOT
+              <br />
+              <span className="r-flag">{FLAG}</span>
+            </span>
+            <span className="r-cta" style={{ marginTop: 0 }}>
+              <a className="r-btn r-btn--plein" href={`mailto:${EMAIL}`}>{t.contacter}</a>
+              <a className="r-btn" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a className="r-btn" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
