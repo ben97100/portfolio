@@ -31,6 +31,10 @@ const FILTRES: { cle: CleFiltre; kinds: string[] | null }[] = [
   { cle: 'dev', kinds: ['web', 'data'] },
 ];
 
+// Projets d'école plus anciens ou plus courts : rangés dans « Autres projets » pour laisser
+// la place aux dossiers les plus solides.
+const ARCHIVES = new Set(['level-up-rpg', 'portfolio-react', 'tardis', 'nextbuy', 'yowl', 'todo-app', 'owasp-challenge']);
+
 const OUTILS = ['ACCESS GRANTED', 'WAZUH', 'GRAFANA', 'PROMETHEUS', 'OLLAMA', 'N8N', 'REACT', 'FASTAPI', 'DOCKER', 'JAVA', 'PYTHON'];
 
 const TEXTES = {
@@ -71,6 +75,19 @@ const TEXTES = {
     solo: 'Solo',
     personnes: (n: number) => `${n} personnes`,
     ouvrir: 'Ouvrir le dossier',
+    archives: (n: number) => `Autres projets (${n})`,
+    archivesNote: 'Projets d’école plus anciens ou plus courts.',
+    resume: {
+      titre: 'En 30 secondes',
+      sous: 'Pour les recruteurs',
+      blocs: [
+        ['Je cherche', 'Un stage de 4 mois, du 5 avril au 31 juillet 2027. En cybersécurité, côté défense ou attaque, ou en développement.'],
+        ['Ce que je sais faire', 'Écrire des règles de détection Wazuh et les tester (49 tests sur 50 passent). Durcir un serveur selon l’ANSSI. Attaquer et défendre un agent LLM. Développer une application complète avec React, FastAPI et Docker.'],
+        ['Preuves', 'Un stage en cybersécurité au CHU de La Réunion. 1er de La Réunion de ma promo au CTF Exegol. Des captures et des mesures réelles dans chaque dossier.'],
+        ['Langues', 'Français, anglais professionnel (TOEIC 710).'],
+      ] as [string, string][],
+      ecrire: 'M’écrire',
+    },
     arsenalTitre: 'Arsenal',
     arsenalSous: 'Outils saisis lors des interventions',
     arsenal: [
@@ -133,6 +150,19 @@ const TEXTES = {
     solo: 'Solo',
     personnes: (n: number) => `${n} people`,
     ouvrir: 'Open the file',
+    archives: (n: number) => `Other projects (${n})`,
+    archivesNote: 'Older or shorter school projects.',
+    resume: {
+      titre: 'In 30 seconds',
+      sous: 'For recruiters',
+      blocs: [
+        ['I am looking for', 'A 4-month internship, from April 5 to July 31, 2027. In cybersecurity, defence or offence, or in development.'],
+        ['What I can do', 'Write Wazuh detection rules and test them (49 of 50 tests pass). Harden a server following ANSSI guidance. Attack and defend an LLM agent. Build a full application with React, FastAPI and Docker.'],
+        ['Proof', 'A cybersecurity internship at La Réunion’s university hospital. 1st in Réunion in my class at the Exegol CTF. Real screenshots and measurements in every case file.'],
+        ['Languages', 'French, professional English (TOEIC 710).'],
+      ] as [string, string][],
+      ecrire: 'Email me',
+    },
     arsenalTitre: 'Arsenal',
     arsenalSous: 'Tools seized during operations',
     arsenal: [
@@ -250,6 +280,8 @@ export default function Rapport() {
 
   const kinds = FILTRES.find((f) => f.cle === filtre)?.kinds;
   const visibles = kinds ? projets.filter((p) => kinds.includes(p.kind)) : projets;
+  const vedettes = visibles.filter((p) => !ARCHIVES.has(p.id));
+  const archives = visibles.filter((p) => ARCHIVES.has(p.id));
 
   return (
     <div className="rapport">
@@ -330,6 +362,25 @@ export default function Rapport() {
         <Ticker />
 
         <div className="wrap">
+          <section id="resume" className="r-section r-resume" aria-labelledby="resume-titre">
+            <div className="r-head">
+              <h2 id="resume-titre" className="display">{t.resume.titre}</h2>
+              <p>{t.resume.sous}</p>
+            </div>
+            <dl className="r-resume__grille">
+              {t.resume.blocs.map(([cle, valeur]) => (
+                <div key={cle}>
+                  <dt>{cle}</dt>
+                  <dd>{valeur}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="r-cta">
+              <a className="r-btn r-btn--plein" href={`mailto:${EMAIL}`}>{t.resume.ecrire} →</a>
+              {CV_DISPONIBLE && <a className="r-btn" href={assetUrl('cv.pdf')} download>{t.ctaCv}</a>}
+            </div>
+          </section>
+
           <FadeIn><Distinctions language={language} /></FadeIn>
 
           <section id="dossiers" className="r-section" aria-labelledby="dossiers-titre">
@@ -345,10 +396,30 @@ export default function Rapport() {
               ))}
             </div>
             <div className="r-grid">
-              {visibles.map((p) => (
+              {vedettes.map((p) => (
                 <Dossier key={p.id} projet={p} numero={projets.length - projets.indexOf(p)} t={t} language={language} />
               ))}
             </div>
+            {archives.length > 0 && (
+              <details className="r-archives">
+                <summary>{t.archives(archives.length)}</summary>
+                <p className="r-note">{t.archivesNote}</p>
+                <ul>
+                  {archives.map((p) => {
+                    const texte = traduire<TexteProjet>(p, language);
+                    return (
+                      <li key={p.id}>
+                        <Link to={`/project/${p.id}`} viewTransition>
+                          <b>{texte.title}</b>
+                          <span>{texte.description}</span>
+                          <small>{(p.tags || []).join(' · ')}</small>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            )}
           </section>
 
           <FadeIn><Replay language={language} /></FadeIn>

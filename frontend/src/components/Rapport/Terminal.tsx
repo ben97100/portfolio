@@ -145,10 +145,49 @@ export default function Terminal({ projets, rapports, language, onFlag }: Propri
   const [trouves, setTrouves] = useState(() => lire<string[]>('ctf-trouves', []));
   const champ = useRef<HTMLInputElement>(null);
   const ecran = useRef<HTMLDivElement>(null);
+  // Démonstration : à la première apparition, la console tape seule deux commandes.
+  const visiteurActif = useRef(false);
+  const executerRef = useRef<(commande: string) => void>(() => {});
 
   useEffect(() => {
     if (ecran.current) ecran.current.scrollTop = ecran.current.scrollHeight;
   }, [lignes]);
+
+  useEffect(() => {
+    executerRef.current = executer;
+  });
+
+  useEffect(() => {
+    const zone = ecran.current;
+    if (!zone || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
+    const minuteurs: number[] = [];
+    const taper = (commandes: string[], delai: number) => {
+      let t = delai;
+      for (const commande of commandes) {
+        for (let i = 1; i <= commande.length; i += 1) {
+          t += 90;
+          minuteurs.push(window.setTimeout(() => !visiteurActif.current && setSaisie(commande.slice(0, i)), t));
+        }
+        t += 450;
+        minuteurs.push(window.setTimeout(() => {
+          if (visiteurActif.current) return;
+          executerRef.current(commande);
+          setSaisie('');
+        }, t));
+        t += 900;
+      }
+    };
+    const observateur = new IntersectionObserver(([entree]) => {
+      if (!entree?.isIntersecting) return;
+      observateur.disconnect();
+      taper(['whoami', 'ls'], 400);
+    }, { threshold: 0.6 });
+    observateur.observe(zone);
+    return () => {
+      observateur.disconnect();
+      minuteurs.forEach(clearTimeout);
+    };
+  }, []);
 
   const afficher = (nouvelles: Ligne[]) => setLignes((l) => [...l, ...nouvelles].slice(-200));
   const dire = (texte: string, type: TypeLigne = 'sortie') => afficher([{ type, texte }]);
@@ -351,8 +390,14 @@ export default function Terminal({ projets, rapports, language, onFlag }: Propri
           <input
             ref={champ}
             value={saisie}
-            onChange={(e) => setSaisie(e.target.value)}
-            onKeyDown={auClavier}
+            onChange={(e) => {
+              visiteurActif.current = true;
+              setSaisie(e.target.value);
+            }}
+            onKeyDown={(e) => {
+              visiteurActif.current = true;
+              auClavier(e);
+            }}
             autoComplete="off"
             autoCapitalize="off"
             spellCheck="false"

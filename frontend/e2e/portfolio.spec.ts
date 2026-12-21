@@ -19,7 +19,8 @@ test('la page d’accueil s’affiche sans erreur et respecte la CSP', async ({ 
   const erreurs = surveillerErreurs(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Maillot');
-  await expect(page.locator('.r-case')).toHaveCount(13);
+  await expect(page.locator('.r-case')).toHaveCount(6);
+  await expect(page.getByRole('heading', { name: 'En 30 secondes' })).toBeVisible();
   await expect(page.getByText('1er de La Réunion · Exegol')).toBeVisible();
   await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1);
   expect(erreurs).toEqual([]);
@@ -27,7 +28,7 @@ test('la page d’accueil s’affiche sans erreur et respecte la CSP', async ({ 
 
 test('le CV public se télécharge et ne contient pas le téléphone', async ({ page, request }) => {
   await page.goto('/');
-  const lien = page.getByRole('link', { name: /Télécharger le CV/i });
+  const lien = page.getByRole('link', { name: /Télécharger le CV/i }).first();
   await expect(lien).toBeVisible();
   const reponse = await request.get((await lien.getAttribute('href')) ?? '');
   expect(reponse.ok()).toBeTruthy();
@@ -215,4 +216,24 @@ test('l’image prévue pour l’impression reste cachée à l’écran', async 
   await page.goto('/project/sentinel-x');
   await expect(page.locator('video').first()).toBeVisible();
   await expect(page.locator('.r-capture__impression')).toBeHidden();
+});
+
+test('les autres projets sont repliés et restent accessibles', async ({ page }) => {
+  await page.goto('/');
+  const archives = page.locator('.r-archives');
+  await expect(archives.getByRole('link', { name: /Todo App/ })).toBeHidden();
+  await archives.locator('summary').click();
+  await archives.getByRole('link', { name: /Todo App/ }).click();
+  await expect(page).toHaveURL(/project\/todo-app/);
+});
+
+test('l’avatar ne couvre pas l’en-tête et salue après le défilement', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'avatar replié par défaut sur mobile');
+  await page.goto('/');
+  await expect(page.locator('.r-avatar__bulle')).toBeHidden();
+  const avatar = await page.locator('.r-avatar__buste').boundingBox();
+  const bouton = await page.getByRole('link', { name: /Ouvrir les dossiers/ }).boundingBox();
+  expect(avatar && bouton && (avatar.x > bouton.x + bouton.width || avatar.y > bouton.y + bouton.height)).toBeTruthy();
+  await page.mouse.wheel(0, 1500);
+  await expect(page.locator('.r-avatar__bulle')).toBeVisible();
 });
