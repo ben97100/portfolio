@@ -1,4 +1,5 @@
 # Propose automatiquement des pull requests de mise à jour (sécurité comprise).
+# Les mises à jour mineures et correctives sont regroupées : une seule PR par dossier.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -6,12 +7,27 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      mineures:
+        update-types: [minor, patch]
+    ignore:
+      # Les plugins React et jsx-a11y ne supportent pas encore ESLint 10.
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      - dependency-name: "@eslint/js"
+        update-types: [version-update:semver-major]
   - package-ecosystem: npm
     directory: /backend
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      mineures:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
