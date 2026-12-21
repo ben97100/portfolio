@@ -9,9 +9,32 @@ import { appeler, statut } from './http';
 
 /* ---------- Réveil du serveur et visites ---------- */
 
+let reveil: Promise<boolean> | null = null;
+
+/**
+ * Attend que le serveur Render soit réveillé (l'offre gratuite l'endort après ~15 min sans
+ * visite, et il met jusqu'à une minute à redémarrer). Interroge /api/health toutes les
+ * 5 secondes pendant 90 secondes au plus ; une seule attente partagée par toute la page.
+ */
+export function attendreReveil(): Promise<boolean> {
+  reveil ??= (async () => {
+    const fin = Date.now() + 90_000;
+    while (Date.now() < fin) {
+      try {
+        await appeler('/api/health');
+        return true;
+      } catch {
+        await new Promise((r) => setTimeout(r, 5000));
+      }
+    }
+    return false;
+  })();
+  return reveil;
+}
+
 /** Réveille le serveur Render dès l'arrivée sur le site, et compte la visite (une par session, anonyme). */
 export function signalerVisite(): void {
-  appeler('/api/health').catch(() => {});
+  void attendreReveil();
   try {
     if (sessionStorage.getItem('visite-comptee')) return;
     sessionStorage.setItem('visite-comptee', '1');
