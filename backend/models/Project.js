@@ -17,7 +17,12 @@ const ProjectSchema = new mongoose.Schema({
   fr: LangSchema,
   en: LangSchema,
   link: String,
-  github: String
+  github: String,
+  // Fiche détaillée du dossier : contexte, rôle exact, réalisations et résultats (par langue).
+  details: {
+    fr: { contexte: String, role: String, realisations: [String], resultats: [String] },
+    en: { contexte: String, role: String, realisations: [String], resultats: [String] },
+  },
 });
 
 module.exports = mongoose.model('Project', ProjectSchema);

@@ -6,6 +6,8 @@ const assert = require('node:assert/strict');
 const request = require('supertest');
 const mongoose = require('mongoose');
 const app = require('./server');
+const Message = require('./models/Message');
+const Solve = require('./models/Solve');
 
 describe('API', () => {
   describe('GET /api/projects', () => {
@@ -44,10 +46,110 @@ describe('API', () => {
       assert.ok(res.body.length > 0);
     });
 
-    it('renvoie les articles', async () => {
-      const res = await request(app).get('/api/posts');
+    it('renvoie les rapports sans leur contenu complet, puis un rapport entier', async () => {
+      const liste = await request(app).get('/api/posts');
+      assert.equal(liste.statusCode, 200);
+      assert.ok(liste.body.length > 0);
+      assert.equal(liste.body[0].fr.content, undefined);
+      const un = await request(app).get(`/api/posts/${liste.body[0].id}`);
+      assert.ok(un.body.fr.content.length > 100);
+    });
+
+    it('aucun rapport publié ne contient de flag Exegol', async () => {
+      const posts = require('./data/posts.json');
+      assert.doesNotMatch(JSON.stringify(posts), /EPI\{/);
+    });
+  });
+
+  describe('Mini-CTF', () => {
+    const pseudo = `test_${Date.now() % 100000}`;
+
+    it('liste les flags sans jamais les révéler', async () => {
+      const res = await request(app).get('/api/ctf/flags');
       assert.equal(res.statusCode, 200);
-      assert.ok(res.body.length > 0);
+      assert.ok(res.body.length >= 4);
+      assert.doesNotMatch(JSON.stringify(res.body), /flag\{|sha256/);
+    });
+
+    it('refuse un mauvais flag et un pseudo invalide', async () => {
+      const faux = await request(app).post('/api/ctf/submit').send({ flag: 'flag{faux}', pseudo });
+      assert.deepEqual(faux.body, { ok: false });
+      const pseudoKo = await request(app).post('/api/ctf/submit').send({ flag: 'x', pseudo: '<script>' });
+      assert.equal(pseudoKo.statusCode, 400);
+    });
+
+    it('valide un bon flag une seule fois et met à jour le tableau des agents', async () => {
+      const ok = await request(app).post('/api/ctf/submit').send({ flag: 'flag{tu_as_lu_jusqu_au_bout}', pseudo });
+      assert.equal(ok.body.ok, true);
+      assert.equal(ok.body.nouveau, true);
+      const encore = await request(app).post('/api/ctf/submit').send({ flag: 'flag{tu_as_lu_jusqu_au_bout}', pseudo });
+      assert.equal(encore.body.nouveau, false);
+      const tableau = await request(app).get('/api/ctf/scoreboard');
+      assert.ok(tableau.body.agents.some((a) => a.pseudo === pseudo && a.flags === 1));
+    });
+
+    it('cache un flag dans les en-têtes de l’API', async () => {
+      const res = await request(app).get('/api/health');
+      assert.match(res.headers['x-rapport-flag'], /^flag\{/);
+    });
+
+    after(() => Solve.deleteMany({ pseudo }));
+  });
+
+  describe('Contact et admin', () => {
+    it('enregistre un message valide même sans e-mail configuré', async () => {
+      const res = await request(app).post('/api/contact')
+        .send({ name: 'Recruteur Test', email: 'rh@example.com', message: 'Bonjour, parlons de votre stage.' });
+      assert.equal(res.statusCode, 201);
+      assert.ok(await Message.findOne({ email: 'rh@example.com' }));
+    });
+
+    it('protège la boîte de réception par jeton', async () => {
+      process.env.ADMIN_TOKEN = 'x'.repeat(40);
+      const sans = await request(app).get('/api/admin/messages');
+      assert.equal(sans.statusCode, 401);
+      const faux = await request(app).get('/api/admin/messages').set('Authorization', 'Bearer mauvais');
+      assert.equal(faux.statusCode, 401);
+      const bon = await request(app).get('/api/admin/messages').set('Authorization', `Bearer ${'x'.repeat(40)}`);
+      assert.equal(bon.statusCode, 200);
+      assert.ok(bon.body.some((m) => m.email === 'rh@example.com'));
+    });
+
+    it('désactive l’admin si le jeton est absent ou trop court', async () => {
+      process.env.ADMIN_TOKEN = 'court';
+      const res = await request(app).get('/api/admin/messages').set('Authorization', 'Bearer court');
+      assert.equal(res.statusCode, 404);
+    });
+
+    after(() => Message.deleteMany({ email: 'rh@example.com' }));
+  });
+
+  describe('Statistiques et GitHub', () => {
+    it('compte une visite de façon anonyme', async () => {
+      const avant = (await request(app).get('/api/stats')).body.visites;
+      assert.equal((await request(app).post('/api/visite')).statusCode, 204);
+      const apres = await request(app).get('/api/stats');
+      assert.equal(apres.body.visites, avant + 1);
+      assert.ok(apres.body.projets > 0);
+    });
+
+    it('relaie l’activité GitHub et la garde en cache', async () => {
+      require('./routes/stats')._viderCacheGithub();
+      const vrai = global.fetch;
+      let appels = 0;
+      global.fetch = async () => {
+        appels += 1;
+        return { ok: true, json: async () => [{ type: 'PushEvent', repo: { name: 'ben97100/portfolio' }, payload: { size: 3 }, created_at: '2026-12-20T10:00:00Z' }, { type: 'WatchEvent' }] };
+      };
+      try {
+        const a = await request(app).get('/api/github');
+        const b = await request(app).get('/api/github');
+        assert.deepEqual(a.body, [{ type: 'push', depot: 'ben97100/portfolio', commits: 3, date: '2026-12-20T10:00:00Z' }]);
+        assert.deepEqual(b.body, a.body);
+        assert.equal(appels, 1);
+      } finally {
+        global.fetch = vrai;
+      }
     });
   });
 

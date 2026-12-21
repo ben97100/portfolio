@@ -1,11 +1,10 @@
-# Ignorer les dépendances locales, elles seront installées dans le conteneur
+# Dépendances locales : réinstallées proprement dans l'image
 node_modules
-
-# Fichiers de logs
 npm-debug.log
-
-# Fichiers d'environnement locaux (les secrets seront gérés par le service de déploiement)
+# Secrets : gérés par Fly.io (fly secrets set), jamais copiés dans l'image
 .env
-
-# Fichiers de configuration de l'éditeur
+.env.*
+# Inutile en production
+server.test.js
 .vscode
+.git

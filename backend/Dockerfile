@@ -1,30 +1,21 @@
-# Utiliser une image Node.js officielle.
-# 'alpine' est une version légère, idéale pour la production.
-FROM node:18-alpine
+# Image Node.js 22 (LTS) légère. Mongoose 9 et le pilote MongoDB 7 exigent Node 20 ou plus.
+FROM node:22-alpine
 
-# Définir le répertoire de travail dans le conteneur
 WORKDIR /usr/src/app
-
-# Copier les fichiers de dépendances
-# On les copie avant le reste du code pour profiter du cache de Docker
-# et ne réinstaller les dépendances que si elles changent.
-COPY package*.json ./
-
-# Installer les dépendances de production
-RUN npm ci --only=production
-
-# Copier le reste du code de l'application
-COPY . .
-
-# Le script de migration n'est pas nécessaire en production,
-# mais si vous aviez des migrations à lancer au démarrage,
-# vous pourriez les exécuter ici.
-
-# Exposer le port sur lequel l'application tourne
-EXPOSE 5000
-
-# Définir la variable d'environnement pour Node
 ENV NODE_ENV=production
 
-# La commande pour démarrer l'application
-CMD [ "node", "server.js" ]
+# Dépendances d'abord, pour profiter du cache de Docker.
+COPY package*.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+# Code de l'application, possédé par l'utilisateur non privilégié « node » fourni par l'image.
+COPY --chown=node:node . .
+
+# Le serveur ne tourne jamais en root : une faille dans l'API ne donnerait pas la main sur le conteneur.
+USER node
+
+EXPOSE 5000
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:5000/api/health || exit 1
+
+CMD ["node", "server.js"]
