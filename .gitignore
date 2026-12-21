@@ -42,3 +42,7 @@ coverage/
 
 # Cache Vite du frontend
 frontend/.vite/
+
+# Playwright
+playwright-report/
+test-results/
