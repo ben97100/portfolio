@@ -1,0 +1,20 @@
+# Garde l'API Render éveillée aux heures où des recruteurs visitent le site.
+# L'offre gratuite endort le service après ~15 min sans requête ; un appel toutes les
+# 10 minutes, de 4 h à 20 h UTC (8 h → minuit à La Réunion, 5 h → 21 h à Paris),
+# consomme environ 500 h par mois, sous le quota gratuit de 750 h.
+name: Réveil de l'API
+
+on:
+  schedule:
+    - cron: '*/10 4-19 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Appel de /api/health
+        run: curl --silent --show-error --fail --max-time 90 --retry 2 --retry-delay 10 https://portfolio-api-ben97100.onrender.com/api/health

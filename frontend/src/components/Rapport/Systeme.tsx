@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { chargerStats, chargerActiviteGithub } from '../../data/api';
+import { attendreReveil, chargerStats, chargerActiviteGithub } from '../../data/api';
 import type { EvenementGithub, Langue, Stats } from '../../types';
 
 const TEXTES = {
   fr: {
     titre: 'État du système',
     sous: 'Données en direct de l’API',
-    veille: 'Serveur en veille : les données arrivent dans quelques secondes.',
+    veille: 'Le serveur gratuit se réveille (jusqu’à une minute) : les compteurs s’afficheront tout seuls.',
     compteurs: { visites30j: 'Visites (30 jours)', agents: 'Agents en enquête', flagsTrouves: 'Flags capturés', projets: 'Dossiers', rapports: 'Rapports' },
     activite: 'Activité GitHub récente',
     aucune: 'Pas d’activité publique récente.',
@@ -18,7 +18,7 @@ const TEXTES = {
   en: {
     titre: 'System status',
     sous: 'Live data from the API',
-    veille: 'Server waking up: data will arrive in a few seconds.',
+    veille: 'The free server is waking up (up to a minute): the counters will appear on their own.',
     compteurs: { visites30j: 'Visits (30 days)', agents: 'Agents investigating', flagsTrouves: 'Flags captured', projets: 'Case files', rapports: 'Reports' },
     activite: 'Recent GitHub activity',
     aucune: 'No recent public activity.',
@@ -50,8 +50,21 @@ export default function Systeme({ language, rafraichir }: { language: Langue; ra
 
   useEffect(() => {
     let actif = true;
-    void chargerStats().then((s) => actif && setStats(s));
-    void chargerActiviteGithub().then((a) => actif && setActivite(a));
+    const charger = async () => {
+      const [s, a] = await Promise.all([chargerStats(), chargerActiviteGithub()]);
+      if (!actif) return;
+      setStats(s);
+      setActivite(a);
+      // Serveur endormi : on attend son réveil, puis on recharge une seule fois.
+      if ((s === null || a === false) && (await attendreReveil()) && actif) {
+        const [s2, a2] = await Promise.all([chargerStats(), chargerActiviteGithub()]);
+        if (actif) {
+          setStats(s2);
+          setActivite(a2);
+        }
+      }
+    };
+    void charger();
     return () => {
       actif = false;
     };
