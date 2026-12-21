@@ -71,15 +71,7 @@ export default defineConfig(({ mode }) => {
     // Optimisations build
     build: {
       target: 'esnext',
-      minify: 'esbuild',
       cssMinify: true,
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            'react-vendor': ['react', 'react-dom'],
-          },
-        },
-      },
     },
 
     server: {
