@@ -17,6 +17,26 @@ export interface DetailsProjet {
   resultats?: string[];
 }
 
+/** Capture d'écran réelle d'un projet, servie depuis public/. */
+export interface Capture extends Traduit<string> {
+  src: string;
+  largeur: number;
+  hauteur: number;
+}
+
+export interface BarreMesure extends Traduit<string> {
+  /** Longueur de la barre, de 0 à 100. */
+  valeur: number;
+  /** Valeur affichée telle quelle (ex. « 14/15 », « 85 % »). */
+  texte: string;
+  /** Résultat mis en avant (couleur d'alerte). */
+  bon?: boolean;
+}
+
+export interface Mesures extends Traduit<{ titre: string; note: string }> {
+  barres: BarreMesure[];
+}
+
 export interface Projet extends Traduit<TexteProjet> {
   id: string;
   kind: string;
@@ -27,6 +47,8 @@ export interface Projet extends Traduit<TexteProjet> {
   link?: string;
   github?: string;
   details?: Partial<Traduit<DetailsProjet>>;
+  captures?: Capture[];
+  mesures?: Mesures;
 }
 
 export interface TexteRapport {

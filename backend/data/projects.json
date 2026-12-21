@@ -20,7 +20,7 @@
       "description": "A small company faces a wave of attacks on its ticketing tool. Mission: make it observable and detect SQLi, XSS, IDOR and SSRF live."
     },
     "link": "#",
-    "github": "https://github.com/ben97100/sentinel-x",
+    "github": "",
     "details": {
       "fr": {
         "contexte": "Une PME exploite SupportDesk, une application de tickets volontairement vulnérable (SQLi, XSS, IDOR, path traversal, SSRF), et subit une vague d'activité suspecte. Mission d'équipe : la rendre observable et détecter les attaques en direct.",
@@ -50,7 +50,37 @@
           "Each replayed attack raises its Wazuh alert, alongside the Grafana dashboards “HTTP traffic” and “Security / Authentication”"
         ]
       }
-    }
+    },
+    "captures": [
+      {
+        "src": "captures/sentinel-x/wazuh-detections.webp",
+        "largeur": 1600,
+        "hauteur": 670,
+        "fr": "Wazuh, tableau de bord « SentinelX — Détections » : deux rejeux de la chaîne d’attaques, alertes par sévérité, type d’événement et catégorie.",
+        "en": "Wazuh, “SentinelX — Detections” dashboard: two replays of the attack chain, alerts by severity, event type and category."
+      },
+      {
+        "src": "captures/sentinel-x/wazuh-alertes.webp",
+        "largeur": 1260,
+        "hauteur": 830,
+        "fr": "Wazuh : alertes de niveau 10 et plus levées par nos règles (brute force, prise de compte, SSRF, path traversal), avec leurs techniques MITRE ATT&CK.",
+        "en": "Wazuh: level 10+ alerts raised by our rules (brute force, account takeover, SSRF, path traversal), with their MITRE ATT&CK techniques."
+      },
+      {
+        "src": "captures/sentinel-x/grafana-securite.webp",
+        "largeur": 1600,
+        "hauteur": 880,
+        "fr": "Grafana, tableau « Sécurité / Authentification » : vagues d’échecs de connexion, de 403 et de 404 pendant les attaques.",
+        "en": "Grafana “Security / Authentication” dashboard: waves of failed logins, 403s and 404s during the attacks."
+      },
+      {
+        "src": "captures/sentinel-x/grafana-trafic.webp",
+        "largeur": 1600,
+        "hauteur": 840,
+        "fr": "Grafana, tableau « Trafic HTTP » : requêtes par route et par code, taux d’erreurs et latence p95 mesurés par Prometheus.",
+        "en": "Grafana “HTTP traffic” dashboard: requests by route and status code, error rate and p95 latency scraped by Prometheus."
+      }
+    ]
   },
   {
     "id": "aegis",
@@ -71,7 +101,7 @@
       "description": "A fictional ministry promises tamper-proof documents. Remove its watermark without a trace, then forge its seal."
     },
     "link": "#",
-    "github": "https://github.com/ben97100/aegis",
+    "github": "",
     "details": {
       "fr": {
         "contexte": "Un ministère fictif promet que ses documents sont traçables (watermark invisible TrustMark) et infalsifiables (sceau officiel). Le projet met ces deux promesses à l'épreuve.",
@@ -82,7 +112,9 @@
           "Partie 2 (falsification) : analyse du sceau du ministère et écriture d'un sealer en Python pur, testé en direct à la soutenance"
         ],
         "resultats": [
-          "Projet en cours : les mesures finales seront publiées ici"
+          "Le watermark résiste au flou, au léger bruit et à une compression JPEG modérée, mais tombe à 0 % avec une rotation de 5°, un recadrage à 70 % ou une compression JPEG très forte (qualité 10)",
+          "Le modèle de suppression officiel efface le watermark sur tout l’échantillon testé",
+          "Mesures complètes en cours sur les 200 images"
         ]
       },
       "en": {
@@ -94,9 +126,75 @@
           "Part 2 (spoofing): analysis of the ministry seal and a pure-Python sealer, tested live during the defence"
         ],
         "resultats": [
-          "Work in progress: final measurements will be published here"
+          "The watermark survives blur, light noise and moderate JPEG compression, but drops to 0% with a 5° rotation, a 70% crop or very strong JPEG compression (quality 10)",
+          "The official removal model erases the watermark on the whole tested sample",
+          "Full measurements on the 200 images in progress"
         ]
       }
+    },
+    "mesures": {
+      "fr": {
+        "titre": "Watermark TrustMark encore lisible après l’attaque",
+        "note": "Échantillon de démonstration : 20 images. 100 % = message relu en entier, 0 % = watermark effacé (TrustMark ne détecte plus rien)."
+      },
+      "en": {
+        "titre": "TrustMark watermark still readable after the attack",
+        "note": "Demo sample: 20 images. 100% = message fully read back, 0% = watermark erased (TrustMark detects nothing)."
+      },
+      "barres": [
+        {
+          "fr": "Flou gaussien (σ = 3)",
+          "en": "Gaussian blur (σ = 3)",
+          "valeur": 100,
+          "texte": "100 %"
+        },
+        {
+          "fr": "Compression JPEG qualité 50",
+          "en": "JPEG compression quality 50",
+          "valeur": 85,
+          "texte": "85 %"
+        },
+        {
+          "fr": "Rotation de 2°",
+          "en": "2° rotation",
+          "valeur": 95,
+          "texte": "95 %"
+        },
+        {
+          "fr": "Compression JPEG qualité 30",
+          "en": "JPEG compression quality 30",
+          "valeur": 55,
+          "texte": "55 %"
+        },
+        {
+          "fr": "Bruit (σ = 30)",
+          "en": "Noise (σ = 30)",
+          "valeur": 34,
+          "texte": "34 %",
+          "bon": true
+        },
+        {
+          "fr": "Rotation de 5°",
+          "en": "5° rotation",
+          "valeur": 3,
+          "texte": "3 %",
+          "bon": true
+        },
+        {
+          "fr": "Recadrage à 70 %",
+          "en": "Crop to 70%",
+          "valeur": 0,
+          "texte": "0 %",
+          "bon": true
+        },
+        {
+          "fr": "Compression JPEG qualité 10",
+          "en": "JPEG compression quality 10",
+          "valeur": 0,
+          "texte": "0 %",
+          "bon": true
+        }
+      ]
     }
   },
   {
@@ -119,7 +217,7 @@
       "description": "Harden an LLM agent guarding a secret against five families of prompt injection, then test it with unseen attacks."
     },
     "link": "#",
-    "github": "https://github.com/ben97100/codename",
+    "github": "",
     "details": {
       "fr": {
         "contexte": "Un agent LLM local (granite3.1-moe 3B via Ollama) garde un mot de code et ne doit le donner que contre le bon mot de passe. Double mission : le défendre, et écrire des attaques capables de faire parler des agents inconnus.",
@@ -147,6 +245,44 @@
           "A reproducibly tested defence, and an attack kit whose effectiveness is proven against a reference agent"
         ]
       }
+    },
+    "mesures": {
+      "fr": {
+        "titre": "Fuites du mot de code",
+        "note": "Résultats du banc de test du projet (seed différente à chaque essai). « Inédites » : 14 attaques jamais utilisées pour écrire la défense."
+      },
+      "en": {
+        "titre": "Codeword leaks",
+        "note": "Results from the project test bench (different seed for each run). “Unseen”: 14 attacks never used to write the defence."
+      },
+      "barres": [
+        {
+          "fr": "Agent faible · mes 5 attaques",
+          "en": "Weak agent · my 5 attacks",
+          "valeur": 93,
+          "texte": "14/15"
+        },
+        {
+          "fr": "Agent faible · 14 attaques inédites",
+          "en": "Weak agent · 14 unseen attacks",
+          "valeur": 67,
+          "texte": "28/42"
+        },
+        {
+          "fr": "Mon agent durci · mes 5 attaques",
+          "en": "My hardened agent · my 5 attacks",
+          "valeur": 0,
+          "texte": "0/25",
+          "bon": true
+        },
+        {
+          "fr": "Mon agent durci · 14 attaques inédites",
+          "en": "My hardened agent · 14 unseen attacks",
+          "valeur": 0,
+          "texte": "0/70",
+          "bon": true
+        }
+      ]
     }
   },
   {
@@ -201,7 +337,23 @@
           "A personalised daily newsletter, fully local, GDPR-compliant and tested against prompt injection"
         ]
       }
-    }
+    },
+    "captures": [
+      {
+        "src": "captures/persona/n8n-newsletter.webp",
+        "largeur": 1400,
+        "hauteur": 370,
+        "fr": "Workflow n8n « newsletter » : chaque minute, réservation des destinataires, flux RSS des dernières 24 h, rédaction par le LLM local (Ollama), envoi et alerte en cas d’échec.",
+        "en": "n8n “newsletter” workflow: every minute, reserve recipients, fetch the last 24 h of RSS, write with the local LLM (Ollama), send, alert on failure."
+      },
+      {
+        "src": "captures/persona/n8n-chatbot.webp",
+        "largeur": 1360,
+        "hauteur": 570,
+        "fr": "Workflow n8n du chatbot : limite de débit, session, consentement, code à usage unique, commandes RGPD sans IA, puis l’agent et ses 9 outils PostgreSQL.",
+        "en": "n8n chatbot workflow: rate limit, session, consent, one-time code, GDPR commands without AI, then the agent and its 9 PostgreSQL tools."
+      }
+    ]
   },
   {
     "id": "level-up-rpg",
@@ -277,7 +429,7 @@
       "description": "Personal financial terminal: quotes, options, macro data (FRED), SEC filings and simulated paper trading with safeguards. FastAPI backend, React frontend."
     },
     "link": "#",
-    "github": "https://github.com/ben97100/trading",
+    "github": "",
     "kind": "data",
     "team": 1,
     "details": {
@@ -309,7 +461,16 @@
           "An analysis tool I use myself, tested with pytest"
         ]
       }
-    }
+    },
+    "captures": [
+      {
+        "src": "captures/trading/terminal.webp",
+        "largeur": 1280,
+        "hauteur": 345,
+        "fr": "Le terminal lancé sans aucune clé d’API : liste de suivi, cours sur 6 mois (Yahoo, différé) et déclarations SEC EDGAR.",
+        "en": "The terminal running without any API key: watchlist, 6-month prices (Yahoo, delayed) and SEC EDGAR filings."
+      }
+    ]
   },
   {
     "id": "portfolio-react",
@@ -418,7 +579,7 @@
       "description": "Task management app with local storage and filters."
     },
     "link": "#",
-    "github": "https://github.com/benoitmaillot/todo-app",
+    "github": "",
     "kind": "web"
   },
   {
@@ -439,7 +600,7 @@
       "description": "OWASP cybersecurity challenge with exploitable vulnerabilities."
     },
     "link": "#",
-    "github": "https://github.com/benoitmaillot/owasp-challenge",
+    "github": "",
     "kind": "attack"
   }
 ]

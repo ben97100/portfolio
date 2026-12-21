@@ -102,3 +102,46 @@ test('menu mobile', async ({ page, isMobile }) => {
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#rapports')).toBeInViewport();
 });
+
+test('replay : les vraies alertes Wazuh défilent et les critiques sont comptées', async ({ page }) => {
+  await page.goto('/#replay');
+  const replay = page.locator('#replay');
+  await replay.getByRole('button', { name: '×30' }).click();
+  await replay.getByRole('button', { name: /Lancer l’attaque/ }).click();
+  await expect(page.locator('.r-replay__alerte').first()).toBeVisible({ timeout: 8000 });
+  await expect(page.locator('.r-replay__alerte--critique').first()).toBeVisible({ timeout: 15000 });
+});
+
+test('palette Ctrl+K : chercher un dossier et l’ouvrir au clavier', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'raccourci clavier réservé au bureau');
+  await page.goto('/');
+  await page.keyboard.press('Control+k');
+  await page.getByRole('combobox').fill('sentinel');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/project\/sentinel-x$/);
+});
+
+test('mode nuit : le choix est appliqué et mémorisé', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.r-theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'nuit');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'nuit');
+});
+
+test('dossier Sentinel X : captures réelles chargées et code privé signalé', async ({ page }) => {
+  await page.goto('/project/sentinel-x');
+  const premiere = page.locator('.r-capture img').first();
+  await expect(premiere).toBeVisible();
+  expect(await premiere.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.getByText(/Code privé/)).toBeVisible();
+  await expect(page.getByRole('link', { name: /Voir le code sur GitHub/ })).toHaveCount(0);
+});
+
+test('flux RSS et security.txt sont publiés', async ({ request }) => {
+  const rss = await request.get('/rapports.xml');
+  expect(rss.ok()).toBeTruthy();
+  expect(await rss.text()).toContain('<rss version="2.0"');
+  const securite = await request.get('/.well-known/security.txt');
+  expect(securite.ok()).toBeTruthy();
+});

@@ -13,11 +13,14 @@ Portfolio d'un étudiant Epitech (Bachelor, La Réunion) orienté cybersécurit�
 | --- | --- |
 | Fiche signalétique | Profil, recherche de stage (5 avril → 31 juillet 2027), distinction Exegol |
 | Distinctions | 1er de La Réunion de ma promo au CTF Exegol, certifications |
-| Dossiers | 12 projets filtrables (défense, attaque, IA, dev), chacun avec une fiche détaillée : contexte, rôle, réalisations, résultats |
+| Dossiers | 12 projets filtrables (défense, attaque, IA, dev), chacun avec une fiche détaillée : contexte, rôle, réalisations, résultats. **Pièces à conviction** : captures réelles des projets lancés en local (Wazuh, Grafana, n8n, terminal) et mesures chiffrées (Codename, Aegis) |
+| Replay | Les 114 vraies alertes Wazuh d'un rejeu de la chaîne d'attaques de Sentinel X, rejouées dans le navigateur (compteurs, niveaux, techniques MITRE ATT&CK) |
 | Rapports | Synthèses de write-ups CTF, **sans flag ni solution pas à pas** |
 | État du système | Compteurs en direct (visites, agents, flags) et activité GitHub récente |
+| Blindage | Les mesures de sécurité du site, avec la CSP réellement appliquée lue en direct dans le navigateur |
 | Console | Terminal : `help`, `ls`, `cat`, `open`, `read`, `agent`, `submit`, `flags`, `agents`… avec historique (↑ ↓) et complétion (Tab) |
-| Transmission | Formulaire de contact protégé (limite de débit, champ piège anti-robots) |
+| Transmission | Formulaire de contact protégé (limite de débit, champ piège anti-robots), envoi par l'API de Resend |
+| Partout | Avatar 3D (Three.js, chargé à la demande) qui accueille et parle via la synthèse vocale du navigateur, palette de commandes **Ctrl+K**, mode nuit, flux RSS des rapports (`rapports.xml`) |
 
 Le site reste entièrement utilisable quand l'API dort (Render endort l'instance gratuite après ~15 min sans visite) : projets et rapports ont une copie de secours embarquée, et les flags se vérifient hors ligne par empreinte SHA-256.
 
