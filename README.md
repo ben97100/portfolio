@@ -3,7 +3,7 @@
 Portfolio d'un étudiant Epitech (Bachelor, La Réunion) orienté cybersécurité et développement, présenté comme un rapport d'intrusion : dossiers de projets, rapports techniques, console interactive et mini-CTF.
 
 - Site : <https://ben97100.github.io/portfolio>
-- API : <https://backend-fragrant-waterfall-1031.fly.dev>
+- API : <https://portfolio-api-ben97100.onrender.com> (Render, offre gratuite)
 
 [![CI](https://github.com/ben97100/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ben97100/portfolio/actions/workflows/ci.yml)
 
@@ -19,7 +19,7 @@ Portfolio d'un étudiant Epitech (Bachelor, La Réunion) orienté cybersécurit�
 | Console | Terminal : `help`, `ls`, `cat`, `open`, `read`, `agent`, `submit`, `flags`, `agents`… avec historique (↑ ↓) et complétion (Tab) |
 | Transmission | Formulaire de contact protégé (limite de débit, champ piège anti-robots) |
 
-Le site reste entièrement utilisable quand l'API dort (Fly.io éteint la machine au repos) : projets et rapports ont une copie de secours embarquée, et les flags se vérifient hors ligne par empreinte SHA-256.
+Le site reste entièrement utilisable quand l'API dort (Render endort l'instance gratuite après ~15 min sans visite) : projets et rapports ont une copie de secours embarquée, et les flags se vérifient hors ligne par empreinte SHA-256.
 
 ### Mini-CTF
 
@@ -29,7 +29,7 @@ Quatre flags sont cachés sur le site. Choisis un nom d'agent dans la console (`
 
 ```text
 frontend/   React 19 + Vite 7, react-router 7 — publié sur GitHub Pages
-backend/    Express 5 + Mongoose 9 (MongoDB) — conteneur Docker sur Fly.io
+backend/    Express 5 + Mongoose 9 (MongoDB) — conteneur Docker sur Render, base MongoDB Atlas
 docs/       maquette du design
 ```
 
@@ -92,11 +92,10 @@ Côté frontend, une seule variable : `VITE_API_URL`.
 ### Lire les messages reçus
 
 ```bash
-# Générer le jeton une fois, puis le donner à Fly.io
+# Générer le jeton une fois, puis le coller dans Render > Environment > ADMIN_TOKEN
 openssl rand -hex 32
-fly secrets set ADMIN_TOKEN=<jeton> -a backend-fragrant-waterfall-1031
 
-curl -H "Authorization: Bearer <jeton>" https://backend-fragrant-waterfall-1031.fly.dev/api/admin/messages
+curl -H "Authorization: Bearer <jeton>" https://portfolio-api-ben97100.onrender.com/api/admin/messages
 ```
 
 ## Tests et qualité
@@ -123,7 +122,9 @@ La CI (`.github/workflows/ci.yml`) lance à chaque pull request : lint, tests et
 ## Déploiement
 
 - **Frontend** : automatique à chaque fusion dans `main` (`frontend-deploy.yml`), après les tests.
-- **Backend** : `cd backend && fly deploy`, puis `npm run migrate` avec le `MONGO_URI` de production pour mettre à jour projets et rapports.
+- **Base de données** : cluster gratuit MongoDB Atlas. Créer un utilisateur dédié, autoriser l'accès réseau `0.0.0.0/0` (Render gratuit n'a pas d'IP fixe), copier la chaîne `mongodb+srv://…`.
+- **Backend** : Render > New > Blueprint > ce dépôt. `render.yaml` crée le service Docker gratuit ; saisir les secrets (`MONGO_URI`, `ADMIN_TOKEN`, etc.) quand Render les demande. Chaque fusion dans `main` redéploie l'API.
+- **Données** : une fois, puis à chaque changement de `backend/data/` : `cd backend && MONGO_URI='<chaîne Atlas>' npm run migrate`.
 
 ## Licence
 

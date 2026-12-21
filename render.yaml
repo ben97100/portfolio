@@ -1,0 +1,29 @@
+# Blueprint Render : l'API tourne dans l'image Docker de backend/, sur l'offre gratuite.
+# Render > New > Blueprint > choisir ce dépôt : le service est créé à partir de ce fichier.
+# L'instance gratuite s'endort après ~15 min sans visite ; le site a des données de secours.
+services:
+  - type: web
+    name: portfolio-api-ben97100
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: frankfurt
+    branch: main
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "5000"
+      - key: GITHUB_USER
+        value: ben97100
+      # Secrets : à saisir dans le tableau de bord Render, jamais dans le dépôt.
+      - key: MONGO_URI
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false

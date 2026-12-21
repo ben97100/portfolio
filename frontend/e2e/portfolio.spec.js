@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// Le serveur Fly.io peut dormir : on coupe l'API pour vérifier que le site tient seul.
+// Le serveur Render peut dormir : on coupe l'API pour vérifier que le site tient seul.
 test.beforeEach(async ({ page }) => {
   await page.route(/\/api\//, (route) => route.abort());
 });

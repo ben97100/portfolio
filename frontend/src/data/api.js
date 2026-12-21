@@ -1,5 +1,5 @@
 // Accès à l'API du portfolio. Chaque fonction a une solution de secours : le site reste
-// utilisable même quand le serveur Fly.io dort ou ne répond pas.
+// utilisable même quand le serveur Render dort ou ne répond pas.
 import postsDeSecours from '../../../backend/data/posts.json';
 import flagsPublics from '../../../backend/data/flags.json';
 
@@ -30,7 +30,7 @@ async function appeler(chemin, options = {}) {
 
 /* ---------- Réveil du serveur et visites ---------- */
 
-/** Réveille le serveur Fly.io dès l'arrivée sur le site, et compte la visite (une par session, anonyme). */
+/** Réveille le serveur Render dès l'arrivée sur le site, et compte la visite (une par session, anonyme). */
 export function signalerVisite() {
   appeler('/api/health').catch(() => {});
   try {
