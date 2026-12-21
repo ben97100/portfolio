@@ -19,7 +19,7 @@ interface ProprietesTerminal {
   onFlag?: () => void;
 }
 
-const COMMANDES = ['help', 'whoami', 'ls', 'cat', 'open', 'rapports', 'read', 'stage', 'distinctions', 'contact', 'github', 'linkedin', 'agent', 'submit', 'flags', 'agents', 'clear'];
+const COMMANDES = ['help', 'whoami', 'ls', 'cat', 'open', 'rapports', 'read', 'replay', 'stage', 'distinctions', 'contact', 'github', 'linkedin', 'agent', 'submit', 'flags', 'agents', 'clear'];
 const PSEUDO_VALIDE = /^[A-Za-z0-9_-]{3,20}$/;
 
 const AIDE = {
@@ -29,6 +29,7 @@ const AIDE = {
     '  ls                  lister les dossiers',
     '  cat <dossier>       lire un dossier         open <dossier>  ouvrir sa fiche',
     '  rapports            lister les rapports     read <rapport>  ouvrir un rapport',
+    '  replay              rejouer une vraie attaque détectée par Wazuh',
     '  stage | distinctions | contact | github | linkedin',
     'Mini-CTF (4 flags cachés sur le site)',
     '  agent <pseudo>      choisir ton nom d’agent',
@@ -43,6 +44,7 @@ const AIDE = {
     '  ls                  list case files',
     '  cat <case>          read a case file        open <case>     open its record',
     '  rapports            list reports            read <report>   open a report',
+    '  replay              replay a real attack detected by Wazuh',
     '  stage | distinctions | contact | github | linkedin',
     'Mini-CTF (4 flags hidden on the site)',
     '  agent <name>        choose your agent name',
@@ -225,6 +227,10 @@ export default function Terminal({ projets, rapports, language, onFlag }: Propri
         }
         break;
       }
+      case 'replay':
+        dire(m.ouverture('replay'));
+        document.getElementById('replay')?.scrollIntoView({ behavior: 'smooth' });
+        break;
       case 'stage':
         afficher(m.stage.map((texte): Ligne => ({ type: 'sortie', texte })));
         break;

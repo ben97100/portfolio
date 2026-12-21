@@ -6,6 +6,7 @@ import { traduire } from '../../utils/textes';
 import type { DetailsProjet, Projet, TexteProjet } from '../../types';
 import { chargerProjet, chargerProjets, projetsDeSecours } from '../../data/projets';
 import Introuvable from '../Rapport/Introuvable';
+import { Captures, GraphiqueMesures } from './Preuves';
 import '../Rapport/Rapport.css';
 
 const TEXTES = {
@@ -18,6 +19,7 @@ const TEXTES = {
     solo: 'Solo',
     personnes: (n: number) => `${n} personnes`,
     code: 'Voir le code sur GitHub',
+    codePrive: 'Code privé (projet d’école) : je le montre en entretien',
     demo: 'Voir le site',
     precedent: 'Dossier précédent',
     suivant: 'Dossier suivant',
@@ -32,6 +34,7 @@ const TEXTES = {
     solo: 'Solo',
     personnes: (n: number) => `${n} people`,
     code: 'View the code on GitHub',
+    codePrive: 'Private code (school project): I can walk you through it in an interview',
     demo: 'Visit the site',
     precedent: 'Previous case',
     suivant: 'Next case',
@@ -86,10 +89,10 @@ export default function ProjectDetail() {
             <p className="r-lead" style={{ maxWidth: 760 }}>{texte.description}</p>
 
             {project.cover && (
-              <img src={assetUrl(project.cover)} alt={texte.title} style={{ width: '100%', border: '2px solid #141414', marginTop: 40 }} />
+              <img src={assetUrl(project.cover)} alt={texte.title} style={{ width: '100%', border: '2px solid var(--encre)', marginTop: 40 }} />
             )}
 
-            <dl className="r-case__meta" style={{ marginTop: 40, border: '2px solid #141414', background: '#f6f2e9', fontSize: 14 }}>
+            <dl className="r-case__meta" style={{ marginTop: 40, border: '2px solid var(--encre)', background: 'var(--papier-clair)', fontSize: 14 }}>
               <dt>{t.stack}</dt>
               <dd>{(project.tags || []).join(' · ')}</dd>
               {project.team ? (
@@ -99,6 +102,9 @@ export default function ProjectDetail() {
                 </>
               ) : null}
             </dl>
+
+            {!!project.captures?.length && <Captures captures={project.captures} language={language} />}
+            {project.mesures && <GraphiqueMesures mesures={project.mesures} language={language} />}
 
             {details?.contexte && (
               <div className="r-details">
@@ -128,8 +134,10 @@ export default function ProjectDetail() {
             )}
 
             <div className="r-cta">
-              {project.github && (
+              {project.github ? (
                 <a className="r-btn r-btn--plein" href={project.github} target="_blank" rel="noopener noreferrer">{t.code}</a>
+              ) : (
+                <p className="r-note r-code-prive">{t.codePrive}</p>
               )}
               {project.link && project.link !== '#' && (
                 <a className="r-btn" href={project.link} target="_blank" rel="noopener noreferrer">{t.demo}</a>
@@ -139,7 +147,7 @@ export default function ProjectDetail() {
         )}
 
         {etat === 'ok' && (precedent || suivant) && (
-          <nav aria-label={`${t.precedent} / ${t.suivant}`} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 16, marginTop: 72, paddingTop: 24, borderTop: '2px solid #141414' }}>
+          <nav aria-label={`${t.precedent} / ${t.suivant}`} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 16, marginTop: 72, paddingTop: 24, borderTop: '2px solid var(--encre)' }}>
             {precedent ? <Link className="r-btn" to={`/project/${precedent.id}`} viewTransition>← {titre(precedent)}</Link> : <span />}
             {suivant && <Link className="r-btn" to={`/project/${suivant.id}`} viewTransition>{titre(suivant)} →</Link>}
           </nav>

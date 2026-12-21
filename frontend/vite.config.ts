@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve, dirname } from 'path'
-import { copyFileSync } from 'fs'
+import { copyFileSync, readFileSync, writeFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -48,11 +48,51 @@ function securite(apiUrl?: string): Plugin {
   }
 }
 
+const SITE = 'https://ben97100.github.io/portfolio'
+
+const echapper = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+/** Flux RSS des rapports techniques, généré au build depuis backend/data/posts.json. */
+function fluxRss(): Plugin {
+  return {
+    name: 'flux-rss-rapports',
+    apply: 'build',
+    closeBundle() {
+      const posts = JSON.parse(readFileSync(resolve(__dirname, '../backend/data/posts.json'), 'utf8')) as {
+        id: string; date: string; fr: { title: string; summary: string }
+      }[]
+      const items = [...posts]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map((p) => `    <item>
+      <title>${echapper(p.fr.title)}</title>
+      <link>${SITE}/rapport/${p.id}</link>
+      <guid isPermaLink="true">${SITE}/rapport/${p.id}</guid>
+      <pubDate>${new Date(`${p.date}T12:00:00Z`).toUTCString()}</pubDate>
+      <description>${echapper(p.fr.summary)}</description>
+    </item>`)
+        .join('\n')
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Benoît Maillot · Rapports techniques</title>
+    <link>${SITE}/</link>
+    <atom:link href="${SITE}/rapports.xml" rel="self" type="application/rss+xml" />
+    <description>Synthèses techniques en cybersécurité et développement, sans spoiler.</description>
+    <language>fr</language>
+${items}
+  </channel>
+</rss>
+`
+      writeFileSync(resolve(__dirname, 'dist/rapports.xml'), xml)
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, 'VITE_')
   return {
-    plugins: [react(), securite(process.env.VITE_API_URL || env.VITE_API_URL)],
+    plugins: [react(), securite(process.env.VITE_API_URL || env.VITE_API_URL), fluxRss()],
     // '/' pour le dépôt Epitech, '/portfolio/' pour ben97100.github.io/portfolio (voir le workflow de déploiement).
     base: process.env.VITE_BASE || '/',
 

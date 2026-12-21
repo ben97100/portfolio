@@ -14,6 +14,10 @@ import Rapports from './Rapports';
 import Systeme from './Systeme';
 import Transmission from './Transmission';
 import Haut from './Haut';
+import Replay from './Replay';
+import Blindage from './Blindage';
+import BoutonTheme from './BoutonTheme';
+import Avatar from '../Avatar/Avatar';
 import './Rapport.css';
 
 // Filtres des dossiers : chaque filtre regroupe un ou plusieurs types (champ « kind » du projet).
@@ -32,8 +36,9 @@ const OUTILS = ['ACCESS GRANTED', 'WAZUH', 'GRAFANA', 'PROMETHEUS', 'OLLAMA', 'N
 const TEXTES = {
   fr: {
     bar: ["RAPPORT D'INTRUSION · DOSSIER N° BM-2026", 'CLASSIFICATION :', 'PUBLIC', 'ÉMIS À SAINT-ANDRÉ, LA RÉUNION'],
-    nav: { dossiers: 'Dossiers', rapports: 'Rapports', arsenal: 'Arsenal', parcours: 'Parcours', console: 'Console', contact: 'Contact' },
+    nav: { dossiers: 'Dossiers', replay: 'Replay', rapports: 'Rapports', arsenal: 'Arsenal', parcours: 'Parcours', console: 'Console', contact: 'Contact' },
     menu: 'Menu',
+    palette: 'Ouvrir la palette de commandes',
     langue: 'Langue',
     evitement: 'Aller au contenu',
     filtres: { tous: 'Tous', defense: 'Défense', attaque: 'Attaque', ia: 'IA', dev: 'Dev' },
@@ -91,8 +96,9 @@ const TEXTES = {
   },
   en: {
     bar: ['INTRUSION REPORT · FILE NO. BM-2026', 'CLASSIFICATION:', 'PUBLIC', 'ISSUED IN SAINT-ANDRÉ, RÉUNION ISLAND'],
-    nav: { dossiers: 'Cases', rapports: 'Reports', arsenal: 'Arsenal', parcours: 'Timeline', console: 'Console', contact: 'Contact' },
+    nav: { dossiers: 'Cases', replay: 'Replay', rapports: 'Reports', arsenal: 'Arsenal', parcours: 'Timeline', console: 'Console', contact: 'Contact' },
     menu: 'Menu',
+    palette: 'Open the command palette',
     langue: 'Language',
     evitement: 'Skip to content',
     filtres: { tous: 'All', defense: 'Defence', attaque: 'Offence', ia: 'AI', dev: 'Dev' },
@@ -177,6 +183,17 @@ function Dossier({ projet, numero, t, language }: ProprietesDossier) {
         <span>CASE #{String(numero).padStart(2, '0')}</span>
         <b>■ {t.types[projet.kind] || projet.category}</b>
       </div>
+      {projet.captures?.[0] && (
+        <img
+          className="r-case__capture"
+          src={assetUrl(projet.captures[0].src)}
+          width={projet.captures[0].largeur}
+          height={projet.captures[0].hauteur}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       <div className="r-case__body">
         <h3 className="display">{texte.title}</h3>
         <p>{texte.description}</p>
@@ -255,11 +272,15 @@ export default function Rapport() {
           </button>
           <nav aria-label="Navigation principale" className={`r-menu${menuOuvert ? ' r-menu--ouvert' : ''}`}>
             <ul id="menu-principal">
-              {(['dossiers', 'rapports', 'arsenal', 'parcours', 'console', 'contact'] as const).map((cle) => (
+              {(['dossiers', 'replay', 'rapports', 'arsenal', 'parcours', 'console', 'contact'] as const).map((cle) => (
                 <li key={cle}><a href={`#${cle}`} onClick={() => setMenuOuvert(false)}>{t.nav[cle]}</a></li>
               ))}
             </ul>
           </nav>
+          <button type="button" className="r-kbd" onClick={() => window.dispatchEvent(new Event('palette'))} aria-label={t.palette}>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <BoutonTheme language={language} />
           <div className="r-lang" role="group" aria-label={t.langue}>
             <button type="button" aria-pressed={language !== 'en'} onClick={() => setLanguage('fr')}>FR</button>
             <button type="button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
@@ -326,6 +347,8 @@ export default function Rapport() {
             </div>
           </section>
 
+          <FadeIn><Replay language={language} /></FadeIn>
+
           <FadeIn><Rapports rapports={rapports} language={language} /></FadeIn>
 
           <FadeIn>
@@ -364,6 +387,8 @@ export default function Rapport() {
 
           <FadeIn><Systeme language={language} rafraichir={flagsValides} /></FadeIn>
 
+          <FadeIn><Blindage language={language} /></FadeIn>
+
           <section id="console" className="r-section r-imprimer-non" aria-labelledby="console-titre">
             <div className="r-head">
               <h2 id="console-titre" className="display">{t.consoleTitre}</h2>
@@ -394,6 +419,7 @@ export default function Rapport() {
         </div>
       </footer>
       <Haut language={language} />
+      <Avatar language={language} />
     </div>
   );
 }

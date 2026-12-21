@@ -12,6 +12,8 @@ import './styles.css';
 
 import { LanguageContext } from './context/LanguageContext';
 import { signalerVisite } from './data/api';
+import { themeInitial } from './utils/theme';
+import Palette from './components/Rapport/Palette';
 import type { Langue } from './types';
 
 // Anti-clickjacking : GitHub Pages ne permet pas l'en-tête X-Frame-Options, donc si un autre
@@ -32,6 +34,9 @@ console.log(
   'ZmxhZ3tsYV9jb25zb2xlX25lX21lbnRfamFtYWlzfQ==',
 );
 
+// Thème posé avant le premier rendu : pas de flash de la mauvaise couleur.
+document.documentElement.dataset.theme = themeInitial();
+
 signalerVisite();
 
 function AncienBlog() {
@@ -51,6 +56,7 @@ function App() {
   return (
     <LanguageContext.Provider value={contexte}>
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
+        <Palette />
         <Suspense fallback={<div className="rapport" aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Rapport />} />
