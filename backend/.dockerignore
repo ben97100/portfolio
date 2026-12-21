@@ -1,7 +1,7 @@
 # Dépendances locales : réinstallées proprement dans l'image
 node_modules
 npm-debug.log
-# Secrets : gérés par Fly.io (fly secrets set), jamais copiés dans l'image
+# Secrets : saisis dans le tableau de bord Render, jamais copiés dans l'image
 .env
 .env.*
 # Inutile en production

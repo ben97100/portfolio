@@ -21,7 +21,7 @@ connectDB();
 const app = express();
 const port = process.env.PORT || 5000;
 
-// Derrière le proxy de Fly.io : nécessaire pour que les limites de débit voient la vraie IP.
+// Derrière le proxy de Render : nécessaire pour que les limites de débit voient la vraie IP.
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
@@ -69,7 +69,7 @@ const ID_VALIDE = /^[a-z0-9-]{1,64}$/;
 
 app.get('/', (req, res) => res.json({ service: 'portfolio-api', docs: 'https://github.com/ben97100/portfolio#api' }));
 
-// Sonde de santé : sert aussi à réveiller le serveur Fly.io avant les autres requêtes.
+// Sonde de santé : sert aussi à réveiller le serveur Render avant les autres requêtes.
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, db: mongoose.connection.readyState === 1 ? 'up' : 'down' });
 });

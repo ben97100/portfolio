@@ -1,5 +1,5 @@
 // Copie de secours des projets, intégrée au build : le site reste complet même si l'API
-// (Fly.io) dort, met du temps à démarrer ou tombe en panne.
+// (Render) dort, met du temps à démarrer ou tombe en panne.
 import secours from '../../../backend/data/projects.json';
 
 const API = import.meta.env.VITE_API_URL;
