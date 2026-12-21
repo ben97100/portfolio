@@ -71,7 +71,7 @@ Toutes les routes sont sous `/api`. Elles sont limitées à 300 requêtes par 15
 | GET | `/api/projects`, `/api/projects/:id` | Projets (FR/EN, détails) |
 | GET | `/api/skills` | Compétences |
 | GET | `/api/posts`, `/api/posts/:id` | Rapports techniques (la liste n'inclut pas le contenu) |
-| POST | `/api/visite` | Ajoute une visite au compteur du jour (une par session), sans cookie ni IP stockée |
+| POST | `/api/visite` | `{ source }` → ajoute une visite au compteur du jour (une par session), avec sa provenance prise dans une liste fermée. Ni cookie, ni IP, ni adresse de page stockés |
 | GET | `/api/stats` | Visites, agents, flags capturés, nombre de projets et de rapports |
 | GET | `/api/github` | Activité publique GitHub récente (cache de 30 minutes) |
 | GET | `/api/ctf/flags` | Liste et indices des flags (jamais les flags eux-mêmes) |
@@ -82,6 +82,7 @@ Toutes les routes sont sous `/api`. Elles sont limitées à 300 requêtes par 15
 | POST | `/api/agent/deviner` | `{ niveau, mot }` → le mot de passe est-il le bon ? 10 essais par 15 minutes |
 | POST | `/api/contact` | `{ name, email, message }` → message enregistré et envoyé par e-mail, 5 par heure |
 | GET | `/api/admin/messages` | Messages reçus (jeton administrateur requis) |
+| GET | `/api/admin/visites` | Visites des 30 derniers jours et leur provenance (LinkedIn, GitHub, recherche, direct…) |
 | PATCH | `/api/admin/messages/:id/lu` | Marquer un message comme lu |
 
 ### Variables d'environnement du backend
@@ -119,6 +120,7 @@ npm run typecheck   # TypeScript en mode strict
 npm run lint        # ESLint + typescript-eslint (React, hooks, accessibilité jsx-a11y)
 npm test            # Vitest + Testing Library
 npm run test:e2e    # Playwright sur le site construit, bureau et mobile, API coupée
+npm run og          # Régénère l'aperçu de partage de chaque dossier et rapport (public/og/)
 
 cd ../backend
 npm test            # node:test + supertest (MongoDB requis)
