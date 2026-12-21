@@ -10,7 +10,8 @@
     "test": "vitest run",
     "lint": "eslint . --max-warnings 0",
     "test:e2e": "playwright test",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "og": "node scripts/og.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
