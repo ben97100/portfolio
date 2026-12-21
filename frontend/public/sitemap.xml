@@ -13,4 +13,20 @@
   <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/yowl</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/todo-app</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/owasp-challenge</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url>
+    <loc>https://friendly-umbrella-92v9jz6.pages.github.io/rapport/bilan-exegol</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://friendly-umbrella-92v9jz6.pages.github.io/rapport/the-very-best-boot2root</loc>
+    <lastmod>2026-09-29</lastmod>
+  </url>
+  <url>
+    <loc>https://friendly-umbrella-92v9jz6.pages.github.io/rapport/marvel-vs-dc-lfi-rce</loc>
+    <lastmod>2026-09-27</lastmod>
+  </url>
+  <url>
+    <loc>https://friendly-umbrella-92v9jz6.pages.github.io/rapport/jormungandr-reverse</loc>
+    <lastmod>2026-09-26</lastmod>
+  </url>
 </urlset>
