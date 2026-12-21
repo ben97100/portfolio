@@ -1,48 +1,15 @@
-# Portfolio React – Benoit Maillot
+# Frontend du portfolio
 
-Ce projet est un portfolio moderne réalisé avec React et Vite.
+React 19 + TypeScript (strict) + Vite 8. La documentation complète est dans le [README principal](../README.md).
 
-## Fonctionnalités
-- Accueil animé et responsive
-- Présentation (À propos)
-- Projets avec images et liens
-- Compétences avec icônes
-- Footer avec réseaux sociaux
-- Formulaire de contact sécurisé (Formspree)
-- Navigation fluide par ancres
-- Design responsive et accessible
-- Animations et transitions
+```bash
+npm install
+npm run dev         # serveur de développement
+npm run typecheck   # vérification des types
+npm run lint        # ESLint + typescript-eslint
+npm test            # Vitest
+npm run test:e2e    # Playwright
+npm run build       # types vérifiés, puis build de production
+```
 
-## Installation
-1. Clonez le repo :
-   ```bash
-   git clone <lien-du-repo>
-   ```
-2. Installez les dépendances :
-   ```bash
-   cd frontend
-   npm install
-   ```
-3. Lancez le serveur :
-   ```bash
-   npm run dev
-   ```
-
-## Déploiement
-- Utilisez Vercel, Netlify ou GitHub Pages pour héberger le site.
-- Ajoutez un nom de domaine personnalisé si besoin.
-
-## Personnalisation
-- Modifiez les sections dans `src/components/`
-- Ajoutez vos projets, compétences, liens sociaux.
-- Changez le lien Formspree dans Contact.jsx pour recevoir les messages.
-
-## Accessibilité & SEO
-- Contrastes renforcés, navigation clavier, aria-labels.
-- Ajoutez un favicon et des meta-tags dans `index.html`.
-
-## Auteur
-Benoit Maillot
-
----
-Pour toute question, contactez-moi via le formulaire ou sur LinkedIn.
+Les types partagés (projets, rapports, réponses de l'API) sont dans `src/types/`.

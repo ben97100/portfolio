@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { chargerStats, chargerActiviteGithub } from '../../data/api';
+import type { EvenementGithub, Langue, Stats } from '../../types';
 
 const TEXTES = {
   fr: {
@@ -10,8 +11,8 @@ const TEXTES = {
     activite: 'Activité GitHub récente',
     aucune: 'Pas d’activité publique récente.',
     indispo: 'Activité indisponible tant que le serveur dort.',
-    types: { push: 'push', create: 'création', pullrequest: 'pull request', release: 'version' },
-    commits: (n) => `${n} commit${n > 1 ? 's' : ''}`,
+    types: { push: 'push', create: 'création', pullrequest: 'pull request', release: 'version' } as Record<string, string>,
+    commits: (n: number) => `${n} commit${n > 1 ? 's' : ''}`,
     anonyme: 'Visites comptées sans cookie ni adresse IP.',
   },
   en: {
@@ -22,30 +23,35 @@ const TEXTES = {
     activite: 'Recent GitHub activity',
     aucune: 'No recent public activity.',
     indispo: 'Activity unavailable while the server is asleep.',
-    types: { push: 'push', create: 'create', pullrequest: 'pull request', release: 'release' },
-    commits: (n) => `${n} commit${n > 1 ? 's' : ''}`,
+    types: { push: 'push', create: 'create', pullrequest: 'pull request', release: 'release' } as Record<string, string>,
+    commits: (n: number) => `${n} commit${n > 1 ? 's' : ''}`,
     anonyme: 'Visits counted without cookies or IP addresses.',
   },
 };
 
-function depuis(iso, language) {
+// Chaque unité, avec sa durée en secondes et la limite au-delà de laquelle on passe à la suivante.
+const UNITES: [Intl.RelativeTimeFormatUnit, number, number][] = [
+  ['second', 1, 60], ['minute', 60, 3600], ['hour', 3600, 86400], ['day', 86400, 604800],
+  ['week', 604800, 2629800], ['month', 2629800, 31557600], ['year', 31557600, Infinity],
+];
+
+function depuis(iso: string, language: Langue): string {
   const secondes = (new Date(iso).getTime() - Date.now()) / 1000;
-  const rtf = new Intl.RelativeTimeFormat(language === 'en' ? 'en' : 'fr', { numeric: 'auto' });
-  const pas = [[60, 'second'], [3600, 'minute'], [86400, 'hour'], [604800, 'day'], [2629800, 'week'], [31557600, 'month'], [Infinity, 'year']];
-  const diviseurs = { second: 1, minute: 60, hour: 3600, day: 86400, week: 604800, month: 2629800, year: 31557600 };
-  const [, unite] = pas.find(([limite]) => Math.abs(secondes) < limite);
-  return rtf.format(Math.round(secondes / diviseurs[unite]), unite);
+  const rtf = new Intl.RelativeTimeFormat(language, { numeric: 'auto' });
+  const [unite, duree] = UNITES.find(([, , limite]) => Math.abs(secondes) < limite) ?? UNITES[UNITES.length - 1]!;
+  return rtf.format(Math.round(secondes / duree), unite);
 }
 
-export default function Systeme({ language, rafraichir }) {
-  const t = TEXTES[language] || TEXTES.fr;
-  const [stats, setStats] = useState(null);
-  const [activite, setActivite] = useState(null);
+export default function Systeme({ language, rafraichir }: { language: Langue; rafraichir: number }) {
+  const t = TEXTES[language];
+  const [stats, setStats] = useState<Stats | null>(null);
+  // null : en cours de chargement · false : serveur injoignable
+  const [activite, setActivite] = useState<EvenementGithub[] | false | null>(null);
 
   useEffect(() => {
     let actif = true;
-    chargerStats().then((s) => actif && setStats(s));
-    chargerActiviteGithub().then((a) => actif && setActivite(a));
+    void chargerStats().then((s) => actif && setStats(s));
+    void chargerActiviteGithub().then((a) => actif && setActivite(a));
     return () => {
       actif = false;
     };
@@ -61,10 +67,10 @@ export default function Systeme({ language, rafraichir }) {
         <div>
           {stats ? (
             <dl className="r-compteurs">
-              {Object.entries(t.compteurs).map(([cle, libelle]) => (
+              {(Object.entries(t.compteurs) as [keyof Stats, string][]).map(([cle, libelle]) => (
                 <div key={cle}>
                   <dt>{libelle}</dt>
-                  <dd className="display">{new Intl.NumberFormat(language === 'en' ? 'en' : 'fr').format(stats[cle] ?? 0)}</dd>
+                  <dd className="display">{new Intl.NumberFormat(language).format(stats[cle] ?? 0)}</dd>
                 </div>
               ))}
             </dl>
@@ -77,14 +83,14 @@ export default function Systeme({ language, rafraichir }) {
           <h3>{t.activite.toUpperCase()}</h3>
           {activite === null && <p className="r-note" role="status">…</p>}
           {activite === false && <p className="r-note">{t.indispo}</p>}
-          {activite?.length === 0 && <p className="r-note">{t.aucune}</p>}
-          {activite?.length > 0 && (
+          {activite && activite.length === 0 && <p className="r-note">{t.aucune}</p>}
+          {activite && activite.length > 0 && (
             <ul>
               {activite.map((e) => (
                 <li key={`${e.depot}-${e.date}`}>
                   <span className="r-activite__type">{t.types[e.type] || e.type}</span>
                   <a href={`https://github.com/${e.depot}`} target="_blank" rel="noopener noreferrer">{e.depot.split('/')[1]}</a>
-                  {e.type === 'push' && e.commits > 0 && <span className="r-note"> · {t.commits(e.commits)}</span>}
+                  {e.type === 'push' && !!e.commits && <span className="r-note"> · {t.commits(e.commits)}</span>}
                   <time dateTime={e.date}>{depuis(e.date, language)}</time>
                 </li>
               ))}

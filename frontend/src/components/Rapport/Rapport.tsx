@@ -1,7 +1,9 @@
-import React, { useContext, useEffect, useState } from 'react';
+import { Fragment, useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LanguageContext } from '../../context/LanguageContext';
 import { assetUrl } from '../../utils/asset';
+import { traduire } from '../../utils/textes';
+import type { Langue, Projet, TexteProjet } from '../../types';
 import { chargerProjets, projetsDeSecours } from '../../data/projets';
 import { chargerRapports, rapportsDeSecours } from '../../data/api';
 import { EMAIL, GITHUB, LINKEDIN, FLAG, CV_DISPONIBLE } from './contact';
@@ -15,7 +17,9 @@ import Haut from './Haut';
 import './Rapport.css';
 
 // Filtres des dossiers : chaque filtre regroupe un ou plusieurs types (champ « kind » du projet).
-const FILTRES = [
+type CleFiltre = 'tous' | 'defense' | 'attaque' | 'ia' | 'dev';
+
+const FILTRES: { cle: CleFiltre; kinds: string[] | null }[] = [
   { cle: 'tous', kinds: null },
   { cle: 'defense', kinds: ['detection'] },
   { cle: 'attaque', kinds: ['attack'] },
@@ -55,12 +59,12 @@ const TEXTES = {
     periode: 'du 5 avril au 31 juillet 2027',
     tampon: ['Accès autorisé', 'Vérifié · 2026'],
     dossiersTitre: 'Dossiers',
-    dossiersSous: (n) => `${n} affaires au dossier`,
-    types: { detection: 'Détection', attack: 'Attaque', 'ai-security': 'IA · Sécurité', ai: 'IA · Automatisation', web: 'Dev · Web', data: 'Dev · Data' },
+    dossiersSous: (n: number) => `${n} affaires au dossier`,
+    types: { detection: 'Détection', attack: 'Attaque', 'ai-security': 'IA · Sécurité', ai: 'IA · Automatisation', web: 'Dev · Web', data: 'Dev · Data' } as Record<string, string>,
     stack: 'Stack',
     equipe: 'Équipe',
     solo: 'Solo',
-    personnes: (n) => `${n} personnes`,
+    personnes: (n: number) => `${n} personnes`,
     ouvrir: 'Ouvrir le dossier',
     arsenalTitre: 'Arsenal',
     arsenalSous: 'Outils saisis lors des interventions',
@@ -69,7 +73,7 @@ const TEXTES = {
       ['Red team', ['OWASP Top 10', 'Injection de prompt', 'Attaque de watermarks', 'Exegol']],
       ['Dev', ['React · Vite · Tailwind', 'Python · FastAPI', 'Java · POO', 'Docker · CI/CD']],
       ['Data & IA', ['Ollama · LLM locaux', 'n8n', 'pandas · scikit-learn', 'PostgreSQL · MongoDB']],
-    ],
+    ] as [string, string[]][],
     parcoursTitre: 'Parcours',
     parcoursSous: 'Chronologie du sujet',
     parcours: [
@@ -114,12 +118,12 @@ const TEXTES = {
     periode: 'April 5 to July 31, 2027',
     tampon: ['Access granted', 'Verified · 2026'],
     dossiersTitre: 'Case files',
-    dossiersSous: (n) => `${n} cases on file`,
-    types: { detection: 'Detection', attack: 'Offence', 'ai-security': 'AI · Security', ai: 'AI · Automation', web: 'Dev · Web', data: 'Dev · Data' },
+    dossiersSous: (n: number) => `${n} cases on file`,
+    types: { detection: 'Detection', attack: 'Offence', 'ai-security': 'AI · Security', ai: 'AI · Automation', web: 'Dev · Web', data: 'Dev · Data' } as Record<string, string>,
     stack: 'Stack',
     equipe: 'Team',
     solo: 'Solo',
-    personnes: (n) => `${n} people`,
+    personnes: (n: number) => `${n} people`,
     ouvrir: 'Open the file',
     arsenalTitre: 'Arsenal',
     arsenalSous: 'Tools seized during operations',
@@ -128,7 +132,7 @@ const TEXTES = {
       ['Red team', ['OWASP Top 10', 'Prompt injection', 'Watermark attacks', 'Exegol']],
       ['Dev', ['React · Vite · Tailwind', 'Python · FastAPI', 'Java · OOP', 'Docker · CI/CD']],
       ['Data & AI', ['Ollama · local LLMs', 'n8n', 'pandas · scikit-learn', 'PostgreSQL · MongoDB']],
-    ],
+    ] as [string, string[]][],
     parcoursTitre: 'Timeline',
     parcoursSous: 'Subject history',
     parcours: [
@@ -148,7 +152,7 @@ const TEXTES = {
 
 function Ticker() {
   const ligne = OUTILS.map((o) => (
-    <React.Fragment key={o}>{o}<i>✕</i></React.Fragment>
+    <Fragment key={o}>{o}<i>✕</i></Fragment>
   ));
   return (
     <div className="r-ticker display r-imprimer-non" aria-hidden="true">
@@ -157,8 +161,15 @@ function Ticker() {
   );
 }
 
-function Dossier({ projet, numero, t, language }) {
-  const texte = projet[language] || projet.en || projet.fr;
+interface ProprietesDossier {
+  projet: Projet;
+  numero: number;
+  t: (typeof TEXTES)[Langue];
+  language: Langue;
+}
+
+function Dossier({ projet, numero, t, language }: ProprietesDossier) {
+  const texte = traduire<TexteProjet>(projet, language);
   const critique = projet.kind === 'detection';
   return (
     <article className={`r-case${critique ? ' r-case--critique' : ''}`}>
@@ -190,10 +201,10 @@ function Dossier({ projet, numero, t, language }) {
 
 export default function Rapport() {
   const { language, setLanguage } = useContext(LanguageContext);
-  const t = TEXTES[language] || TEXTES.fr;
+  const t = TEXTES[language];
   // Les dossiers s'affichent tout de suite grâce à la copie intégrée, puis l'API les met à jour.
   const [projets, setProjets] = useState(projetsDeSecours);
-  const [filtre, setFiltre] = useState('tous');
+  const [filtre, setFiltre] = useState<CleFiltre>('tous');
   const [rapports, setRapports] = useState(rapportsDeSecours);
   const [menuOuvert, setMenuOuvert] = useState(false);
   const [flagsValides, setFlagsValides] = useState(0);
@@ -204,8 +215,8 @@ export default function Rapport() {
 
   useEffect(() => {
     let actif = true;
-    chargerProjets().then((data) => actif && setProjets(data));
-    chargerRapports().then((data) => actif && setRapports(data));
+    void chargerProjets().then((data) => actif && setProjets(data));
+    void chargerRapports().then((data) => actif && setRapports(data));
     return () => {
       actif = false;
     };
@@ -244,7 +255,7 @@ export default function Rapport() {
           </button>
           <nav aria-label="Navigation principale" className={`r-menu${menuOuvert ? ' r-menu--ouvert' : ''}`}>
             <ul id="menu-principal">
-              {['dossiers', 'rapports', 'arsenal', 'parcours', 'console', 'contact'].map((cle) => (
+              {(['dossiers', 'rapports', 'arsenal', 'parcours', 'console', 'contact'] as const).map((cle) => (
                 <li key={cle}><a href={`#${cle}`} onClick={() => setMenuOuvert(false)}>{t.nav[cle]}</a></li>
               ))}
             </ul>
@@ -278,10 +289,10 @@ export default function Rapport() {
               <h2 id="fiche-titre">{t.fiche.toUpperCase()}</h2>
               <dl>
                 {t.champs.map(([cle, valeur]) => (
-                  <React.Fragment key={cle}>
+                  <Fragment key={cle}>
                     <dt>{cle}</dt>
                     <dd>{valeur}</dd>
-                  </React.Fragment>
+                  </Fragment>
                 ))}
                 <dt>{t.statut}</dt>
                 <dd><b>● {t.stage}</b><br />{t.periode}</dd>

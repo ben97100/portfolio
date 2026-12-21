@@ -1,19 +1,19 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import './FadeIn.css';
 
 // Fait apparaître une section quand elle entre à l'écran. Le contenu reste visible si
 // l'animation est désactivée (mouvement réduit) ou si le navigateur ne sait pas l'observer.
-export default function FadeIn({ children, delay = 0 }) {
+export default function FadeIn({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   const [visible, setVisible] = useState(
     () => typeof IntersectionObserver === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
   );
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (visible || !ref.current) return undefined;
-    let minuteur;
+    let minuteur: ReturnType<typeof setTimeout> | undefined;
     const observateur = new IntersectionObserver(([entree]) => {
-      if (entree.isIntersecting) {
+      if (entree?.isIntersecting) {
         minuteur = setTimeout(() => setVisible(true), delay);
         observateur.disconnect();
       }

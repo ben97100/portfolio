@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { LanguageContext } from '../../context/LanguageContext';
 import './Rapport.css';
@@ -10,7 +10,7 @@ const TEXTES = {
 
 export default function Introuvable() {
   const { language } = useContext(LanguageContext);
-  const t = TEXTES[language] || TEXTES.fr;
+  const t = TEXTES[language];
   return (
     <div className="rapport">
       <main className="wrap" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingTop: 48, paddingBottom: 48 }}>

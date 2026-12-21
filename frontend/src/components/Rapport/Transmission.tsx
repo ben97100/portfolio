@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { envoyerMessage } from '../../data/api';
+import type { ChampsContact, Langue, ResultatEnvoi } from '../../types';
 import { EMAIL } from './contact';
 
 const TEXTES = {
@@ -33,19 +34,21 @@ const TEXTES = {
   },
 };
 
-export default function Transmission({ language }) {
-  const t = TEXTES[language] || TEXTES.fr;
-  const [champs, setChamps] = useState({ name: '', email: '', message: '', website: '' });
-  const [etat, setEtat] = useState('repos');
+const VIDE: ChampsContact = { name: '', email: '', message: '', website: '' };
 
-  const changer = (e) => setChamps((c) => ({ ...c, [e.target.name]: e.target.value }));
+export default function Transmission({ language }: { language: Langue }) {
+  const t = TEXTES[language];
+  const [champs, setChamps] = useState<ChampsContact>(VIDE);
+  const [etat, setEtat] = useState<ResultatEnvoi | 'repos' | 'envoi'>('repos');
 
-  async function soumettre(e) {
+  const changer = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setChamps((c) => ({ ...c, [e.target.name]: e.target.value }));
+
+  async function soumettre(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setEtat('envoi');
     const resultat = await envoyerMessage(champs);
     setEtat(resultat);
-    if (resultat === 'ok') setChamps({ name: '', email: '', message: '', website: '' });
+    if (resultat === 'ok') setChamps(VIDE);
   }
 
   return (
@@ -78,7 +81,7 @@ export default function Transmission({ language }) {
           <button type="submit" className="r-btn r-btn--plein" disabled={etat === 'envoi'}>
             {etat === 'envoi' ? t.envoi : t.envoyer}
           </button>
-          {etat in t.etats && (
+          {etat !== 'repos' && etat !== 'envoi' && (
             <p role={etat === 'ok' ? 'status' : 'alert'} className={`r-form__etat r-form__etat--${etat === 'ok' ? 'ok' : 'ko'}`}>
               {t.etats[etat]}
               {etat === 'erreur' && <a href={`mailto:${EMAIL}`}>{EMAIL}</a>}
