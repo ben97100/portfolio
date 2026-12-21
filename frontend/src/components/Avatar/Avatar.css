@@ -1,17 +1,17 @@
-/* Avatar 3D : coin bas gauche (le bouton « Haut » occupe le coin bas droit). */
-.r-avatar { position: fixed; left: 20px; bottom: 20px; z-index: 30; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+/* Avatar 3D : coin bas droit, hors du texte (le bouton « Haut » est à gauche). */
+.r-avatar { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .r-avatar > * { pointer-events: auto; }
-.r-avatar__buste { order: -1; padding: 0; border: 0; background: none; cursor: pointer; }
+.r-avatar__buste { order: 1; padding: 0; border: 0; background: none; cursor: pointer; }
 .r-avatar__scene, .r-avatar__repli { width: 120px; height: 144px; border: 2px solid var(--encre); background: var(--papier-clair); box-shadow: 6px 6px 0 var(--alerte); display: block; }
 .r-avatar__repli { display: grid; place-items: center; font-size: 48px; color: var(--encre); }
 .r-avatar__bulle[hidden] { display: none; }
 .r-avatar__bulle { position: relative; max-width: 280px; border: 2px solid var(--encre); background: var(--papier); color: var(--encre); padding: 12px 14px; margin-bottom: 40px; font-size: 13px; line-height: 1.5; }
-.r-avatar__bulle::before { content: ""; position: absolute; left: -12px; bottom: 18px; border: 6px solid transparent; border-right-color: var(--encre); border-width: 6px 10px; }
+.r-avatar__bulle::before { content: ""; position: absolute; right: -22px; bottom: 18px; border: 6px solid transparent; border-left-color: var(--encre); border-width: 6px 10px; }
 .r-avatar__bulle p { margin: 0 0 10px; min-height: 3em; }
 .r-avatar__ecouter { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; min-height: 36px; border: 2px solid var(--encre); background: var(--alerte); color: #141414; cursor: pointer; }
 .r-avatar__ecouter[aria-pressed="true"] { background: var(--encre); color: var(--papier); }
-.r-avatar__fermer { position: absolute; left: 102px; bottom: 126px; z-index: 1; width: 32px; height: 32px; border: 2px solid var(--encre); background: var(--papier); color: var(--encre); font-size: 18px; line-height: 1; cursor: pointer; }
-.r-avatar-rappel { position: fixed; left: 20px; bottom: 20px; z-index: 30; width: 52px; height: 52px; border: 2px solid var(--encre); background: var(--papier); color: var(--encre); font: 700 14px 'JetBrains Mono', monospace; cursor: pointer; box-shadow: 4px 4px 0 var(--alerte); }
+.r-avatar__fermer { position: absolute; right: 102px; bottom: 126px; z-index: 1; width: 32px; height: 32px; border: 2px solid var(--encre); background: var(--papier); color: var(--encre); font-size: 18px; line-height: 1; cursor: pointer; }
+.r-avatar-rappel { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 52px; height: 52px; border: 2px solid var(--encre); background: var(--papier); color: var(--encre); font: 700 14px 'JetBrains Mono', monospace; cursor: pointer; box-shadow: 4px 4px 0 var(--alerte); }
 .r-avatar :focus-visible, .r-avatar-rappel:focus-visible { outline: 3px solid var(--alerte); outline-offset: 3px; }
 .r-avatar__actions { display: flex; align-items: center; gap: 10px; }
 .r-avatar__voix { font-size: 11px; color: var(--alerte-texte); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
@@ -19,9 +19,14 @@
 .r-avatar__questions button { font: inherit; font-size: 11.5px; padding: 4px 8px; min-height: 30px; border: 1px solid var(--encre); background: transparent; color: var(--encre); cursor: pointer; }
 .r-avatar__questions button:hover, .r-avatar__questions button[aria-current="true"] { background: var(--encre); color: var(--papier); }
 @media (max-width: 640px) {
-  .r-avatar { left: 10px; bottom: 10px; }
+  .r-avatar { right: 10px; bottom: 10px; }
+  .r-avatar-rappel { right: 10px; bottom: 10px; width: 44px; height: 44px; }
   .r-avatar__scene, .r-avatar__repli { width: 96px; height: 116px; box-shadow: 4px 4px 0 var(--alerte); }
-  .r-avatar__fermer { left: 76px; bottom: 98px; }
+  .r-avatar__fermer { right: 76px; bottom: 98px; }
   .r-avatar__bulle { max-width: calc(100vw - 140px); margin-bottom: 30px; font-size: 12px; padding: 10px; }
 }
 @media print { .r-avatar, .r-avatar-rappel { display: none; } }
+.r-avatar { transition: opacity .35s, transform .35s; }
+.r-avatar--cache { opacity: 0; transform: translateY(24px); }
+.r-avatar--cache > * { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .r-avatar { transition: none; } }

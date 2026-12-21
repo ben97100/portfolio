@@ -143,7 +143,11 @@ export default function Avatar({ language }: { language: Langue }) {
     const choix = sessionStorage.getItem(CLE_FERME);
     return choix ? choix === '1' : window.matchMedia('(max-width: 640px)').matches;
   });
-  const [bulle, setBulle] = useState(true);
+  // La bulle ne s'ouvre qu'une fois l'accueil dépassé : elle ne cache jamais l'en-tête du site.
+  const [bulle, setBulle] = useState(false);
+  const salue = useRef(false);
+  // Le buste n'apparaît qu'une fois l'en-tête dépassé, pour ne jamais masquer la fiche.
+  const [apparu, setApparu] = useState(() => window.scrollY >= window.innerHeight * 0.6);
   const [sujet, setSujet] = useState<Sujet>('accueil');
   const [ligne, setLigne] = useState(0);
   const [parle, setParle] = useState(false);
@@ -180,6 +184,19 @@ export default function Avatar({ language }: { language: Langue }) {
       scene.current?.detruire();
       scene.current = null;
     };
+  }, [ferme]);
+
+  useEffect(() => {
+    if (ferme || salue.current) return undefined;
+    const surDefilement = () => {
+      if (window.scrollY < window.innerHeight * 0.6) return;
+      salue.current = true;
+      setApparu(true);
+      setBulle(true);
+      window.removeEventListener('scroll', surDefilement);
+    };
+    window.addEventListener('scroll', surDefilement, { passive: true });
+    return () => window.removeEventListener('scroll', surDefilement);
   }, [ferme]);
 
   // La bulle se replie seule après quelques secondes, sauf pendant la parole.
@@ -307,6 +324,8 @@ export default function Avatar({ language }: { language: Langue }) {
     arreter();
     setFerme(fermer);
     setBulle(!fermer);
+    setApparu(true);
+    salue.current = true;
     try {
       sessionStorage.setItem(CLE_FERME, fermer ? '1' : '0');
     } catch {
@@ -323,7 +342,7 @@ export default function Avatar({ language }: { language: Langue }) {
   }
 
   return (
-    <aside className="r-avatar" aria-label={t.role}>
+    <aside className={`r-avatar${apparu ? '' : ' r-avatar--cache'}`} aria-label={t.role} inert={!apparu}>
       <button type="button" className="r-avatar__fermer" onClick={() => basculer(true)} aria-label={t.fermer}>×</button>
       <div className="r-avatar__bulle" hidden={!bulle}>
         <p aria-live="polite">{repliques[ligne] ?? repliques[0]}</p>

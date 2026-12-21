@@ -17,7 +17,7 @@ export interface Avatar {
   detruire: () => void;
 }
 
-const PEAU = new Color('#cf9573');
+const PEAU = new Color('#dcab8d');
 const CHEVEUX = new Color('#1c1410');
 
 const mat = (couleur: Color | string, rugosite = 0.7) => new MeshStandardMaterial({ color: couleur, roughness: rugosite, metalness: 0 });
@@ -35,14 +35,14 @@ const lisse = (a: number, b: number, x: number) => {
 
 /** Forme du crâne, commune au visage et aux cheveux : mâchoire affinée, arrière plus profond. */
 function crane(x: number, y: number, z: number): [number, number, number] {
-  let X = x * 0.83;
+  let X = x * 0.88;
   let Y = y;
   let Z = z;
   if (y < 0) {
     const k = -y;
-    X *= 1 - 0.2 * k ** 2.4; // mâchoire marquée qui se resserre au menton
+    X *= 1 - 0.14 * k ** 2.2; // visage plein : mâchoire arrondie, menton doux
     Z *= 1 - 0.08 * k * k;
-    Y *= 1 + 0.05 * k; // visage un peu plus long que rond
+    Y *= 1 + 0.02 * k; // visage rond
   }
   if (z < 0) Z *= 1.08;
   return [X, Y, Z];
@@ -62,12 +62,12 @@ function sculpterVisage(geo: BufferGeometry) {
       // Arcade sourcilière, orbites, pommettes.
       Z += 0.045 * cloche(y - 0.27, 0.06) * cloche(x, 0.4) * devant;
       Z -= 0.075 * (cloche(Math.hypot(x + 0.34, y - 0.1), 0.1) + cloche(Math.hypot(x - 0.34, y - 0.1), 0.1));
-      Z += 0.04 * (cloche(Math.hypot(x + 0.46, y + 0.1), 0.14) + cloche(Math.hypot(x - 0.46, y + 0.1), 0.14));
+      Z += 0.07 * (cloche(Math.hypot(x + 0.44, y + 0.18), 0.18) + cloche(Math.hypot(x - 0.44, y + 0.18), 0.18)); // joues pleines
       // Nez : l'arête part entre les yeux et s'élargit jusqu'à la pointe.
       if (y > -0.36 && y < 0.16) {
         const t = Math.min(1, (0.14 - y) / 0.4);
-        const largeur = 0.045 + 0.06 * t * t;
-        Z += (0.05 + 0.2 * t ** 1.8) * cloche(x, largeur) * lisse(-0.36, -0.27, y);
+        const largeur = 0.05 + 0.08 * t * t; // nez court et large
+        Z += (0.025 + 0.19 * t ** 2.2) * cloche(x, largeur) * lisse(-0.36, -0.27, y);
       }
       // Ailes du nez.
       Z += 0.035 * (cloche(Math.hypot(x + 0.09, y + 0.25), 0.045) + cloche(Math.hypot(x - 0.09, y + 0.25), 0.045));
@@ -95,8 +95,8 @@ function sculpterCheveux(geo: BufferGeometry, ligne: { avant: number; cotes: num
     const hauteur = ligne.cotes + (ligne.avant - ligne.cotes) * Math.max(face, 0) + (ligne.arriere - ligne.cotes) * Math.max(-face, 0)
       + ligne.golfes * Math.max(face, 0) * lisse(0.12, 0.42, Math.abs(x)); // tempes un peu dégagées
     const pousse = lisse(hauteur - 0.03, hauteur + 0.06, y);
-    const desordre = 0.01 * Math.sin(x * 9 + y * 4) * Math.sin(z * 8 - y * 5);
-    const houppe = 0.07 * cloche(Math.hypot(x, z - 0.55), 0.35) * lisse(0.5, 0.85, y); // mèche relevée vers l'avant
+    const desordre = 0.012 * Math.sin(x * 9 + y * 4) * Math.sin(z * 8 - y * 5) + 0.006 * Math.sin(x * 41 + z * 37) * Math.sin(y * 29);
+    const houppe = 0.03 * cloche(Math.hypot(x, z - 0.2), 0.45) * lisse(0.6, 0.95, y); // dessus court, peigné vers l'arrière
     const r = 0.95 + pousse * (0.055 + volume + desordre + houppe * Math.min(1, volume * 20));
     const [X, Y, Z] = crane(x * r, y * r, z * r);
     pos.setXYZ(i, X, Y, Z);
@@ -130,7 +130,7 @@ export function creerAvatar(canvas: HTMLCanvasElement, animer: boolean): Avatar 
   scene.add(buste);
 
   // Épaules, polo, col et cou.
-  const polo = mat('#8a8070', 0.95);
+  const polo = mat('#8b8573', 0.95);
   const epaules = place(new Mesh(new CapsuleGeometry(0.44, 1.45, 10, 32), polo), 0, -1.18, -0.12);
   epaules.rotation.z = Math.PI / 2;
   epaules.scale.set(1, 1, 0.7);
@@ -138,15 +138,17 @@ export function creerAvatar(canvas: HTMLCanvasElement, animer: boolean): Avatar 
   const poitrine = place(new Mesh(new CylinderGeometry(1.0, 0.92, 1.4, 40), polo), 0, -1.86, -0.12);
   poitrine.scale.z = 0.6;
   buste.add(poitrine);
-  buste.add(place(new Mesh(new CylinderGeometry(0.3, 0.33, 0.7, 28), mat(PEAU, 0.6)), 0, -0.66, -0.08));
-  const col = place(new Mesh(new TorusGeometry(0.34, 0.06, 12, 40), mat('#776d60', 0.95)), 0, -0.88, -0.06);
-  col.rotation.x = Math.PI / 2 - 0.3;
-  buste.add(col);
+  buste.add(place(new Mesh(new CylinderGeometry(0.4, 0.44, 0.6, 28), mat(PEAU, 0.6)), 0, -0.7, -0.1));
+  // Col ouvert : un V de peau sous le cou.
+  const encolure = place(new Mesh(new CylinderGeometry(0.2, 0.001, 0.4, 3), mat(PEAU, 0.6)), 0, -1.05, 0.24);
+  encolure.rotation.set(-0.35, Math.PI, 0);
+  encolure.scale.z = 0.35;
+  buste.add(encolure);
   buste.add(place(new Mesh(new CylinderGeometry(0.045, 0.045, 0.34, 10), mat('#6c6357')), 0, -1.13, 0.22));
 
   // Tête : tout est construit sur une sphère de rayon 1, puis mis à l'échelle.
   const tete = new Group();
-  tete.position.set(0, 0.2, 0);
+  tete.position.set(0, 0.12, 0);
   tete.scale.setScalar(0.82);
   buste.add(tete);
 
@@ -156,16 +158,16 @@ export function creerAvatar(canvas: HTMLCanvasElement, animer: boolean): Avatar 
 
   // Dessus fourni et dégradé ras sur les côtés et l'arrière.
   const geoDessus = new SphereGeometry(1, 96, 64);
-  sculpterCheveux(geoDessus, { avant: 0.56, cotes: 0.52, arriere: 0.42, golfes: 0.1 }, 0.05);
+  sculpterCheveux(geoDessus, { avant: 0.6, cotes: 0.6, arriere: 0.5, golfes: 0.08 }, 0.035);
   tete.add(new Mesh(geoDessus, mat(CHEVEUX, 0.9)));
   const geoDegrade = new SphereGeometry(1, 96, 64);
-  sculpterCheveux(geoDegrade, { avant: 0.62, cotes: 0.22, arriere: -0.55, golfes: 0.08 }, 0);
-  tete.add(new Mesh(geoDegrade, mat('#5a4537', 1)));
+  sculpterCheveux(geoDegrade, { avant: 0.64, cotes: 0.2, arriere: -0.5, golfes: 0.06 }, -0.045);
+  tete.add(new Mesh(geoDegrade, mat('#6f5c50', 1))); // dégradé ras sur les côtés
 
   // Oreilles.
   for (const cote of [-1, 1]) {
-    const oreille = place(new Mesh(new SphereGeometry(0.2, 20, 16), mat('#c88b69', 0.6)), cote * 0.84, 0.0, -0.06);
-    oreille.scale.set(0.38, 1, 0.72);
+    const oreille = place(new Mesh(new SphereGeometry(0.2, 20, 16), mat('#d39e80', 0.6)), cote * 0.88, 0.0, -0.06);
+    oreille.scale.set(0.42, 1, 0.75);
     oreille.rotation.y = cote * 0.35;
     tete.add(oreille);
   }
@@ -176,8 +178,8 @@ export function creerAvatar(canvas: HTMLCanvasElement, animer: boolean): Avatar 
   const sourcils: Mesh[] = [];
   for (const cote of [-1, 1]) {
     const oeil = place(new Group(), cote * 0.285, 0.1, 0.79);
-    const globe = new Mesh(new SphereGeometry(0.122, 32, 24), mat('#f3eee6', 0.25));
-    const iris = place(new Mesh(new SphereGeometry(0.074, 24, 16), mat('#4b2e1c', 0.35)), 0, 0, 0.082);
+    const globe = new Mesh(new SphereGeometry(0.118, 32, 24), mat('#e6ddd2', 0.3));
+    const iris = place(new Mesh(new SphereGeometry(0.08, 24, 16), mat('#2e1c12', 0.3)), 0, 0, 0.078);
     iris.scale.z = 0.45;
     const pupille = place(new Mesh(new SphereGeometry(0.036, 16, 12), mat('#0d0907', 0.2)), 0, 0, 0.11);
     pupille.scale.z = 0.4;
@@ -188,7 +190,7 @@ export function creerAvatar(canvas: HTMLCanvasElement, animer: boolean): Avatar 
 
     // Paupière supérieure : une calotte de peau qui pivote pour cligner.
     const paupiere = place(
-      new Mesh(new SphereGeometry(0.13, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat('#c4876a', 0.6)),
+      new Mesh(new SphereGeometry(0.13, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat('#d29f83', 0.6)),
       cote * 0.285, 0.1, 0.79,
     );
     paupiere.rotation.x = -0.42;
@@ -196,8 +198,8 @@ export function creerAvatar(canvas: HTMLCanvasElement, animer: boolean): Avatar 
     tete.add(paupiere);
 
     // Sourcil en arc, plus épais vers l'intérieur.
-    const sourcil = place(new Mesh(new TorusGeometry(0.22, 0.032, 8, 24, 1.05), mat(CHEVEUX, 0.95)), cote * 0.31, 0.06, 0.93);
-    sourcil.rotation.z = Math.PI / 2 - 0.575 + cote * 0.08;
+    const sourcil = place(new Mesh(new TorusGeometry(0.3, 0.036, 8, 24, 0.75), mat(CHEVEUX, 0.95)), cote * 0.31, -0.03, 0.93);
+    sourcil.rotation.z = Math.PI / 2 - 0.375 + cote * 0.05;
     sourcil.scale.set(1, 0.9, 0.6);
     sourcils.push(sourcil);
     tete.add(sourcil);
@@ -207,11 +209,11 @@ export function creerAvatar(canvas: HTMLCanvasElement, animer: boolean): Avatar 
   const interieur = place(new Mesh(new SphereGeometry(0.1, 24, 16), mat('#3a1714', 0.8)), 0, -0.505, 0.86);
   interieur.scale.set(1.45, 0.15, 0.5);
   tete.add(interieur);
-  const levreHaut = place(new Mesh(new CapsuleGeometry(0.03, 0.25, 6, 16), mat('#a8645a', 0.45)), 0, -0.47, 0.9);
+  const levreHaut = place(new Mesh(new CapsuleGeometry(0.024, 0.24, 6, 16), mat('#a9705f', 0.5)), 0, -0.47, 0.895);
   levreHaut.rotation.z = Math.PI / 2;
   levreHaut.scale.set(1, 1, 0.7);
   tete.add(levreHaut);
-  const levreBas = place(new Mesh(new CapsuleGeometry(0.036, 0.21, 6, 16), mat('#b06c60', 0.45)), 0, -0.53, 0.895);
+  const levreBas = place(new Mesh(new CapsuleGeometry(0.03, 0.2, 6, 16), mat('#b27868', 0.5)), 0, -0.525, 0.89);
   levreBas.rotation.z = Math.PI / 2;
   levreBas.scale.set(1, 1, 0.7);
   tete.add(levreBas);
@@ -266,7 +268,7 @@ export function creerAvatar(canvas: HTMLCanvasElement, animer: boolean): Avatar 
 
     // Sourcils qui se lèvent un peu quand il parle.
     const levee = 0.025 * animation * (0.6 + 0.4 * Math.sin(t * 2.3));
-    for (const s of sourcils) s.position.y = 0.06 + levee;
+    for (const s of sourcils) s.position.y = -0.03 + levee;
 
     if (animer) {
       buste.position.y = Math.sin(t * 1.6) * 0.02; // respiration
