@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<!-- Page volontairement vulnérable (XSS), chargée par la salle d'entraînement dans une iframe
+     sandbox sans allow-same-origin : origine opaque, aucun accès au site, aux cookies ni au stockage. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'" />
+<meta name="robots" content="noindex" />
+<title>SupportDesk · labo</title>
+<style>
+  body { margin: 0; font: 14px/1.5 system-ui, sans-serif; background: #f6f4ee; color: #1b1b1b; }
+  header { background: #1d3557; color: #fff; padding: 10px 16px; font-weight: 700; }
+  main { padding: 16px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; font: inherit; padding: 8px; border: 1px solid #999; }
+  button { font: inherit; padding: 8px 14px; border: 0; background: #1d3557; color: #fff; cursor: pointer; }
+  #sortie { margin-top: 16px; padding: 12px; background: #fff; border: 1px solid #ddd; min-height: 24px; }
+  .mode { font-size: 12px; color: #555; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header>SupportDesk · profil</header>
+<main>
+  <form id="f">
+    <label for="nom" style="position:absolute;left:-9999px">Nom affiché</label>
+    <input id="nom" autocomplete="off" placeholder="Ton nom affiché" maxlength="300" />
+    <button>Enregistrer</button>
+  </form>
+  <div id="sortie" aria-live="polite"></div>
+  <p class="mode" id="mode"></p>
+</main>
+<script>
+  // Le mode (vulnérable ou corrigé) est passé dans l'adresse : #vulnerable ou #corrige.
+  var corrige = location.hash === '#corrige';
+  document.getElementById('mode').textContent = corrige
+    ? 'Mode corrigé : le nom est inséré avec textContent.'
+    : 'Mode vulnérable : le nom est inséré avec innerHTML.';
+  // Une alerte déclenchée par le visiteur = XSS réussie : on prévient la page parente.
+  window.alert = window.prompt = window.confirm = function () {
+    parent.postMessage({ labo: 'xss', reussi: true }, '*');
+  };
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nom = document.getElementById('nom').value;
+    var sortie = document.getElementById('sortie');
+    parent.postMessage({ labo: 'xss', essai: nom.slice(0, 300) }, '*');
+    if (corrige) {
+      sortie.textContent = 'Bienvenue, ' + nom + ' !';
+    } else {
+      // VULNÉRABLE EXPRÈS : ne jamais écrire ça en vrai.
+      sortie.innerHTML = 'Bienvenue, ' + nom + ' !';
+    }
+  });
+</script>
+</body>
+</html>
