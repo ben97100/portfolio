@@ -162,3 +162,13 @@ test('dossier Sentinel X : la vidéo de l’attaque est servie en MP4', async ({
   expect(reponse.ok()).toBeTruthy();
   expect(reponse.headers()['content-type']).toContain('video/mp4');
 });
+
+test('chaque dossier a sa vraie page HTML (code 200, titre et adresse canonique propres)', async ({ request }) => {
+  for (const chemin of ['/project/chu-greenbone', '/project/sentinel-x', '/rapport/bilan-exegol']) {
+    const reponse = await request.get(chemin);
+    expect(reponse.status(), chemin).toBe(200);
+    const html = await reponse.text();
+    expect(html).toMatch(/<title>[^<]+\| Benoît Maillot<\/title>/);
+    expect(html).toContain(`rel="canonical" href="https://ben97100.github.io/portfolio${chemin}"`);
+  }
+});
