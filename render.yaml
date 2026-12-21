@@ -28,3 +28,8 @@ services:
         sync: false
       - key: GITHUB_TOKEN
         sync: false
+      # Défi de l'agent : sans cette clé, la route reste en pause.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: AGENT_PLAFOND_JOUR
+        value: "150"

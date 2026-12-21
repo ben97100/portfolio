@@ -122,6 +122,7 @@ app.get('/api/posts/:id', async (req, res, next) => {
 
 app.use('/api/ctf', require('./routes/ctf'));
 app.use('/api/contact', require('./routes/contact'));
+app.use('/api/agent', require('./routes/agent').routeurDepuisEnv());
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api', require('./routes/stats'));
 
