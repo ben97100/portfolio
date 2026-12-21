@@ -6,63 +6,116 @@ import './Avatar.css';
 
 type Sujet = 'accueil' | 'pourquoi' | 'projet' | 'stage' | 'exegol' | 'contact';
 
-/** Ce que dit l'avatar, sujet par sujet. Tout vient du contenu déjà publié sur le site. */
+/**
+ * Ce que dit l'avatar, sujet par sujet, écrit comme on parle (phrases courtes, à l'oral).
+ * Tout vient du contenu déjà publié sur le site.
+ */
 const REPLIQUES: Record<Langue, Record<Sujet, string[]>> = {
   fr: {
     accueil: [
-      'Bonjour, vous êtes sur mon portfolio !',
-      'Je suis Benoît, étudiant à Epitech La Réunion, en cybersécurité et en développement.',
-      'Je cherche un stage de quatre mois, du 5 avril au 31 juillet 2027.',
-      'Posez-moi une question ci-dessous, ou ouvrez mes dossiers. Bonne enquête !',
+      'Bonjour, et bienvenue !',
+      'Moi, c’est Benoît. Je suis en deuxième année à Epitech, à La Réunion, et je fais surtout de la cybersécurité.',
+      'Là, je cherche un stage de quatre mois, d’avril à fin juillet 2027.',
+      'Une question ? Cliquez juste en dessous. Sinon, bonne visite !',
     ],
     pourquoi: [
-      'Pendant mon stage au CHU de La Réunion, j’ai vu de près une équipe sécurité qui manque de bras face à beaucoup de demandes.',
-      'Déployer un scanner de vulnérabilités sur une machine que j’avais durcie moi-même m’a confirmé que c’est le métier que je veux faire.',
+      'Franchement ? C’est mon stage au CHU de La Réunion qui m’a décidé.',
+      'J’ai vu une équipe sécurité avec énormément de demandes, et pas assez de monde pour suivre.',
+      'Et le jour où j’ai lancé un scanner de vulnérabilités sur un serveur que j’avais sécurisé moi-même… là, je me suis dit : c’est ça que je veux faire.',
     ],
     projet: [
-      'Sentinel X. J’y ai écrit les règles Wazuh qui détectent en direct le brute force, les injections, les IDOR et la SSRF.',
-      'Quarante-neuf tests de règles sur cinquante passent, et vous pouvez rejouer la vraie attaque dans la section Replay.',
+      'Je dirais Sentinel X.',
+      'C’est moi qui ai écrit les règles Wazuh. Elles repèrent en direct le brute force, les injections, les IDOR, la SSRF…',
+      'Sur cinquante tests, quarante-neuf passent. Et vous pouvez rejouer la vraie attaque, dans la partie Replay.',
     ],
     stage: [
       'Je cherche un stage de quatre mois, du 5 avril au 31 juillet 2027.',
-      'En cybersécurité, côté défense ou côté attaque, ou en développement.',
+      'Idéalement en cybersécurité, côté défense ou côté attaque. Mais le développement m’intéresse aussi, hein.',
     ],
     exegol: [
-      'Au CTF Exegol d’Epitech, j’ai fini premier de La Réunion dans ma promo.',
-      'Vingt flags, chacun documenté dans un write-up : injection, cracking, reverse et fuzzing.',
+      'Exegol, c’est le CTF d’Epitech.',
+      'J’ai fini premier de La Réunion dans ma promo, avec vingt flags.',
+      'Et chacun a son write-up : injection, cassage de mots de passe, reverse, fuzzing… Tout est dans les rapports.',
     ],
     contact: [
-      'Le plus simple : le formulaire en bas de la page, ou un e-mail à benoit.maillot@epitech.eu.',
+      'Le plus simple, c’est le formulaire, tout en bas de la page.',
+      'Ou écrivez-moi directement : benoit.maillot@epitech.eu. Je réponds vite, promis.',
     ],
   },
   en: {
     accueil: [
-      'Hello, welcome to my portfolio!',
-      'I’m Benoît, a student at Epitech in Réunion Island, working in cybersecurity and development.',
-      'I’m looking for a four-month internship, from April 5 to July 31, 2027.',
-      'Ask me a question below, or open my case files. Happy investigating!',
+      'Hi there, and welcome!',
+      'I’m Benoît. I’m a second-year student at Epitech, on Réunion Island, and I mostly do cybersecurity.',
+      'Right now, I’m looking for a four-month internship, from April to the end of July 2027.',
+      'Got a question? Just click below. Otherwise, enjoy the visit!',
     ],
     pourquoi: [
-      'During my internship at La Réunion’s university hospital, I saw first-hand a security team short of hands facing many requests.',
-      'Deploying a vulnerability scanner on a machine I had hardened myself confirmed this is the job I want to do.',
+      'Honestly? My internship at the Réunion university hospital made up my mind.',
+      'I saw a security team with a huge number of requests, and not enough people to keep up.',
+      'And the day I ran a vulnerability scanner on a server I had hardened myself… that’s when I thought: this is what I want to do.',
     ],
     projet: [
-      'Sentinel X. I wrote the Wazuh rules that detect brute force, injections, IDOR and SSRF live.',
-      'Forty-nine of fifty rule tests pass, and you can replay the real attack in the Replay section.',
+      'I’d say Sentinel X.',
+      'I wrote the Wazuh rules. They catch brute force, injections, IDOR, SSRF… live.',
+      'Forty-nine out of fifty tests pass. And you can replay the real attack, in the Replay section.',
     ],
     stage: [
       'I’m looking for a four-month internship, from April 5 to July 31, 2027.',
-      'In cybersecurity, on the defence or the offence side, or in development.',
+      'Ideally in cybersecurity, defence or offence. But I’m into development too.',
     ],
     exegol: [
-      'In Epitech’s Exegol CTF, I finished first in Réunion Island in my class.',
-      'Twenty flags, each one documented in a write-up: injection, cracking, reverse engineering and fuzzing.',
+      'Exegol is Epitech’s CTF.',
+      'I finished first in Réunion Island in my class, with twenty flags.',
+      'And each one has its write-up: injection, password cracking, reverse engineering, fuzzing… It’s all in the reports.',
     ],
     contact: [
-      'The easiest way: the form at the bottom of the page, or an email to benoit.maillot@epitech.eu.',
+      'The easiest way is the form, right at the bottom of the page.',
+      'Or email me directly: benoit.maillot@epitech.eu. I reply quickly, promise.',
     ],
   },
 };
+
+/** Ce qui s'écrit d'une façon mais se dit d'une autre (sous-titres intacts, voix naturelle). */
+const PRONONCIATION: Record<Langue, [RegExp, string][]> = {
+  fr: [
+    [/benoit\.maillot@epitech\.eu/g, 'benoît point maillot, arobase épitèque point E.U.'],
+    [/Epitech/g, 'Épitèque'],
+    [/CTF/g, 'C.T.F.'],
+    [/IDOR/g, 'I.D.O.R.'],
+    [/SSRF/g, 'S.S.R.F.'],
+    [/CHU/g, 'C.H.U.'],
+    [/write-up/g, 'raïte-eup'],
+    [/2027/g, 'deux mille vingt-sept'],
+  ],
+  en: [
+    [/benoit\.maillot@epitech\.eu/g, 'benoit dot maillot, at epitech dot e u'],
+    [/IDOR/g, 'I.D.O.R.'],
+    [/SSRF/g, 'S.S.R.F.'],
+    [/CTF/g, 'C.T.F.'],
+  ],
+};
+
+const prononcer = (texte: string, langue: Langue) => PRONONCIATION[langue].reduce((t, [motif, dit]) => t.replace(motif, dit), texte);
+
+/**
+ * Choisit la voix la plus naturelle du navigateur : les voix « neuronales » ou « premium »
+ * (Edge, Chrome, macOS) avant les voix de base, et une voix d'homme quand il y en a une.
+ */
+function meilleureVoix(voix: SpeechSynthesisVoice[], langue: Langue): SpeechSynthesisVoice | undefined {
+  const code = langue === 'en' ? 'en' : 'fr';
+  const note = (v: SpeechSynthesisVoice) => {
+    let n = 0;
+    if (/natural|neural|online/i.test(v.name)) n += 60;
+    if (/premium|enhanced|améliorée|siri/i.test(v.name)) n += 45;
+    if (/google/i.test(v.name)) n += 25;
+    if (/thomas|henri|paul|remy|rémy|jérôme|nicolas|daniel|guy|ryan|andrew|brian|arthur|oliver|aaron|christopher/i.test(v.name)) n += 15;
+    if (/fr-FR|en-GB|en-US/i.test(v.lang.replace('_', '-'))) n += 5;
+    // Voix « gadget » de macOS, très robotiques.
+    if (/albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|grandma|grandpa|jester|junior|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox|fred|kathy/i.test(v.name)) n -= 100;
+    return n;
+  };
+  return voix.filter((v) => v.lang.toLowerCase().startsWith(code)).sort((a, b) => note(b) - note(a))[0];
+}
 
 const QUESTIONS: Record<Langue, [Exclude<Sujet, 'accueil'>, string][]> = {
   fr: [['pourquoi', 'Pourquoi la cyber ?'], ['projet', 'Ton meilleur projet ?'], ['stage', 'Quel stage ?'], ['exegol', 'Exegol ?'], ['contact', 'Te contacter ?']],
@@ -101,6 +154,7 @@ export default function Avatar({ language }: { language: Langue }) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const analyse = useRef<AnalyserNode | null>(null);
   const minuteurs = useRef<number[]>([]);
+  const voixDispo = useRef<SpeechSynthesisVoice[]>([]);
   const repliques = REPLIQUES[language][sujet];
 
   // Chargement différé de Three.js : rien n'est téléchargé tant que l'avatar n'est pas affiché.
@@ -170,6 +224,18 @@ export default function Avatar({ language }: { language: Langue }) {
 
   useEffect(() => arreter, [arreter, language]);
 
+  // Les voix arrivent en différé dans Chrome : on les garde sous la main pour parler dès le clic.
+  useEffect(() => {
+    const synthese = window.speechSynthesis;
+    if (!synthese) return undefined;
+    const charger = () => {
+      voixDispo.current = synthese.getVoices();
+    };
+    charger();
+    synthese.addEventListener('voiceschanged', charger);
+    return () => synthese.removeEventListener('voiceschanged', charger);
+  }, []);
+
   /** Lit ma vraie voix ; renvoie false si l'enregistrement est indisponible. */
   function lireEnregistrement(choix: Sujet): boolean {
     if (!ENREGISTREMENTS[language]?.includes(choix)) return false;
@@ -211,12 +277,14 @@ export default function Avatar({ language }: { language: Langue }) {
     }
     synthese.cancel();
     const codeLangue = language === 'en' ? 'en-GB' : 'fr-FR';
-    const voix = synthese.getVoices().find((v) => v.lang.replace('_', '-').startsWith(codeLangue.slice(0, 2)));
+    const voix = meilleureVoix(voixDispo.current.length ? voixDispo.current : synthese.getVoices(), language);
     lignes.forEach((texte, i) => {
-      const enonce = new SpeechSynthesisUtterance(texte);
-      enonce.lang = codeLangue;
+      const enonce = new SpeechSynthesisUtterance(prononcer(texte, language));
+      enonce.lang = voix?.lang ?? codeLangue;
       if (voix) enonce.voice = voix;
-      enonce.rate = 1.02;
+      // Débit posé et légère variation d'une phrase à l'autre : moins mécanique.
+      enonce.rate = 0.97 + (i % 2) * 0.04;
+      enonce.pitch = 0.95 + (i % 3) * 0.03;
       enonce.onstart = () => setLigne(i);
       enonce.onboundary = () => {
         bouche.current = 1;
