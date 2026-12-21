@@ -19,6 +19,10 @@ export function Captures({ captures, language }: { captures: Capture[]; language
             <video controls muted playsInline preload="none" poster={captureReduite(c)} width={c.largeur} height={c.hauteur} aria-label={c[language]}>
               <source src={assetUrl(c.video)} type="video/mp4" />
             </video>
+          ) : null}
+          {c.video ? (
+            // À l'impression, la vidéo est remplacée par son affiche.
+            <img className="r-capture__impression" src={captureReduite(c)} alt="" width={c.largeur} height={c.hauteur} />
           ) : (
             <a href={assetUrl(c.src)} target="_blank" rel="noopener noreferrer" aria-label={`${t.ouvrir} : ${c[language]}`}>
               <img

@@ -22,6 +22,8 @@ const TEXTES = {
     codePrive: 'Code privé (projet d’école) : je le montre en entretien',
     codeEntreprise: 'Mission en entreprise : configuration et résultats détaillés restent confidentiels',
     demo: 'Voir le site',
+    imprimer: 'Imprimer ou enregistrer en PDF',
+    impression: 'Dossier extrait du portfolio de Benoît Maillot · étudiant Epitech La Réunion, en recherche de stage du 5 avril au 31 juillet 2027',
     precedent: 'Dossier précédent',
     suivant: 'Dossier suivant',
     sections: { contexte: 'Contexte', role: 'Mon rôle', realisations: 'Ce que j’ai fait', resultats: 'Résultats' },
@@ -38,6 +40,8 @@ const TEXTES = {
     codePrive: 'Private code (school project): I can walk you through it in an interview',
     codeEntreprise: 'Company assignment: detailed configuration and results stay confidential',
     demo: 'Visit the site',
+    imprimer: 'Print or save as PDF',
+    impression: 'Case file from Benoît Maillot’s portfolio · Epitech student in La Réunion, looking for an internship from 5 April to 31 July 2027',
     precedent: 'Previous case',
     suivant: 'Next case',
     sections: { contexte: 'Context', role: 'My role', realisations: 'What I did', resultats: 'Results' },
@@ -72,6 +76,11 @@ export default function ProjectDetail() {
   const suivant = index >= 0 && index < liste.length - 1 ? liste[index + 1] : null;
   const titre = (p: Projet) => traduire<TexteProjet>(p, language).title;
 
+  const titreDocument = project ? titre(project) : undefined;
+  useEffect(() => {
+    if (titreDocument) document.title = `${titreDocument} | Benoît Maillot`;
+  }, [titreDocument]);
+
   if (etat === 'erreur') return <Introuvable />;
 
   const texte = project ? traduire<TexteProjet>(project, language) : null;
@@ -80,12 +89,18 @@ export default function ProjectDetail() {
   return (
     <div className="rapport">
       <main className="wrap" style={{ paddingTop: 48, paddingBottom: 96, maxWidth: 960 }}>
-        <Link to="/#dossiers" className="r-btn" style={{ marginBottom: 48 }} viewTransition>{t.retour}</Link>
+        <Link to="/#dossiers" className="r-btn r-imprimer-non" style={{ marginBottom: 48 }} viewTransition>{t.retour}</Link>
 
         {etat === 'chargement' && <p className="r-etat" role="status">{t.chargement}</p>}
 
         {etat === 'ok' && project && texte && (
           <article>
+            {/* Visible seulement à l'impression : qui, comment me joindre, d'où vient la page. */}
+            <p className="r-impression">
+              {t.impression}
+              <br />
+              benoit.maillot@epitech.eu · https://ben97100.github.io/portfolio/project/{project.id}
+            </p>
             <p className="r-kicker" style={{ marginBottom: 24 }}>{t.dossier} · {project.id}</p>
             <h1 className="display" style={{ fontSize: 'clamp(56px, 9vw, 120px)', lineHeight: 1.02, margin: 0 }}>{texte.title}</h1>
             <p className="r-lead" style={{ maxWidth: 760 }}>{texte.description}</p>
@@ -144,12 +159,13 @@ export default function ProjectDetail() {
               {project.link && project.link !== '#' && (
                 <a className="r-btn" href={project.link} target="_blank" rel="noopener noreferrer">{t.demo}</a>
               )}
+              <button type="button" className="r-btn" onClick={() => window.print()}>{t.imprimer}</button>
             </div>
           </article>
         )}
 
         {etat === 'ok' && (precedent || suivant) && (
-          <nav aria-label={`${t.precedent} / ${t.suivant}`} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 16, marginTop: 72, paddingTop: 24, borderTop: '2px solid var(--encre)' }}>
+          <nav className="r-imprimer-non" aria-label={`${t.precedent} / ${t.suivant}`} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 16, marginTop: 72, paddingTop: 24, borderTop: '2px solid var(--encre)' }}>
             {precedent ? <Link className="r-btn" to={`/project/${precedent.id}`} viewTransition>← {titre(precedent)}</Link> : <span />}
             {suivant && <Link className="r-btn" to={`/project/${suivant.id}`} viewTransition>{titre(suivant)} →</Link>}
           </nav>
