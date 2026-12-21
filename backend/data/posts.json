@@ -1,19 +1,90 @@
 [
   {
-    "id": "welcome-to-my-blog",
-    "date": "2026-05-20",
-    "author": "Benoit Maillot",
-    "cover": "assets/blog/cover1.jpg",
-    "tags": ["Portfolio", "React", "Node.js"],
+    "id": "bilan-exegol",
+    "date": "2026-10-01",
+    "author": "Benoît Maillot",
+    "cover": "",
+    "tags": [
+      "CTF",
+      "Exegol",
+      "Boot2Root",
+      "Méthodologie"
+    ],
     "fr": {
-      "title": "Bienvenue sur mon nouveau blog",
-      "summary": "Découvrez les coulisses de la création de ce portfolio, de l'idée initiale au déploiement d'une application full-stack.",
-      "content": "### Le point de départ\n\nTout a commencé avec une simple consigne : créer un portfolio. Mais je voulais aller plus loin qu'une simple page statique. L'objectif était de construire une application web complète, dynamique et maintenable, qui pourrait me servir de vitrine mais aussi de terrain de jeu pour expérimenter.\n\n### Les choix technologiques\n\n*   **Frontend :** J'ai choisi **React** avec **Vite** pour sa rapidité et son écosystème riche. **Tailwind CSS** s'est imposé pour le style, permettant de créer un design sur mesure de manière très efficace.\n*   **Backend :** **Node.js** avec **Express** a été une évidence pour créer une API REST simple et performante. Pas besoin de plus pour ce projet.\n\n### Les fonctionnalités clés\n\n1.  **Gestion de contenu dynamique :** Toutes les données (projets, compétences, et maintenant articles) sont servies par l'API. Cela signifie que pour ajouter un projet, je n'ai qu'à modifier un fichier JSON sur le serveur.\n2.  **Multilingue :** Le site est disponible en plusieurs langues, avec un système de contexte React simple mais efficace.\n3.  **Formulaire de contact fonctionnel :** Une fonctionnalité backend classique qui envoie un e-mail via Nodemailer.\n\nCeci n'est que le début. J'ai prévu d'ajouter des tests, d'optimiser les performances et peut-être même de connecter le backend à une vraie base de données. Restez à l'écoute !"
+      "title": "Exegol : 1er de La Réunion de ma promo",
+      "summary": "Bilan du CTF Exegol : 20 write-ups, 4 familles de challenges et la méthode qui m'a permis de finir premier de La Réunion dans ma promotion.",
+      "content": "## Le contexte\n\nExegol est le module de cybersécurité offensive d'Epitech (B-SPE-321), organisé comme un CTF : chaque machine cache un `user.txt`, parfois un `root.txt`, et chaque flag rapporte des points selon sa difficulté.\n\n**J'ai terminé premier de La Réunion dans ma promotion.**\n\n## Ce que j'ai résolu\n\nJ'ai rédigé un write-up pour chaque flag obtenu : **20 au total**, répartis sur quatre familles.\n\n| Famille | Exemples | Ce qu'on y apprend |\n| --- | --- | --- |\n| Injection | Batman's Secret, Marvel vs DC, Year 5739, Fun With Functional | Lire le code d'un service, trouver où une entrée utilisateur devient une commande ou un chemin |\n| Cracking | Yer a Wizard, Mefferts, Musa Troglodytarum, The Very Best | Récupérer des identifiants, pivoter d'un compte à l'autre, escalader jusqu'à root |\n| Reverse | Jörmungandr | Décompiler du Python compilé et des exécutables PyInstaller, comprendre un protocole maison |\n| Fuzzing | Grandline, H4ck3rz, Toss a Coin | Faire parler un service inconnu en variant méthodiquement ses entrées |\n\n## Ma méthode\n\n1. **Reconnaissance d'abord, toujours.** Scan rapide des ports, puis versions et scripts NSE. Quand les versions sont récentes, je cherche une erreur de configuration ou de contenu plutôt qu'une CVE.\n2. **Tout noter.** Chaque write-up est un journal exhaustif : commandes, sorties, fausses pistes. Relire ses notes débloque souvent la suite.\n3. **Prendre l'histoire au sérieux.** Les thèmes (Pokémon, mythologie nordique, Batman) ne sont pas décoratifs : ils orientent les mots de passe, les noms de fichiers et les wordlists.\n4. **Penser escalade dès le premier shell.** `sudo -l`, fichiers inscriptibles, historiques non nettoyés, services internes : la moitié des root se trouvent là.\n\n## Ce que j'en retire\n\nLes failles les plus rentables étaient rarement exotiques : un service qui fait confiance à une entrée, une règle `sudo` trop large, un mot de passe réutilisé. C'est exactement ce que je cherche aussi à détecter côté défense, comme sur [Sentinel X](/project/sentinel-x).\n\n> Les write-ups complets restent privés : ils contiennent les flags et les solutions d'un CTF réutilisé par les promotions suivantes. Les rapports publiés ici décrivent la démarche, pas la réponse."
     },
     "en": {
-      "title": "Welcome to my new blog",
-      "summary": "Discover the behind-the-scenes of creating this portfolio, from the initial idea to deploying a full-stack application.",
-      "content": "### The starting point\n\nIt all started with a simple instruction: create a portfolio. But I wanted to go beyond a simple static page. The goal was to build a complete, dynamic, and maintainable web application that could serve as my showcase but also as a playground for experimentation.\n\n### Technological choices\n\n*   **Frontend:** I chose **React** with **Vite** for its speed and rich ecosystem. **Tailwind CSS** was a natural choice for styling, allowing for the creation of a custom design very efficiently.\n*   **Backend:** **Node.js** with **Express** was the obvious choice for creating a simple and performant REST API. Nothing more was needed for this project.\n\n### Key features\n\n1.  **Dynamic Content Management:** All data (projects, skills, and now articles) are served by the API. This means that to add a project, I only need to modify a JSON file on the server.\n2.  **Multilingual:** The site is available in several languages, with a simple but effective React context system.\n3.  **Functional Contact Form:** A classic backend feature that sends an email via Nodemailer.\n\nThis is just the beginning. I plan to add tests, optimize performance, and maybe even connect the backend to a real database. Stay tuned!"
+      "title": "Exegol: 1st in Réunion Island in my class",
+      "summary": "Wrap-up of the Exegol CTF: 20 write-ups, 4 challenge families and the method that made me first in Réunion Island in my class.",
+      "content": "## Context\n\nExegol is Epitech's offensive security module (B-SPE-321), run as a CTF: each machine hides a `user.txt`, sometimes a `root.txt`, and each flag is worth points depending on its difficulty.\n\n**I finished first in Réunion Island in my class.**\n\n## What I solved\n\nI wrote a write-up for every flag I captured: **20 in total**, across four families.\n\n| Family | Examples | What it teaches |\n| --- | --- | --- |\n| Injection | Batman's Secret, Marvel vs DC, Year 5739, Fun With Functional | Read a service's code, find where user input becomes a command or a path |\n| Cracking | Yer a Wizard, Mefferts, Musa Troglodytarum, The Very Best | Recover credentials, pivot between accounts, escalate to root |\n| Reverse | Jörmungandr | Decompile compiled Python and PyInstaller binaries, understand a custom protocol |\n| Fuzzing | Grandline, H4ck3rz, Toss a Coin | Make an unknown service talk by varying its inputs methodically |\n\n## My method\n\n1. **Recon first, always.** Fast port scan, then versions and NSE scripts. When versions are recent, look for a configuration or content mistake rather than a CVE.\n2. **Write everything down.** Each write-up is an exhaustive log: commands, outputs, dead ends. Re-reading notes often unlocks the next step.\n3. **Take the story seriously.** Themes (Pokémon, Norse mythology, Batman) are not decoration: they hint at passwords, file names and wordlists.\n4. **Think escalation from the first shell.** `sudo -l`, writable files, uncleaned histories, internal services: half of the roots are there.\n\n## Takeaways\n\nThe most rewarding flaws were rarely exotic: a service trusting its input, an overly broad `sudo` rule, a reused password. That is exactly what I also try to detect on the defensive side, as in [Sentinel X](/project/sentinel-x).\n\n> Full write-ups stay private: they contain the flags and solutions of a CTF reused by later classes. Reports published here describe the approach, not the answer."
+    }
+  },
+  {
+    "id": "the-very-best-boot2root",
+    "date": "2026-09-29",
+    "author": "Benoît Maillot",
+    "cover": "",
+    "tags": [
+      "Boot2Root",
+      "WordPress",
+      "Stéganographie",
+      "Escalade de privilèges"
+    ],
+    "fr": {
+      "title": "The Very Best : d'un WordPress mal durci jusqu'à root",
+      "summary": "Un boot2root complet en quatre pivots : virtual host caché, WordPress trop permissif, stéganographie, puis une règle sudo qui exécute Nmap.",
+      "content": "**Catégorie :** Cracking · **Difficulté :** moyenne · **Objectifs :** `user.txt` puis `root.txt`\n\n## La chaîne d'attaque\n\n1. **Le virtual host caché.** Le serveur web n'affiche le vrai site que sous le bon nom de domaine. Les en-têtes et les liens internes renvoyés par le serveur le trahissent.\n2. **WordPress, porte d'entrée.** L'API REST publique de WordPress liste les noms d'utilisateurs par défaut. Une installation qui autorise l'envoi de thèmes ou d'extensions permet ensuite d'exécuter du code sur le serveur : premier shell.\n3. **Le pivot par stéganographie.** Un historique bash non nettoyé et un mot de passe réutilisé mènent à une image. Le thème du challenge (Pokémon) a permis de cibler la recherche du mot de passe au lieu d'essayer une wordlist générique. L'image cachait les identifiants SSH d'un autre compte.\n4. **Root grâce à Nmap.** Le compte pouvait lancer un script en root via `sudo`, sans restriction d'arguments. Or Nmap exécute des scripts Lua avec son option `--script` : une fonctionnalité légitime devient une exécution de commandes en root.\n\n## Ce que ça m'a appris\n\n- Aucune étape n'est une faille spectaculaire. C'est l'**enchaînement** de petites négligences qui donne root.\n- Une règle `sudo` doit limiter **les arguments**, pas seulement le programme.\n- Côté défense : désactiver l'énumération des utilisateurs WordPress, interdire l'envoi de code depuis l'administration et nettoyer les historiques sont des mesures simples qui cassent toute la chaîne."
+    },
+    "en": {
+      "title": "The Very Best: from a weak WordPress to root",
+      "summary": "A full boot2root in four pivots: hidden virtual host, over-permissive WordPress, steganography, then a sudo rule that runs Nmap.",
+      "content": "**Category:** Cracking · **Difficulty:** medium · **Goals:** `user.txt` then `root.txt`\n\n## Attack chain\n\n1. **The hidden virtual host.** The web server only serves the real site under the right domain name. Headers and internal links returned by the server give it away.\n2. **WordPress as the entry point.** WordPress's public REST API lists usernames by default. An install allowing theme or plugin uploads then lets you run code on the server: first shell.\n3. **Pivot through steganography.** An uncleaned bash history and a reused password lead to an image. The challenge theme (Pokémon) helped target the password search instead of trying a generic wordlist. The image hid another account's SSH credentials.\n4. **Root through Nmap.** The account could run a script as root through `sudo`, with no argument restriction. Nmap runs Lua scripts with its `--script` option: a legitimate feature becomes root command execution.\n\n## Takeaways\n\n- No step is a spectacular flaw. The **chain** of small oversights is what gives root.\n- A `sudo` rule must restrict **arguments**, not only the program.\n- Defensive side: disabling WordPress user enumeration, forbidding code uploads from the admin panel and cleaning histories are simple measures that break the whole chain."
+    }
+  },
+  {
+    "id": "marvel-vs-dc-lfi-rce",
+    "date": "2026-09-27",
+    "author": "Benoît Maillot",
+    "cover": "",
+    "tags": [
+      "Injection",
+      "LFI",
+      "PHP",
+      "GTFOBins"
+    ],
+    "fr": {
+      "title": "Marvel vs DC : d'une inclusion de fichier à l'exécution de code",
+      "summary": "Comment un paramètre de page mal filtré mène à une exécution de code grâce aux filter chains PHP, puis à root via une règle sudo sur un programme anodin.",
+      "content": "**Catégorie :** Injection · **Difficulté :** moyenne · **Deux parties**\n\n## La faille\n\nLe site choisissait la page à afficher via un paramètre d'URL. Le filtre censé l'empêcher de lire d'autres fichiers vérifiait seulement la présence d'un mot dans la valeur : un contrôle par sous-chaîne, donc contournable. Résultat : une **inclusion de fichier local (LFI)**.\n\n## De la lecture à l'exécution\n\nUne LFI en PHP ne permet pas seulement de lire des fichiers. Avec les **PHP filter chains** (le wrapper `php://filter` enchaîné, outillé par le générateur publié par Synacktiv), on fabrique de toutes pièces le contenu inclus, et donc du code PHP exécuté par le serveur. L'automatisation en Python a rendu l'exploitation reproductible.\n\n## L'escalade\n\nL'utilisateur du serveur web pouvait lancer `/usr/bin/file` en root sans mot de passe. Ça paraît inoffensif, mais **GTFOBins** documente comment ce programme permet de lire n'importe quel fichier. Dans la deuxième partie, l'énumération de `/root` était bloquée : il a fallu déduire le chemin du fichier visé, puis le tester directement.\n\n## Ce que ça m'a appris\n\n- Un filtre par liste noire ou par sous-chaîne n'est pas une validation : il faut une **liste blanche** des pages autorisées.\n- « Lire un fichier » et « exécuter du code » sont souvent la même faille en PHP.\n- Avant d'accorder un programme en `sudo`, vérifier sa fiche GTFOBins."
+    },
+    "en": {
+      "title": "Marvel vs DC: from file inclusion to code execution",
+      "summary": "How a poorly filtered page parameter leads to code execution through PHP filter chains, then to root via a sudo rule on a harmless-looking program.",
+      "content": "**Category:** Injection · **Difficulty:** medium · **Two parts**\n\n## The flaw\n\nThe site picked the page to display from a URL parameter. The filter meant to stop it from reading other files only checked whether a word appeared in the value: a substring check, hence bypassable. Result: a **local file inclusion (LFI)**.\n\n## From reading to execution\n\nIn PHP, an LFI does more than read files. With **PHP filter chains** (the chained `php://filter` wrapper, tooled by the generator published by Synacktiv), you build the included content from scratch, and therefore PHP code run by the server. Automating it in Python made the exploit reproducible.\n\n## Escalation\n\nThe web server user could run `/usr/bin/file` as root without a password. It looks harmless, but **GTFOBins** documents how this program can read any file. In the second part, listing `/root` was blocked: the target path had to be inferred, then tested directly.\n\n## Takeaways\n\n- A blocklist or substring filter is not validation: use an **allowlist** of permitted pages.\n- In PHP, \"reading a file\" and \"running code\" are often the same flaw.\n- Before granting a program through `sudo`, check its GTFOBins entry."
+    }
+  },
+  {
+    "id": "jormungandr-reverse",
+    "date": "2026-09-26",
+    "author": "Benoît Maillot",
+    "cover": "",
+    "tags": [
+      "Reverse",
+      "Python",
+      "PyInstaller",
+      "Désérialisation"
+    ],
+    "fr": {
+      "title": "Jörmungandr : reverse de Python compilé et désérialisation dangereuse",
+      "summary": "Des données binaires cachées sur un FTP anonyme, un objet pickle, du bytecode Python à décompiler et une escalade par désérialisation non sûre.",
+      "content": "**Catégorie :** Reverse / Cracking · **Difficulté :** moyenne · **Thème :** mythologie nordique\n\n## Partie 1 : l'accès utilisateur\n\n- Le serveur FTP acceptait les **connexions anonymes**. Un simple `ls` ne montrait qu'un poème ; `ls -la` révélait un fichier caché.\n- Ce fichier était du texte binaire : une fois reconverti en octets, il s'agissait d'un **objet pickle Python** contenant des fragments indexés.\n- Remis dans l'ordre, les fragments donnaient des identifiants SSH. Sur la machine, un fichier Python **compilé (`.pyc`)** à décompiler permettait de pivoter vers le compte suivant.\n\n## Partie 2 : root\n\n- Un service réseau interne, non exposé, n'était joignable que depuis la machine.\n- Son client était un exécutable **PyInstaller** : extraction, puis décompilation pour comprendre le protocole.\n- Le service, lancé en root via `sudo`, **désérialisait du pickle** reçu de l'utilisateur. Or désérialiser du pickle revient à exécuter du code : c'est une escalade directe.\n- Dernier piège : un nom de fichier contenant des **caractères invisibles**, contourné en les affichant (`ls -Q`) puis avec un motif glob.\n\n## Ce que ça m'a appris\n\n- `pickle` ne doit **jamais** charger des données non fiables : il faut un format de données pur comme JSON.\n- Compiler du Python ne le protège pas : `.pyc` et PyInstaller se décompilent en quelques minutes.\n- Toujours lister les fichiers cachés et se méfier des noms de fichiers qui « ont l'air » normaux."
+    },
+    "en": {
+      "title": "Jörmungandr: reversing compiled Python and unsafe deserialisation",
+      "summary": "Binary data hidden on an anonymous FTP, a pickle object, Python bytecode to decompile and an escalation through unsafe deserialisation.",
+      "content": "**Category:** Reverse / Cracking · **Difficulty:** medium · **Theme:** Norse mythology\n\n## Part 1: user access\n\n- The FTP server allowed **anonymous logins**. A plain `ls` only showed a poem; `ls -la` revealed a hidden file.\n- That file was binary text: converted back to bytes, it was a **Python pickle object** holding indexed fragments.\n- Put back in order, the fragments gave SSH credentials. On the machine, a **compiled Python file (`.pyc`)** to decompile allowed pivoting to the next account.\n\n## Part 2: root\n\n- An internal network service, not exposed, was only reachable from the machine.\n- Its client was a **PyInstaller** executable: extraction, then decompilation to understand the protocol.\n- The service, run as root through `sudo`, **deserialised pickle** sent by the user. Deserialising pickle means running code: a direct escalation.\n- Last trap: a file name with **invisible characters**, handled by displaying them (`ls -Q`) and then using a glob pattern.\n\n## Takeaways\n\n- `pickle` must **never** load untrusted data: use a pure data format such as JSON.\n- Compiling Python does not protect it: `.pyc` and PyInstaller decompile in minutes.\n- Always list hidden files and distrust file names that \"look\" normal."
     }
   }
 ]

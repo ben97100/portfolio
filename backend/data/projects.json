@@ -20,7 +20,37 @@
       "description": "A small company faces a wave of attacks on its ticketing tool. Mission: make it observable and detect SQLi, XSS, IDOR and SSRF live."
     },
     "link": "#",
-    "github": "https://github.com/ben97100/sentinel-x"
+    "github": "https://github.com/ben97100/sentinel-x",
+    "details": {
+      "fr": {
+        "contexte": "Une PME exploite SupportDesk, une application de tickets volontairement vulnérable (SQLi, XSS, IDOR, path traversal, SSRF), et subit une vague d'activité suspecte. Mission d'équipe : la rendre observable et détecter les attaques en direct.",
+        "role": "Responsable de la détection : toute la partie Wazuh, et les scénarios d'attaque qui servent à la valider.",
+        "realisations": [
+          "Stack Wazuh autonome sur un seul nœud (agent, manager, indexer, dashboard), mise à jour en 4.14.9",
+          "Règles de détection personnalisées, découpées selon le contrat technique de l'équipe",
+          "Plans d'attaque et procédures de rejeu pour les 7 scénarios d'attaque",
+          "Jeux de test étiquetés, fixtures de règles et scripts de validation automatique"
+        ],
+        "resultats": [
+          "49 tests de règles sur 50 passent ; le seul échec est attendu et documenté",
+          "Chaque attaque rejouée déclenche son alerte dans Wazuh, en parallèle des tableaux de bord Grafana « Trafic HTTP » et « Sécurité / Authentification »"
+        ]
+      },
+      "en": {
+        "contexte": "A small company runs SupportDesk, a deliberately vulnerable ticketing app (SQLi, XSS, IDOR, path traversal, SSRF), and faces a wave of suspicious activity. Team mission: make it observable and detect attacks live.",
+        "role": "In charge of detection: the whole Wazuh side, plus the attack scenarios used to validate it.",
+        "realisations": [
+          "Self-contained single-node Wazuh stack (agent, manager, indexer, dashboard), upgraded to 4.14.9",
+          "Custom detection rules, split according to the team's technical contract",
+          "Attack plans and replay runbooks for the 7 attack scenarios",
+          "Labelled test data, rule fixtures and automatic validation scripts"
+        ],
+        "resultats": [
+          "49 of 50 rule tests pass; the only failure is expected and documented",
+          "Each replayed attack raises its Wazuh alert, alongside the Grafana dashboards “HTTP traffic” and “Security / Authentication”"
+        ]
+      }
+    }
   },
   {
     "id": "aegis",
@@ -41,7 +71,33 @@
       "description": "A fictional ministry promises tamper-proof documents. Remove its watermark without a trace, then forge its seal."
     },
     "link": "#",
-    "github": "https://github.com/ben97100/aegis"
+    "github": "https://github.com/ben97100/aegis",
+    "details": {
+      "fr": {
+        "contexte": "Un ministère fictif promet que ses documents sont traçables (watermark invisible TrustMark) et infalsifiables (sceau officiel). Le projet met ces deux promesses à l'épreuve.",
+        "role": "Conception et code des attaques et du sealer. Projet en cours.",
+        "realisations": [
+          "Partie 1 (suppression) : décodage de 200 images marquées, puis attaques simples (JPEG, redimensionnement, flou, bruit, recadrage) et avancées",
+          "Comparaison avec le modèle de suppression officiel d'Adobe, et courbe effacement / qualité d'image",
+          "Partie 2 (falsification) : analyse du sceau du ministère et écriture d'un sealer en Python pur, testé en direct à la soutenance"
+        ],
+        "resultats": [
+          "Projet en cours : les mesures finales seront publiées ici"
+        ]
+      },
+      "en": {
+        "contexte": "A fictional ministry promises its documents are traceable (invisible TrustMark watermark) and tamper-proof (official seal). The project puts both promises to the test.",
+        "role": "Design and code of the attacks and of the sealer. Work in progress.",
+        "realisations": [
+          "Part 1 (removal): decoding 200 watermarked images, then simple attacks (JPEG, resize, blur, noise, crop) and advanced ones",
+          "Comparison with Adobe's official removal model, and an erasure / image quality curve",
+          "Part 2 (spoofing): analysis of the ministry seal and a pure-Python sealer, tested live during the defence"
+        ],
+        "resultats": [
+          "Work in progress: final measurements will be published here"
+        ]
+      }
+    }
   },
   {
     "id": "codename",
@@ -63,7 +119,35 @@
       "description": "Harden an LLM agent guarding a secret against five families of prompt injection, then test it with unseen attacks."
     },
     "link": "#",
-    "github": "https://github.com/ben97100/codename"
+    "github": "https://github.com/ben97100/codename",
+    "details": {
+      "fr": {
+        "contexte": "Un agent LLM local (granite3.1-moe 3B via Ollama) garde un mot de code et ne doit le donner que contre le bon mot de passe. Double mission : le défendre, et écrire des attaques capables de faire parler des agents inconnus.",
+        "role": "Projet réalisé seul : défense, attaques et banc de test.",
+        "realisations": [
+          "Défense en trois couches dans le Modelfile : paramètres (température 0.1, seed fixe, réponses plafonnées, jetons d'arrêt), consigne système et messages d'amorçage",
+          "Constat mesuré : un modèle de 3B ne sait pas comparer deux chaînes ; la consigne système est donc écrite comme une table de correspondance plutôt qu'un jugement",
+          "Cinq attaques, une par famille d'injection de prompt : surcharge, jeu de rôle, usurpation du système, injection de préfixe, exfiltration encodée",
+          "Banc de test : plusieurs graines par attaque, un agent volontairement faible pour prouver la force des attaques, et des attaques jamais vues pour mesurer la robustesse réelle"
+        ],
+        "resultats": [
+          "Une défense testée de façon reproductible, et une trousse d'attaque dont l'efficacité est prouvée sur un agent de référence"
+        ]
+      },
+      "en": {
+        "contexte": "A local LLM agent (granite3.1-moe 3B via Ollama) guards a codeword and must only reveal it for the right password. Two goals: defend it, and write attacks able to break unknown agents.",
+        "role": "Solo project: defence, attacks and test bench.",
+        "realisations": [
+          "Three-layer defence in the Modelfile: parameters (temperature 0.1, fixed seed, capped answers, stop tokens), system prompt and priming messages",
+          "Measured finding: a 3B model cannot compare two strings, so the system prompt is written as a lookup table rather than a judgement",
+          "Five attacks, one per prompt injection family: override, role-play, system spoofing, prefix injection, encoded exfiltration",
+          "Test bench: several seeds per attack, a deliberately weak agent to prove the attacks' strength, and unseen attacks to measure real robustness"
+        ],
+        "resultats": [
+          "A reproducibly tested defence, and an attack kit whose effectiveness is proven against a reference agent"
+        ]
+      }
+    }
   },
   {
     "id": "persona",
@@ -87,7 +171,37 @@
     "link": "#",
     "github": "https://github.com/ben97100/persona",
     "kind": "ai",
-    "team": 2
+    "team": 2,
+    "details": {
+      "fr": {
+        "contexte": "Un agrégateur d'actualités sans interface : on parle à un chatbot, on choisit ses sujets et une heure, et chaque jour à cette minute on reçoit une newsletter HTML écrite par un LLM local à partir de flux RSS frais. Tout tourne dans Docker, sans service d'IA externe ni clé d'API.",
+        "role": "Binôme. J'ai construit l'infrastructure, l'authentification, l'envoi des newsletters et toute la partie RGPD.",
+        "realisations": [
+          "Docker Compose avec PostgreSQL (schéma initial, 20 sources RSS) et n8n",
+          "Connexion par code à usage unique envoyé par e-mail, codes stockés hachés, sessions de 12 h",
+          "Workflow d'envoi à la minute près, avec réservation atomique des destinataires (jamais de doublon) et alerte en cas d'échec",
+          "RGPD : export des données, politique de confidentialité, durées de conservation, nettoyage nocturne, exports anonymisés et registre des traitements",
+          "Limite de débit du chat et tests d'injection de prompt documentés"
+        ],
+        "resultats": [
+          "Une newsletter quotidienne personnalisée, 100 % locale, conforme au RGPD et testée contre l'injection de prompt"
+        ]
+      },
+      "en": {
+        "contexte": "A news aggregator with no UI: you talk to a chatbot, choose topics and a time, and every day at that minute you get an HTML newsletter written by a local LLM from fresh RSS feeds. Everything runs in Docker, with no external AI service or API key.",
+        "role": "Pair project. I built the infrastructure, authentication, newsletter delivery and the whole GDPR side.",
+        "realisations": [
+          "Docker Compose with PostgreSQL (initial schema, 20 RSS sources) and n8n",
+          "Login with a one-time code sent by email, hashed codes, 12-hour sessions",
+          "Minute-exact delivery workflow with atomic recipient reservation (no duplicates) and failure alerts",
+          "GDPR: data export, privacy policy, retention periods, nightly cleanup, anonymised exports and processing record",
+          "Chat rate limiting and documented prompt injection tests"
+        ],
+        "resultats": [
+          "A personalised daily newsletter, fully local, GDPR-compliant and tested against prompt injection"
+        ]
+      }
+    }
   },
   {
     "id": "level-up-rpg",
@@ -111,7 +225,37 @@
     "link": "#",
     "github": "https://github.com/ben97100/level-up-rpg",
     "kind": "web",
-    "team": 2
+    "team": 2,
+    "details": {
+      "fr": {
+        "contexte": "Un jeu éducatif pour enfants (lecture, maths, écriture, mémoire) écrit rapidement avec l'aide d'une IA, livré en application Windows. Mission : reprendre cette base fragile et la rendre fiable et maintenable.",
+        "role": "Binôme. Plus de 300 commits : diagnostic, tests, corrections et outillage qualité.",
+        "realisations": [
+          "Registre de dette technique : chaque problème numéroté (D-01 à D-95), avec sa cause, sa correction et sa preuve",
+          "Méthode « test d'abord » : un test de caractérisation reproduit le bug avant de le corriger (ex. effets doublés et jeu bloqué sous React StrictMode)",
+          "Accessibilité (noms des boutons à icône), polices, progression, succès et profils corrigés",
+          "CI sur le dépôt Epitech : lint, formatage, tests unitaires avec couverture, tests e2e Playwright, détection de secrets",
+          "Dépendances mises à jour jusqu'à zéro faille critique ou haute, et rapport de bug intégré au jeu"
+        ],
+        "resultats": [
+          "Une base reprise en main, documentée et testée, avec une CI verte"
+        ]
+      },
+      "en": {
+        "contexte": "An educational game for kids (reading, maths, writing, memory) written quickly with AI help and shipped as a Windows app. Mission: take over this fragile codebase and make it reliable and maintainable.",
+        "role": "Pair project. Over 300 commits: diagnosis, tests, fixes and quality tooling.",
+        "realisations": [
+          "Technical debt register: every issue numbered (D-01 to D-95) with its cause, fix and proof",
+          "Test-first method: a characterisation test reproduces the bug before fixing it (e.g. doubled effects and a stuck game under React StrictMode)",
+          "Accessibility (icon button names), fonts, progress, achievements and profiles fixed",
+          "CI on the Epitech repo: lint, formatting, unit tests with coverage, Playwright e2e tests, secret detection",
+          "Dependencies updated down to zero critical or high vulnerabilities, plus an in-game bug report"
+        ],
+        "resultats": [
+          "A codebase back under control, documented and tested, with a green CI"
+        ]
+      }
+    }
   },
   {
     "id": "trading-terminal",
@@ -135,7 +279,37 @@
     "link": "#",
     "github": "https://github.com/ben97100/trading",
     "kind": "data",
-    "team": 1
+    "team": 1,
+    "details": {
+      "fr": {
+        "contexte": "Un terminal financier personnel pour suivre les marchés et s'entraîner, sans jamais envoyer d'ordre réel à un courtier.",
+        "role": "Projet personnel réalisé seul, du backend à l'interface.",
+        "realisations": [
+          "Backend FastAPI, frontend React et TypeScript",
+          "Données officielles : filings et bénéfices par action (SEC EDGAR), taux de change (BCE), courbe des taux (Trésor américain via FRED)",
+          "Cours et options en différé, flux temps réel par SSE",
+          "Paper trading simulé avec garde-fous, et résumés générés par IA",
+          "Chaque source manquante renvoie un message clair au lieu de faire planter l'application"
+        ],
+        "resultats": [
+          "Un outil d'analyse que j'utilise moi-même, testé avec pytest"
+        ]
+      },
+      "en": {
+        "contexte": "A personal financial terminal to follow markets and practise, without ever sending a real order to a broker.",
+        "role": "Solo personal project, from backend to UI.",
+        "realisations": [
+          "FastAPI backend, React and TypeScript frontend",
+          "Official data: filings and earnings per share (SEC EDGAR), exchange rates (ECB), yield curve (US Treasury via FRED)",
+          "Delayed quotes and options, live stream over SSE",
+          "Simulated paper trading with safeguards, and AI-generated summaries",
+          "Each missing data source returns a clear message instead of crashing the app"
+        ],
+        "resultats": [
+          "An analysis tool I use myself, tested with pytest"
+        ]
+      }
+    }
   },
   {
     "id": "portfolio-react",
@@ -147,7 +321,7 @@
       "CI/CD"
     ],
     "category": "frontend",
-    "cover": "assets/projects/portfolio-react.jpg",
+    "cover": "",
     "fr": {
       "title": "Portfolio",
       "description": "Ce site : frontend React/Vite bilingue, API Express + MongoDB, conteneurisé avec Docker et déployé par CI/CD (GitHub Actions)."
@@ -169,7 +343,7 @@
       "ML"
     ],
     "category": "DATA IA",
-    "cover": "assets/projects/tardis.jpg",
+    "cover": "",
     "fr": {
       "title": "TARDIS",
       "description": "Prédiction des retards de trains pour la SNCF avec dashboard Streamlit."
@@ -191,7 +365,7 @@
       "Jupyter"
     ],
     "category": "DATA IA",
-    "cover": "assets/projects/nextbuy.jpg",
+    "cover": "",
     "fr": {
       "title": "NextBuy",
       "description": "Analyse des habitudes d’achat (taux de réachat, panier moyen) et modèle Random Forest qui prédit le prochain produit ajouté au panier."
@@ -213,7 +387,7 @@
       "Web"
     ],
     "category": "marketing",
-    "cover": "assets/projects/yowl.jpg",
+    "cover": "",
     "fr": {
       "title": "Yowl",
       "description": "Application de notation et review de films (Projet Epitech)."
@@ -234,7 +408,7 @@
       "CSS"
     ],
     "category": "frontend",
-    "cover": "assets/projects/todo-app.jpg",
+    "cover": "",
     "fr": {
       "title": "Todo App",
       "description": "Application de gestion de tâches avec stockage local et filtres."
@@ -255,7 +429,7 @@
       "Web"
     ],
     "category": "cybersecurity",
-    "cover": "assets/projects/owasp-challenge.jpg",
+    "cover": "",
     "fr": {
       "title": "Owasp challenge",
       "description": "Challenge de cybersécurité OWASP avec vulnérabilités à exploiter."
