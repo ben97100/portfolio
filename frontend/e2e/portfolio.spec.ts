@@ -131,7 +131,7 @@ test('mode nuit : le choix est appliqué et mémorisé', async ({ page }) => {
 
 test('dossier Sentinel X : captures réelles chargées et code privé signalé', async ({ page }) => {
   await page.goto('/project/sentinel-x');
-  const premiere = page.locator('.r-capture img').first();
+  const premiere = page.locator('.r-capture img:not(.r-capture__impression)').first();
   await expect(premiere).toBeVisible();
   expect(await premiere.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(page.getByText(/Code privé/)).toBeVisible();
