@@ -2,4 +2,4 @@
 Contact: https://github.com/ben97100/portfolio/security/advisories/new
 Expires: 2027-12-31T23:59:00.000Z
 Preferred-Languages: fr, en
-Canonical: https://friendly-umbrella-92v9jz6.pages.github.io/.well-known/security.txt
+Canonical: https://ben97100.github.io/portfolio/.well-known/security.txt

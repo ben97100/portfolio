@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/sentinel-x</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/aegis</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/codename</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/persona</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/level-up-rpg</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/trading-terminal</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/portfolio-react</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/tardis</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/nextbuy</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/yowl</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/todo-app</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://friendly-umbrella-92v9jz6.pages.github.io/project/owasp-challenge</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/sentinel-x</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/aegis</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/codename</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/persona</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/level-up-rpg</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/trading-terminal</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/portfolio-react</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/tardis</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/nextbuy</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/yowl</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/todo-app</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ben97100.github.io/portfolio/project/owasp-challenge</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url>
-    <loc>https://friendly-umbrella-92v9jz6.pages.github.io/rapport/bilan-exegol</loc>
+    <loc>https://ben97100.github.io/portfolio/rapport/bilan-exegol</loc>
     <lastmod>2026-10-01</lastmod>
   </url>
   <url>
-    <loc>https://friendly-umbrella-92v9jz6.pages.github.io/rapport/the-very-best-boot2root</loc>
+    <loc>https://ben97100.github.io/portfolio/rapport/the-very-best-boot2root</loc>
     <lastmod>2026-09-29</lastmod>
   </url>
   <url>
-    <loc>https://friendly-umbrella-92v9jz6.pages.github.io/rapport/marvel-vs-dc-lfi-rce</loc>
+    <loc>https://ben97100.github.io/portfolio/rapport/marvel-vs-dc-lfi-rce</loc>
     <lastmod>2026-09-27</lastmod>
   </url>
   <url>
-    <loc>https://friendly-umbrella-92v9jz6.pages.github.io/rapport/jormungandr-reverse</loc>
+    <loc>https://ben97100.github.io/portfolio/rapport/jormungandr-reverse</loc>
     <lastmod>2026-09-26</lastmod>
   </url>
 </urlset>
