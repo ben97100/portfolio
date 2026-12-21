@@ -10,4 +10,4 @@ export const LINKEDIN = 'https://www.linkedin.com/in/benoît-maillot-5551bb347';
 export const FLAG = 'flag{tu_as_lu_jusqu_au_bout}';
 
 // Mettre à true quand le nouveau CV (sans adresse ni téléphone) est déposé dans public/cv.pdf.
-export const CV_DISPONIBLE = false;
+export const CV_DISPONIBLE = true;

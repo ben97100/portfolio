@@ -25,6 +25,18 @@ test('la page d’accueil s’affiche sans erreur et respecte la CSP', async ({ 
   expect(erreurs).toEqual([]);
 });
 
+test('le CV public se télécharge et ne contient pas le téléphone', async ({ page, request }) => {
+  await page.goto('/');
+  const lien = page.getByRole('link', { name: /Télécharger le CV/i });
+  await expect(lien).toBeVisible();
+  const reponse = await request.get(await lien.getAttribute('href'));
+  expect(reponse.ok()).toBeTruthy();
+  expect(reponse.headers()['content-type']).toContain('application/pdf');
+  const octets = (await reponse.body()).toString('latin1');
+  expect(octets.startsWith('%PDF')).toBeTruthy();
+  expect(octets).not.toMatch(/0692/);
+});
+
 test('aucun débordement horizontal', async ({ page }) => {
   await page.goto('/');
   const largeur = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
