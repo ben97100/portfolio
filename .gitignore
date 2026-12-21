@@ -46,3 +46,9 @@ frontend/.vite/
 # Playwright
 playwright-report/
 test-results/
+
+# CV personnel (adresse, téléphone) : jamais dans le dépôt public.
+# Pour le publier sur le site, utiliser une version sans coordonnées dans frontend/public/cv.pdf.
+/CV_*.pdf
+/cv*.pdf
+/CV/
