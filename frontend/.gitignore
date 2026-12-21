@@ -58,3 +58,5 @@ dist-ssr
 *.sln
 *.sw?
 >>>>>>> 640763b5f6c1002f56ee2c854833ab0a5358584d
+lighthouse/
+.lighthouseci/

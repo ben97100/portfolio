@@ -45,6 +45,35 @@ jobs:
           grep -q 'Content-Security-Policy' dist/index.html
           test -f dist/404.html
 
+  lighthouse:
+    name: Lighthouse (accessibilité, SEO, bonnes pratiques)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      # Accessibilité, SEO et bonnes pratiques bloquent la fusion en dessous du seuil ;
+      # la performance, plus variable sur les machines de CI, ne fait qu'avertir.
+      - run: npx --yes @lhci/cli@0.18.0 autorun
+      - name: Rapports Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          path: frontend/lighthouse
+          retention-days: 7
+
   e2e:
     name: E2E (Playwright)
     runs-on: ubuntu-latest
