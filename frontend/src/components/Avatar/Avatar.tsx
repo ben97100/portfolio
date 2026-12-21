@@ -19,8 +19,8 @@ const REPLIQUES: Record<Langue, string[]> = {
 };
 
 const TEXTES = {
-  fr: { ecouter: '▶ Écouter', stop: '■ Stop', fermer: 'Fermer l’avatar', ouvrir: 'Afficher l’avatar', role: 'Avatar 3D de Benoît', bulle: 'Afficher ou masquer ce que dit l’avatar' },
-  en: { ecouter: '▶ Listen', stop: '■ Stop', fermer: 'Close the avatar', ouvrir: 'Show the avatar', role: 'Benoît’s 3D avatar', bulle: 'Show or hide what the avatar says' },
+  fr: { ecouter: '▶ Écouter', stop: '■ Stop', fermer: 'Fermer l’avatar', ouvrir: 'BM : afficher l’avatar', role: 'Avatar 3D de Benoît', bulle: 'Afficher ou masquer ce que dit l’avatar' },
+  en: { ecouter: '▶ Listen', stop: '■ Stop', fermer: 'Close the avatar', ouvrir: 'BM: show the avatar', role: 'Benoît’s 3D avatar', bulle: 'Show or hide what the avatar says' },
 };
 
 const CLE_FERME = 'avatar-ferme';

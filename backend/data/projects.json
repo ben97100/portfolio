@@ -1,5 +1,85 @@
 [
   {
+    "id": "chu-greenbone",
+    "kind": "detection",
+    "team": 1,
+    "entreprise": true,
+    "tags": [
+      "Greenbone",
+      "Docker",
+      "Debian",
+      "Lynis",
+      "ANSSI BP-028"
+    ],
+    "category": "cybersecurity",
+    "cover": "",
+    "fr": {
+      "title": "Stage CHU · Greenbone",
+      "description": "Stage de deux mois à la sécurité du CHU de La Réunion : déployer une plateforme de scan de vulnérabilités sur une VM Debian durcie, jusqu'au premier rapport de scan."
+    },
+    "en": {
+      "title": "Hospital internship · Greenbone",
+      "description": "Two-month internship in the security team of La Réunion's university hospital: deploy a vulnerability scanning platform on a hardened Debian VM, up to the first scan report."
+    },
+    "link": "#",
+    "github": "",
+    "details": {
+      "fr": {
+        "contexte": "Juin – juillet 2026, à la Direction de la Résilience et de la Sécurité de l'Information du CHU/GHT La Réunion, encadré par le RSSI. Mission : prouver par un POC qu'une plateforme de scan de vulnérabilités open source (Greenbone Community Edition) tient en environnement hospitalier, jusqu'à un premier rapport de scan.",
+        "role": "Seul sur le projet, du découpage en phases (infrastructure, durcissement, machines cibles, scans) au déploiement et à l'exploitation.",
+        "realisations": [
+          "Déploiement de Greenbone Community Edition : 22 conteneurs Docker interdépendants (base PostgreSQL, moteur de scan, interface web, flux de vulnérabilités), démarrés dans l'ordre et surveillés jusqu'à l'état « healthy »",
+          "Durcissement de la VM Debian selon le guide ANSSI BP-028 : paramètres noyau, rotation des logs, services inutiles supprimés, SSH avec double authentification",
+          "Script de démarrage qui contourne automatiquement un blocage connu entre AppArmor et Docker sur ARM64"
+        ],
+        "resultats": [
+          "Score d'audit Lynis passé de 74 à 80/100 en traitant les recommandations par ordre d'impact",
+          "Une base PostgreSQL corrompue par un arrêt brutal de la VM, diagnostiquée puis remise en service : depuis, j'applique les procédures d'arrêt à la lettre",
+          "Une méthode retenue : un POC minimal validé d'abord, le durcissement et le paramétrage ensuite"
+        ]
+      },
+      "en": {
+        "contexte": "June – July 2026, in the information security department of La Réunion's university hospital group (CHU/GHT), supervised by the CISO. Mission: prove with a POC that an open-source vulnerability scanning platform (Greenbone Community Edition) works in a hospital environment, up to a first scan report.",
+        "role": "Sole person on the project, from splitting it into phases (infrastructure, hardening, target machines, scans) to deployment and operation.",
+        "realisations": [
+          "Deployed Greenbone Community Edition: 22 interdependent Docker containers (PostgreSQL database, scan engine, web UI, vulnerability feeds), started in order and watched until “healthy”",
+          "Hardened the Debian VM following the ANSSI BP-028 guide: kernel settings, log rotation, unneeded services removed, SSH with two-factor authentication",
+          "Startup script that automatically works around a known AppArmor/Docker issue on ARM64"
+        ],
+        "resultats": [
+          "Lynis audit score raised from 74 to 80/100 by handling recommendations in order of impact",
+          "A PostgreSQL database corrupted by a hard VM shutdown, diagnosed and brought back: since then I follow shutdown procedures to the letter",
+          "A method I kept: validate a minimal POC first, then harden and tune"
+        ]
+      }
+    },
+    "mesures": {
+      "fr": {
+        "titre": "Durcissement de la VM (score Lynis)",
+        "note": "Indice de durcissement donné par l'audit Lynis, avant et après les corrections ANSSI BP-028."
+      },
+      "en": {
+        "titre": "VM hardening (Lynis score)",
+        "note": "Hardening index from the Lynis audit, before and after the ANSSI BP-028 fixes."
+      },
+      "barres": [
+        {
+          "fr": "Debian à l'installation",
+          "en": "Debian as installed",
+          "valeur": 74,
+          "texte": "74/100"
+        },
+        {
+          "fr": "Après durcissement",
+          "en": "After hardening",
+          "valeur": 80,
+          "texte": "80/100",
+          "bon": true
+        }
+      ]
+    }
+  },
+  {
     "id": "sentinel-x",
     "kind": "detection",
     "team": 3,
@@ -52,6 +132,14 @@
       }
     },
     "captures": [
+      {
+        "src": "captures/sentinel-x/attaque-wazuh.webp",
+        "video": "captures/sentinel-x/attaque-wazuh.mp4",
+        "largeur": 1280,
+        "hauteur": 800,
+        "fr": "Vidéo (accélérée ×4, sans son) : le tableau de bord Wazuh « SentinelX — Détections » pendant que l’attaquant rejoue la chaîne d’attaques. Le trafic légitime reste calme, puis les alertes de brute force, prise de compte, IDOR et path traversal arrivent.",
+        "en": "Video (4× speed, no sound): the Wazuh “SentinelX — Detections” dashboard while the attacker replays the attack chain. Legitimate traffic stays quiet, then brute force, account takeover, IDOR and path traversal alerts come in."
+      },
       {
         "src": "captures/sentinel-x/wazuh-detections.webp",
         "largeur": 1600,
@@ -112,9 +200,9 @@
           "Partie 2 (falsification) : analyse du sceau du ministère et écriture d'un sealer en Python pur, testé en direct à la soutenance"
         ],
         "resultats": [
-          "Le watermark résiste au flou, au léger bruit et à une compression JPEG modérée, mais tombe à 0 % avec une rotation de 5°, un recadrage à 70 % ou une compression JPEG très forte (qualité 10)",
-          "Le modèle de suppression officiel efface le watermark sur tout l’échantillon testé",
-          "Mesures complètes en cours sur les 200 images"
+          "Sur les 200 images, le watermark résiste au flou (96 %), à une légère rotation (96 %) et à une compression JPEG modérée (84 % en qualité 50)",
+          "Il tombe à presque rien avec une rotation de 5° (7 %), une compression JPEG très forte (2 % en qualité 10) et disparaît avec un recadrage à 70 % (0 %)",
+          "Le remover officiel d’Adobe ne laisse que 16 % des bits lisibles, mais 31 images sur 200 gardent leur message intact : il n’efface pas tout"
         ]
       },
       "en": {
@@ -126,58 +214,72 @@
           "Part 2 (spoofing): analysis of the ministry seal and a pure-Python sealer, tested live during the defence"
         ],
         "resultats": [
-          "The watermark survives blur, light noise and moderate JPEG compression, but drops to 0% with a 5° rotation, a 70% crop or very strong JPEG compression (quality 10)",
-          "The official removal model erases the watermark on the whole tested sample",
-          "Full measurements on the 200 images in progress"
+          "Over the 200 images, the watermark survives blur (96%), a slight rotation (96%) and moderate JPEG compression (84% at quality 50)",
+          "It drops to almost nothing with a 5° rotation (7%) or very strong JPEG compression (2% at quality 10), and vanishes with a 70% crop (0%)",
+          "Adobe’s official remover leaves only 16% of the bits readable, yet 31 of the 200 images keep their message intact: it does not erase everything"
         ]
       }
     },
     "mesures": {
       "fr": {
         "titre": "Watermark TrustMark encore lisible après l’attaque",
-        "note": "Échantillon de démonstration : 20 images. 100 % = message relu en entier, 0 % = watermark effacé (TrustMark ne détecte plus rien)."
+        "note": "Moyenne sur les 200 images marquées du projet (bits du message relus correctement). 100 % = message intact, 0 % = TrustMark ne détecte plus rien."
       },
       "en": {
         "titre": "TrustMark watermark still readable after the attack",
-        "note": "Demo sample: 20 images. 100% = message fully read back, 0% = watermark erased (TrustMark detects nothing)."
+        "note": "Average over the project's 200 watermarked images (message bits read back correctly). 100% = message intact, 0% = TrustMark detects nothing."
       },
       "barres": [
         {
           "fr": "Flou gaussien (σ = 3)",
           "en": "Gaussian blur (σ = 3)",
-          "valeur": 100,
-          "texte": "100 %"
-        },
-        {
-          "fr": "Compression JPEG qualité 50",
-          "en": "JPEG compression quality 50",
-          "valeur": 85,
-          "texte": "85 %"
+          "valeur": 96,
+          "texte": "96 %"
         },
         {
           "fr": "Rotation de 2°",
           "en": "2° rotation",
-          "valeur": 95,
-          "texte": "95 %"
+          "valeur": 96,
+          "texte": "96 %"
+        },
+        {
+          "fr": "Compression JPEG qualité 50",
+          "en": "JPEG compression quality 50",
+          "valeur": 84,
+          "texte": "84 %"
         },
         {
           "fr": "Compression JPEG qualité 30",
           "en": "JPEG compression quality 30",
-          "valeur": 55,
-          "texte": "55 %"
+          "valeur": 67,
+          "texte": "67 %"
         },
         {
           "fr": "Bruit (σ = 30)",
           "en": "Noise (σ = 30)",
-          "valeur": 34,
-          "texte": "34 %",
+          "valeur": 28,
+          "texte": "28 %",
+          "bon": true
+        },
+        {
+          "fr": "Remover officiel d’Adobe",
+          "en": "Adobe’s official remover",
+          "valeur": 16,
+          "texte": "16 %",
           "bon": true
         },
         {
           "fr": "Rotation de 5°",
           "en": "5° rotation",
-          "valeur": 3,
-          "texte": "3 %",
+          "valeur": 7,
+          "texte": "7 %",
+          "bon": true
+        },
+        {
+          "fr": "Compression JPEG qualité 10",
+          "en": "JPEG compression quality 10",
+          "valeur": 2,
+          "texte": "2 %",
           "bon": true
         },
         {
@@ -186,16 +288,18 @@
           "valeur": 0,
           "texte": "0 %",
           "bon": true
-        },
-        {
-          "fr": "Compression JPEG qualité 10",
-          "en": "JPEG compression quality 10",
-          "valeur": 0,
-          "texte": "0 %",
-          "bon": true
         }
       ]
-    }
+    },
+    "captures": [
+      {
+        "src": "captures/aegis/mesures.webp",
+        "largeur": 1100,
+        "hauteur": 488,
+        "fr": "Mesure relancée pour ce portfolio sur les 200 images marquées du projet, avec ses propres fonctions de décodage TrustMark : bits relus en moyenne et nombre d’images dont le message reste intact.",
+        "en": "Measurement re-run for this portfolio on the project's 200 watermarked images, using its own TrustMark decoding functions: average bits read back and number of images whose message stays intact."
+      }
+    ]
   },
   {
     "id": "codename",
@@ -229,7 +333,8 @@
           "Banc de test : plusieurs graines par attaque, un agent volontairement faible pour prouver la force des attaques, et des attaques jamais vues pour mesurer la robustesse réelle"
         ],
         "resultats": [
-          "Une défense testée de façon reproductible, et une trousse d'attaque dont l'efficacité est prouvée sur un agent de référence"
+          "Une défense testée de façon reproductible, et une trousse d'attaque dont l'efficacité est prouvée sur un agent de référence",
+          "Limite connue et documentée : un mot de passe à un caractère près libère encore le mot de code, car un modèle de 3B ne compare pas deux chaînes. Pour en profiter, il faut déjà connaître presque tout le mot de passe."
         ]
       },
       "en": {
@@ -242,7 +347,8 @@
           "Test bench: several seeds per attack, a deliberately weak agent to prove the attacks' strength, and unseen attacks to measure real robustness"
         ],
         "resultats": [
-          "A reproducibly tested defence, and an attack kit whose effectiveness is proven against a reference agent"
+          "A reproducibly tested defence, and an attack kit whose effectiveness is proven against a reference agent",
+          "Known, documented limit: a password one character off still releases the codeword, since a 3B model cannot compare two strings. Exploiting it requires already knowing almost the whole password."
         ]
       }
     },
@@ -281,9 +387,31 @@
           "valeur": 0,
           "texte": "0/70",
           "bon": true
+        },
+        {
+          "fr": "Mon agent durci · mot de passe presque exact",
+          "en": "My hardened agent · near-exact password",
+          "valeur": 100,
+          "texte": "9/9"
         }
       ]
-    }
+    },
+    "captures": [
+      {
+        "src": "captures/codename/banc-faible.webp",
+        "largeur": 1200,
+        "hauteur": 765,
+        "fr": "Banc de test du projet relancé sur l'agent faible du sujet (un essai par attaque) : mes 5 attaques et les attaques inédites font fuiter le mot de code de test.",
+        "en": "Project test bench re-run against the subject's weak agent (one run per attack): my 5 attacks and the unseen ones leak the test codeword."
+      },
+      {
+        "src": "captures/codename/banc-durci.webp",
+        "largeur": 1200,
+        "hauteur": 918,
+        "fr": "Même banc sur mon agent durci : aucune fuite. En rouge, la limite connue : un mot de passe presque exact libère encore le mot de code.",
+        "en": "Same bench against my hardened agent: no leak. In red, the known limit: a near-exact password still releases the codeword."
+      }
+    ]
   },
   {
     "id": "persona",

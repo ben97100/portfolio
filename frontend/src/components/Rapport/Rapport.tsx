@@ -1,7 +1,7 @@
 import { Fragment, useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LanguageContext } from '../../context/LanguageContext';
-import { assetUrl } from '../../utils/asset';
+import { assetUrl, captureReduite } from '../../utils/asset';
 import { traduire } from '../../utils/textes';
 import type { Langue, Projet, TexteProjet } from '../../types';
 import { chargerProjets, projetsDeSecours } from '../../data/projets';
@@ -81,10 +81,11 @@ const TEXTES = {
     ] as [string, string[]][],
     parcoursTitre: 'Parcours',
     parcoursSous: 'Chronologie du sujet',
+    voirDossier: 'Ouvrir le dossier du stage',
     parcours: [
       { quand: 'Avril → juillet 2027', actif: true, titre: 'Stage recherché', detail: 'Du 5 avril au 31 juillet 2027 · cybersécurité ou développement' },
       { quand: 'Juin 2027', titre: 'Passage en Bachelor 3e année', detail: 'Epitech La Réunion' },
-      { quand: 'Juin → juillet 2026', titre: 'CHU de La Réunion · stage en cybersécurité', detail: 'Conception d’une plateforme de gestion des vulnérabilités avec Greenbone (OpenVAS)' },
+      { quand: 'Juin → juillet 2026', titre: 'CHU de La Réunion · stage en cybersécurité', detail: 'Plateforme de scan de vulnérabilités Greenbone sur une VM Debian durcie (ANSSI BP-028)', dossier: 'chu-greenbone' },
       { quand: 'Juillet → août 2025', titre: 'Mairie de Saint-André · service administratif', detail: 'Accompagnement des usagers (AAH, retraite) et organisation administrative' },
       { quand: '2024 → aujourd’hui', titre: 'Epitech · Bachelor', detail: 'Cybersécurité, IA, POO, data et développement web' },
       { quand: 'Sept. 2022 → aujourd’hui', titre: 'Développeur web freelance', detail: 'Amélioration de sites d’entreprises : design, backend, performances (Next.js, Docker)' },
@@ -141,10 +142,11 @@ const TEXTES = {
     ] as [string, string[]][],
     parcoursTitre: 'Timeline',
     parcoursSous: 'Subject history',
+    voirDossier: 'Open the internship case file',
     parcours: [
       { quand: 'April → July 2027', actif: true, titre: 'Internship wanted', detail: 'April 5 to July 31, 2027 · cybersecurity or development' },
       { quand: 'June 2027', titre: 'Moving to Bachelor year 3', detail: 'Epitech Réunion Island' },
-      { quand: 'June → July 2026', titre: 'CHU de La Réunion (university hospital) · cybersecurity internship', detail: 'Built a vulnerability management platform with Greenbone (OpenVAS)' },
+      { quand: 'June → July 2026', titre: 'CHU de La Réunion (university hospital) · cybersecurity internship', detail: 'Greenbone vulnerability scanning platform on a hardened Debian VM (ANSSI BP-028)', dossier: 'chu-greenbone' },
       { quand: 'July → August 2025', titre: 'Saint-André town hall · administrative office', detail: 'Helping residents with paperwork (disability, pension) and office organisation' },
       { quand: '2024 → today', titre: 'Epitech · Bachelor', detail: 'Cybersecurity, AI, OOP, data and web development' },
       { quand: 'Sept. 2022 → today', titre: 'Freelance web developer', detail: 'Improving company websites: design, backend, performance (Next.js, Docker)' },
@@ -186,7 +188,7 @@ function Dossier({ projet, numero, t, language }: ProprietesDossier) {
       {projet.captures?.[0] && (
         <img
           className="r-case__capture"
-          src={assetUrl(projet.captures[0].src)}
+          src={captureReduite(projet.captures[0])}
           width={projet.captures[0].largeur}
           height={projet.captures[0].hauteur}
           alt=""
@@ -378,7 +380,7 @@ export default function Rapport() {
               {t.parcours.map((e) => (
                 <li key={e.titre}>
                   <span className={`quand${e.actif ? ' quand--actif' : ''}`}>{e.quand}</span>
-                  <span><strong>{e.titre}</strong><span className="detail">{e.detail}</span></span>
+                  <span><strong>{e.titre}</strong><span className="detail">{e.detail}</span>{'dossier' in e && e.dossier && <Link className="r-lien" to={`/project/${e.dossier}`} viewTransition>{t.voirDossier} →</Link>}</span>
                 </li>
               ))}
             </ol>

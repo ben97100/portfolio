@@ -19,7 +19,10 @@ export interface DetailsProjet {
 
 /** Capture d'écran réelle d'un projet, servie depuis public/. */
 export interface Capture extends Traduit<string> {
+  /** Image (ou affiche de la vidéo). */
   src: string;
+  /** Vidéo MP4 facultative : src sert alors d'affiche. */
+  video?: string;
   largeur: number;
   hauteur: number;
 }
@@ -49,6 +52,7 @@ export interface Projet extends Traduit<TexteProjet> {
   details?: Partial<Traduit<DetailsProjet>>;
   captures?: Capture[];
   mesures?: Mesures;
+  entreprise?: boolean;
 }
 
 export interface TexteRapport {
