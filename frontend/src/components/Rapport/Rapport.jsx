@@ -65,7 +65,7 @@ const TEXTES = {
     arsenalTitre: 'Arsenal',
     arsenalSous: 'Outils saisis lors des interventions',
     arsenal: [
-      ['Blue team', ['Wazuh (SIEM)', 'Prometheus · Grafana', 'Règles de détection', 'Analyse de logs']],
+      ['Blue team', ['Wazuh (SIEM)', 'Greenbone (OpenVAS)', 'Prometheus · Grafana', 'Règles de détection', 'Analyse de logs']],
       ['Red team', ['OWASP Top 10', 'Injection de prompt', 'Attaque de watermarks', 'Exegol']],
       ['Dev', ['React · Vite · Tailwind', 'Python · FastAPI', 'Java · POO', 'Docker · CI/CD']],
       ['Data & IA', ['Ollama · LLM locaux', 'n8n', 'pandas · scikit-learn', 'PostgreSQL · MongoDB']],
@@ -75,6 +75,7 @@ const TEXTES = {
     parcours: [
       { quand: 'Avril → juillet 2027', actif: true, titre: 'Stage recherché', detail: 'Du 5 avril au 31 juillet 2027 · cybersécurité ou développement' },
       { quand: 'Juin 2027', titre: 'Passage en Bachelor 3e année', detail: 'Epitech La Réunion' },
+      { quand: 'Juin → juillet 2026', titre: 'CHU de La Réunion · stage en cybersécurité', detail: 'Conception d’une plateforme de gestion des vulnérabilités avec Greenbone (OpenVAS)' },
       { quand: 'Juillet → août 2025', titre: 'Mairie de Saint-André · service administratif', detail: 'Accompagnement des usagers (AAH, retraite) et organisation administrative' },
       { quand: '2024 → aujourd’hui', titre: 'Epitech · Bachelor', detail: 'Cybersécurité, IA, POO, data et développement web' },
       { quand: 'Sept. 2022 → aujourd’hui', titre: 'Développeur web freelance', detail: 'Amélioration de sites d’entreprises : design, backend, performances (Next.js, Docker)' },
@@ -123,7 +124,7 @@ const TEXTES = {
     arsenalTitre: 'Arsenal',
     arsenalSous: 'Tools seized during operations',
     arsenal: [
-      ['Blue team', ['Wazuh (SIEM)', 'Prometheus · Grafana', 'Detection rules', 'Log analysis']],
+      ['Blue team', ['Wazuh (SIEM)', 'Greenbone (OpenVAS)', 'Prometheus · Grafana', 'Detection rules', 'Log analysis']],
       ['Red team', ['OWASP Top 10', 'Prompt injection', 'Watermark attacks', 'Exegol']],
       ['Dev', ['React · Vite · Tailwind', 'Python · FastAPI', 'Java · OOP', 'Docker · CI/CD']],
       ['Data & AI', ['Ollama · local LLMs', 'n8n', 'pandas · scikit-learn', 'PostgreSQL · MongoDB']],
@@ -133,6 +134,7 @@ const TEXTES = {
     parcours: [
       { quand: 'April → July 2027', actif: true, titre: 'Internship wanted', detail: 'April 5 to July 31, 2027 · cybersecurity or development' },
       { quand: 'June 2027', titre: 'Moving to Bachelor year 3', detail: 'Epitech Réunion Island' },
+      { quand: 'June → July 2026', titre: 'CHU de La Réunion (university hospital) · cybersecurity internship', detail: 'Built a vulnerability management platform with Greenbone (OpenVAS)' },
       { quand: 'July → August 2025', titre: 'Saint-André town hall · administrative office', detail: 'Helping residents with paperwork (disability, pension) and office organisation' },
       { quand: '2024 → today', titre: 'Epitech · Bachelor', detail: 'Cybersecurity, AI, OOP, data and web development' },
       { quand: 'Sept. 2022 → today', titre: 'Freelance web developer', detail: 'Improving company websites: design, backend, performance (Next.js, Docker)' },
