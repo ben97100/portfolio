@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { Langue } from '../../types';
 
 /** Une alerte Wazuh réelle, levée pendant le rejeu de la chaîne d'attaques de Sentinel X. */
@@ -28,7 +29,10 @@ const TEXTES = {
     techniques: 'Techniques MITRE ATT&CK',
     attente: 'En attente… lance l’attaque pour voir les alertes arriver.',
     journal: 'Journal des alertes Wazuh',
+    matrice: 'Matrice MITRE ATT&CK : chaque case s’allume quand une alerte la touche',
+    fois: (n: number) => `${n} alerte${n > 1 ? 's' : ''}`,
     source: 'Données : alertes exportées de Wazuh 4.14 (rejeu local, adresses du labo 172.30.0.0/24).',
+    labo: 'À ton tour : attaque une page vulnérable, ma règle te détecte',
   },
   en: {
     titre: 'Replay',
@@ -45,11 +49,29 @@ const TEXTES = {
     techniques: 'MITRE ATT&CK techniques',
     attente: 'Waiting… launch the attack to watch the alerts come in.',
     journal: 'Wazuh alert log',
+    matrice: 'MITRE ATT&CK matrix: each cell lights up when an alert hits it',
+    fois: (n: number) => `${n} alert${n > 1 ? 's' : ''}`,
     source: 'Data: alerts exported from Wazuh 4.14 (local replay, lab addresses 172.30.0.0/24).',
+    labo: 'Your turn: attack a vulnerable page, my rule detects you',
   },
 };
 
 const VITESSES = [5, 10, 30];
+
+/**
+ * Matrice MITRE ATT&CK réduite aux techniques que mes règles Wazuh détectent dans Sentinel X,
+ * rangées par tactique (noms officiels en anglais). T1078 relève de plusieurs tactiques :
+ * elle est classée ici en accès initial, son usage dans la chaîne d'attaques.
+ */
+const MATRICE: { tactique: Record<Langue, string>; techniques: [string, string][] }[] = [
+  { tactique: { fr: 'Reconnaissance', en: 'Reconnaissance' }, techniques: [['T1595', 'Active Scanning'], ['T1595.003', 'Wordlist Scanning']] },
+  { tactique: { fr: 'Accès initial', en: 'Initial Access' }, techniques: [['T1190', 'Exploit Public-Facing Application'], ['T1078', 'Valid Accounts']] },
+  { tactique: { fr: 'Exécution', en: 'Execution' }, techniques: [['T1059.007', 'JavaScript']] },
+  { tactique: { fr: 'Élévation de privilèges', en: 'Privilege Escalation' }, techniques: [['T1068', 'Exploitation for Privilege Escalation']] },
+  { tactique: { fr: 'Accès aux identifiants', en: 'Credential Access' }, techniques: [['T1110', 'Brute Force'], ['T1110.001', 'Password Guessing']] },
+  { tactique: { fr: 'Découverte', en: 'Discovery' }, techniques: [['T1083', 'File and Directory Discovery']] },
+  { tactique: { fr: 'Collecte', en: 'Collection' }, techniques: [['T1213', 'Data from Information Repositories'], ['T1005', 'Data from Local System']] },
+];
 
 const horloge = (s: number) => `+${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const gravite = (n: number) => (n >= 10 ? 'critique' : n >= 7 ? 'haute' : 'info');
@@ -92,6 +114,11 @@ export default function Replay({ language }: { language: Langue }) {
   const visibles = useMemo(() => alertes.filter((a) => a.s <= temps), [alertes, temps]);
   const critiques = visibles.filter((a) => a.n >= 10).length;
   const techniques = useMemo(() => [...new Set(visibles.flatMap((a) => a.m))].sort(), [visibles]);
+  const parTechnique = useMemo(() => {
+    const compte = new Map<string, number>();
+    for (const a of visibles) for (const m of a.m) compte.set(m, (compte.get(m) ?? 0) + 1);
+    return compte;
+  }, [visibles]);
 
   useEffect(() => {
     if (journal.current) journal.current.scrollTop = journal.current.scrollHeight;
@@ -151,9 +178,38 @@ export default function Replay({ language }: { language: Langue }) {
           </ol>
         </div>
       </div>
+      <div className="r-mitre">
+        <h3>{t.matrice.toUpperCase()}</h3>
+        <div className="r-mitre__grille">
+          {MATRICE.map((col) => (
+            <div key={col.tactique.en} className="r-mitre__colonne">
+              <h4>{col.tactique[language]}</h4>
+              <ul>
+                {col.techniques.map(([id, nom]) => {
+                  const n = parTechnique.get(id) ?? 0;
+                  // Intensité de 0 à 1 : la case la plus touchée (42 alertes) est la plus rouge.
+                  const intensite = Math.min(n / 20, 1);
+                  return (
+                    <li
+                      key={id}
+                      className={n ? 'r-mitre__case r-mitre__case--touchee' : 'r-mitre__case'}
+                      style={n ? { ['--intensite' as string]: String(0.25 + intensite * 0.75) } : undefined}
+                    >
+                      <code>{id}</code>
+                      <span>{nom}</span>
+                      <small>{n ? t.fois(n) : '—'}</small>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
       {/* Résumé accessible : annoncé une seule fois à la fin, pas à chaque alerte. */}
       <p className="sr-only" role="status">{fini ? `${visibles.length} ${t.alertes}, ${critiques} ${t.critiques}.` : ''}</p>
       <p className="r-note">{t.source}</p>
+      <Link className="r-btn r-btn--plein" to="/entrainement" viewTransition>{t.labo} →</Link>
     </section>
   );
 }
