@@ -20,6 +20,7 @@ const TEXTES = {
     personnes: (n: number) => `${n} personnes`,
     code: 'Voir le code sur GitHub',
     codePrive: 'Code privé (projet d’école) : je le montre en entretien',
+    codeEntreprise: 'Mission en entreprise : configuration et résultats détaillés restent confidentiels',
     demo: 'Voir le site',
     precedent: 'Dossier précédent',
     suivant: 'Dossier suivant',
@@ -35,6 +36,7 @@ const TEXTES = {
     personnes: (n: number) => `${n} people`,
     code: 'View the code on GitHub',
     codePrive: 'Private code (school project): I can walk you through it in an interview',
+    codeEntreprise: 'Company assignment: detailed configuration and results stay confidential',
     demo: 'Visit the site',
     precedent: 'Previous case',
     suivant: 'Next case',
@@ -137,7 +139,7 @@ export default function ProjectDetail() {
               {project.github ? (
                 <a className="r-btn r-btn--plein" href={project.github} target="_blank" rel="noopener noreferrer">{t.code}</a>
               ) : (
-                <p className="r-note r-code-prive">{t.codePrive}</p>
+                <p className="r-note r-code-prive">{project.entreprise ? t.codeEntreprise : t.codePrive}</p>
               )}
               {project.link && project.link !== '#' && (
                 <a className="r-btn" href={project.link} target="_blank" rel="noopener noreferrer">{t.demo}</a>

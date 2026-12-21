@@ -19,9 +19,10 @@ const ProjectSchema = new mongoose.Schema({
   link: String,
   github: String,
   // Captures d'écran réelles du projet (chemin dans public/, dimensions, légende par langue).
-  captures: [{ src: String, largeur: Number, hauteur: Number, fr: String, en: String, _id: false }],
+  captures: [{ src: String, video: String, largeur: Number, hauteur: Number, fr: String, en: String, _id: false }],
   // Mesures chiffrées affichées en graphique à barres : { fr: {titre, note}, en: {…}, barres: [...] }.
   mesures: mongoose.Schema.Types.Mixed,
+  entreprise: Boolean,
   // Fiche détaillée du dossier : contexte, rôle exact, réalisations et résultats (par langue).
   details: {
     fr: { contexte: String, role: String, realisations: [String], resultats: [String] },

@@ -25,6 +25,16 @@ html[data-theme="nuit"] {
 }
 html[data-theme="nuit"] .r-stamp, html[data-theme="nuit"] .r-medaille__tampon { mix-blend-mode: normal; }
 html[data-theme="nuit"] .r-case__capture { filter: grayscale(1) brightness(.85); }
+/* Blocs inversés (fond d'encre) : la nuit leur fond devient clair, on y remet le rouge et le gris foncés. */
+html[data-theme="nuit"] :is(.r-bar, .r-ticker, .r-case--critique, .r-footer, .r-details__resultats, .r-fiche h2, .r-medaille) {
+  --alerte: #b02510;
+  --alerte-texte: #b02510;
+  --gris-nuit: #5c574d;
+}
+html[data-theme="nuit"] .r-btn--plein { color: var(--papier); }
+html[data-theme="nuit"] :is(.r-footer, .r-case--critique, .r-medaille) .r-btn--plein { color: #fff; }
+/* Le terminal reste un écran noir, de jour comme de nuit. */
+html[data-theme="nuit"] .r-term { background: #0d0d0d; border-color: var(--trait); }
 .rapport {
   min-height: 100vh;
   background: var(--papier);
@@ -334,6 +344,7 @@ html[data-theme="nuit"] .r-case__capture { filter: grayscale(1) brightness(.85);
 .r-preuves h2, .r-mesures h2 { font-size: 13px; letter-spacing: .16em; font-weight: 700; margin: 0 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--encre); }
 .r-capture { margin: 0 0 32px; }
 .r-capture a { display: block; border: 2px solid var(--encre); background: var(--encre); }
+.r-capture video { display: block; width: 100%; height: auto; border: 2px solid var(--encre); background: #000; }
 .r-capture img { display: block; width: 100%; height: auto; }
 .r-capture a:hover img { opacity: .92; }
 .r-capture figcaption { font-size: 14px; color: var(--gris); margin-top: 10px; line-height: 1.5; }

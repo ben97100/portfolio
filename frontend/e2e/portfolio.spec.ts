@@ -19,7 +19,7 @@ test('la page d’accueil s’affiche sans erreur et respecte la CSP', async ({ 
   const erreurs = surveillerErreurs(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Maillot');
-  await expect(page.locator('.r-case')).toHaveCount(12);
+  await expect(page.locator('.r-case')).toHaveCount(13);
   await expect(page.getByText('1er de La Réunion · Exegol')).toBeVisible();
   await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1);
   expect(erreurs).toEqual([]);
@@ -45,7 +45,7 @@ test('aucun débordement horizontal', async ({ page }) => {
 
 test('une fiche projet détaille le rôle et les résultats', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.r-case').first().getByRole('link').click();
+  await page.locator('.r-case').filter({ hasText: 'Sentinel X' }).getByRole('link').click();
   await expect(page).toHaveURL(/\/project\/sentinel-x$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Sentinel');
   await expect(page.getByRole('heading', { name: 'MON RÔLE' })).toBeVisible();
@@ -144,4 +144,21 @@ test('flux RSS et security.txt sont publiés', async ({ request }) => {
   expect(await rss.text()).toContain('<rss version="2.0"');
   const securite = await request.get('/.well-known/security.txt');
   expect(securite.ok()).toBeTruthy();
+});
+
+test('parcours : le stage au CHU ouvre son dossier, sans lien de code', async ({ page }) => {
+  await page.goto('/#parcours');
+  await page.getByRole('link', { name: /Ouvrir le dossier du stage/ }).click();
+  await expect(page).toHaveURL(/\/project\/chu-greenbone$/);
+  await expect(page.getByText(/74\/100/)).toBeVisible();
+  await expect(page.getByText(/Mission en entreprise/)).toBeVisible();
+});
+
+test('dossier Sentinel X : la vidéo de l’attaque est servie en MP4', async ({ page, request }) => {
+  await page.goto('/project/sentinel-x');
+  const source = page.locator('.r-capture video source');
+  await expect(source).toHaveCount(1);
+  const reponse = await request.get((await source.getAttribute('src'))!);
+  expect(reponse.ok()).toBeTruthy();
+  expect(reponse.headers()['content-type']).toContain('video/mp4');
 });

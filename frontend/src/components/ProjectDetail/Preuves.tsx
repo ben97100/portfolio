@@ -1,5 +1,5 @@
 import type { Capture, Langue, Mesures } from '../../types';
-import { assetUrl } from '../../utils/asset';
+import { assetUrl, captureReduite, srcsetCapture } from '../../utils/asset';
 
 const TEXTES = {
   fr: { captures: 'Pièces à conviction', ouvrir: 'Ouvrir la capture en taille réelle', mesures: 'Mesures' },
@@ -14,16 +14,25 @@ export function Captures({ captures, language }: { captures: Capture[]; language
       <h2 id="preuves-titre">{t.captures.toUpperCase()}</h2>
       {captures.map((c, i) => (
         <figure key={c.src} className="r-capture">
-          <a href={assetUrl(c.src)} target="_blank" rel="noopener noreferrer" aria-label={`${t.ouvrir} : ${c[language]}`}>
-            <img
-              src={assetUrl(c.src)}
-              width={c.largeur}
-              height={c.hauteur}
-              alt={c[language]}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-          </a>
+          {c.video ? (
+            // Vidéo muette, lancée seulement par le visiteur ; la légende la décrit.
+            <video controls muted playsInline preload="none" poster={captureReduite(c)} width={c.largeur} height={c.hauteur} aria-label={c[language]}>
+              <source src={assetUrl(c.video)} type="video/mp4" />
+            </video>
+          ) : (
+            <a href={assetUrl(c.src)} target="_blank" rel="noopener noreferrer" aria-label={`${t.ouvrir} : ${c[language]}`}>
+              <img
+                src={assetUrl(c.src)}
+                srcSet={srcsetCapture(c)}
+                sizes="(max-width: 900px) 100vw, 860px"
+                width={c.largeur}
+                height={c.hauteur}
+                alt={c[language]}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </a>
+          )}
           <figcaption>
             <span className="r-capture__num">PIÈCE {String(i + 1).padStart(2, '0')}</span> {c[language]}
           </figcaption>
