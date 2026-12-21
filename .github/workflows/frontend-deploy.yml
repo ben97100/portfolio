@@ -69,6 +69,8 @@ jobs:
       with:
         # Upload the 'dist' directory from the frontend build
         path: './frontend/dist'
+        # Publie aussi .well-known/security.txt (les dossiers cachés sont exclus par défaut).
+        include-hidden-files: true
 
     - name: Deploy to GitHub Pages
       id: deployment
