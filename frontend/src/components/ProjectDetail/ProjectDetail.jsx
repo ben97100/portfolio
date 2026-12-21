@@ -19,6 +19,7 @@ const TEXTES = {
     demo: 'Voir le site',
     precedent: 'Dossier précédent',
     suivant: 'Dossier suivant',
+    sections: { contexte: 'Contexte', role: 'Mon rôle', realisations: 'Ce que j’ai fait', resultats: 'Résultats' },
   },
   en: {
     retour: '← Back to case files',
@@ -32,6 +33,7 @@ const TEXTES = {
     demo: 'Visit the site',
     precedent: 'Previous case',
     suivant: 'Next case',
+    sections: { contexte: 'Context', role: 'My role', realisations: 'What I did', resultats: 'Results' },
   },
 };
 
@@ -66,11 +68,12 @@ export default function ProjectDetail() {
   if (etat === 'erreur') return <Introuvable />;
 
   const texte = project ? project[language] || project.en || project.fr : null;
+  const details = project?.details ? project.details[language] || project.details.fr : null;
 
   return (
     <div className="rapport">
       <main className="wrap" style={{ paddingTop: 48, paddingBottom: 96, maxWidth: 960 }}>
-        <Link to="/#dossiers" className="r-btn" style={{ marginBottom: 48 }}>{t.retour}</Link>
+        <Link to="/#dossiers" className="r-btn" style={{ marginBottom: 48 }} viewTransition>{t.retour}</Link>
 
         {etat === 'chargement' && <p className="r-etat" role="status">{t.chargement}</p>}
 
@@ -95,6 +98,33 @@ export default function ProjectDetail() {
               ) : null}
             </dl>
 
+            {details?.contexte && (
+              <div className="r-details">
+                <section>
+                  <h2>{t.sections.contexte.toUpperCase()}</h2>
+                  <p>{details.contexte}</p>
+                </section>
+                {details.role && (
+                  <section>
+                    <h2>{t.sections.role.toUpperCase()}</h2>
+                    <p>{details.role}</p>
+                  </section>
+                )}
+                {details.realisations?.length > 0 && (
+                  <section>
+                    <h2>{t.sections.realisations.toUpperCase()}</h2>
+                    <ul>{details.realisations.map((r) => <li key={r}>{r}</li>)}</ul>
+                  </section>
+                )}
+                {details.resultats?.length > 0 && (
+                  <section className="r-details__resultats">
+                    <h2>{t.sections.resultats.toUpperCase()}</h2>
+                    <ul>{details.resultats.map((r) => <li key={r}>{r}</li>)}</ul>
+                  </section>
+                )}
+              </div>
+            )}
+
             <div className="r-cta">
               {project.github && (
                 <a className="r-btn r-btn--plein" href={project.github} target="_blank" rel="noopener noreferrer">{t.code}</a>
@@ -108,8 +138,8 @@ export default function ProjectDetail() {
 
         {etat === 'ok' && (precedent || suivant) && (
           <nav aria-label={`${t.precedent} / ${t.suivant}`} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 16, marginTop: 72, paddingTop: 24, borderTop: '2px solid #141414' }}>
-            {precedent ? <Link className="r-btn" to={`/project/${precedent.id}`}>← {titre(precedent)}</Link> : <span />}
-            {suivant && <Link className="r-btn" to={`/project/${suivant.id}`}>{titre(suivant)} →</Link>}
+            {precedent ? <Link className="r-btn" to={`/project/${precedent.id}`} viewTransition>← {titre(precedent)}</Link> : <span />}
+            {suivant && <Link className="r-btn" to={`/project/${suivant.id}`} viewTransition>{titre(suivant)} →</Link>}
           </nav>
         )}
       </main>

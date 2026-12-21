@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { LanguageContext } from '../context/LanguageContext';
 import Rapport from '../components/Rapport/Rapport';
 import { FLAG } from '../components/Rapport/contact';
 import projets from '../../../backend/data/projects.json';
+import rapports from '../../../backend/data/posts.json';
 
 function AvecLangue({ children, langue = 'fr' }) {
   const [language, setLanguage] = useState(langue);
@@ -28,20 +29,22 @@ describe('Page « Rapport d’intrusion »', () => {
   beforeEach(() => {
     // L'API est injoignable : la page doit quand même afficher tous les dossiers (copie de secours).
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('hors ligne'))));
+    localStorage.clear();
   });
 
   it('affiche le nom, le statut de stage et tous les dossiers sans attendre l’API', () => {
     rendre();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Benoît\s*Maillot/);
     expect(screen.getAllByText(/du 5 avril au 31 juillet 2027/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole('article')).toHaveLength(projets.length);
+    expect(screen.getByRole('heading', { name: 'Dossiers' })).toBeInTheDocument();
+    expect(document.querySelectorAll('.r-case')).toHaveLength(projets.length);
   });
 
   it('filtre les dossiers par type', () => {
     rendre();
     fireEvent.click(screen.getByRole('button', { name: 'Attaque' }));
     const attaques = projets.filter((p) => p.kind === 'attack');
-    expect(screen.getAllByRole('article')).toHaveLength(attaques.length);
+    expect(document.querySelectorAll('.r-case')).toHaveLength(attaques.length);
     expect(screen.getByRole('button', { name: 'Attaque' })).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -65,16 +68,62 @@ describe('Page « Rapport d’intrusion »', () => {
     taper('cat sentinel-x');
     expect(within(journal).getByText('== SENTINEL X ==')).toBeInTheDocument();
     taper('cat inexistant');
-    expect(journal).toHaveTextContent('dossier introuvable : inexistant');
+    expect(journal).toHaveTextContent('introuvable : inexistant');
   });
 
-  it('le terminal valide uniquement le bon flag', () => {
+  it('le terminal demande un nom d’agent puis valide uniquement le bon flag (hors ligne)', async () => {
     rendre();
     const journal = screen.getByRole('log');
-    taper('submit flag{faux}');
-    expect(journal).toHaveTextContent('Flag invalide');
     taper(`submit ${FLAG}`);
-    expect(journal).toHaveTextContent('Flag validé');
+    expect(journal).toHaveTextContent('Choisis d’abord ton nom d’agent');
+    taper('agent a');
+    expect(journal).toHaveTextContent('Nom d’agent invalide');
+    taper('agent neo_42');
+    expect(journal).toHaveTextContent('Agent enregistré : neo_42');
+    taper('submit flag{faux}');
+    await waitFor(() => expect(journal).toHaveTextContent('Flag invalide'));
+    taper(`submit ${FLAG}`);
+    await waitFor(() => expect(journal).toHaveTextContent('Flag validé'));
+    expect(journal).toHaveTextContent('serveur injoignable');
+    taper('flags');
+    expect(journal).toHaveTextContent('[x]');
+  });
+
+  it('le terminal complète les commandes et les dossiers avec Tab', () => {
+    rendre();
+    const champ = screen.getByLabelText('Commande du terminal');
+    fireEvent.change(champ, { target: { value: 'wh' } });
+    fireEvent.keyDown(champ, { key: 'Tab' });
+    expect(champ).toHaveValue('whoami ');
+    fireEvent.change(champ, { target: { value: 'cat sent' } });
+    fireEvent.keyDown(champ, { key: 'Tab' });
+    expect(champ).toHaveValue('cat sentinel-x');
+  });
+
+  it('affiche la distinction Exegol et les rapports techniques', () => {
+    rendre();
+    expect(screen.getAllByText(/de La Réunion dans ma promo/).length).toBeGreaterThan(0);
+    expect(screen.getByText('1er de La Réunion · Exegol')).toBeInTheDocument();
+    for (const r of rapports) expect(screen.getAllByText(r.fr.title).length).toBeGreaterThan(0);
+  });
+
+  it('le formulaire de contact signale une panne du serveur et propose l’e-mail', async () => {
+    rendre();
+    fireEvent.change(screen.getByLabelText('Nom'), { target: { value: 'Recruteur' } });
+    fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: 'rh@exemple.fr' } });
+    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Bonjour, une offre de stage pour vous.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Transmettre le message' }));
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Le serveur ne répond pas'));
+  });
+
+  it('le menu mobile s’ouvre et se ferme', () => {
+    rendre();
+    const bouton = screen.getByRole('button', { name: /Menu/ });
+    expect(bouton).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(bouton);
+    expect(bouton).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(screen.getByRole('link', { name: 'Rapports' }));
+    expect(bouton).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('n’expose pas l’adresse e-mail en clair dans le code source du contact', async () => {
