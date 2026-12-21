@@ -38,20 +38,24 @@ describe('Page « Rapport d’intrusion »', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Benoît\s*Maillot/);
     expect(screen.getAllByText(/du 5 avril au 31 juillet 2027/i).length).toBeGreaterThan(0);
     expect(screen.getByRole('heading', { name: 'Dossiers' })).toBeInTheDocument();
-    expect(document.querySelectorAll('.r-case')).toHaveLength(projets.length);
+    // Dossiers principaux en cartes, les autres dans la liste repliée : aucun ne manque.
+    const total = document.querySelectorAll('.r-case').length + document.querySelectorAll('.r-archives li').length;
+    expect(total).toBe(projets.length);
+    expect(document.querySelectorAll('.r-case').length).toBeGreaterThan(0);
   });
 
   it('filtre les dossiers par type', () => {
     rendre();
     fireEvent.click(screen.getByRole('button', { name: 'Attaque' }));
     const attaques = projets.filter((p) => p.kind === 'attack');
-    expect(document.querySelectorAll('.r-case')).toHaveLength(attaques.length);
+    const affiches = document.querySelectorAll('.r-case').length + document.querySelectorAll('.r-archives li').length;
+    expect(affiches).toBe(attaques.length);
     expect(screen.getByRole('button', { name: 'Attaque' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('propose le CV public en téléchargement', () => {
     rendre();
-    const lien = screen.getByRole('link', { name: /Télécharger le CV/i });
+    const lien = screen.getAllByRole('link', { name: /Télécharger le CV/i })[0]!;
     expect(lien.getAttribute('href')).toMatch(/cv\.pdf$/);
     expect(lien).toHaveAttribute('download');
   });
