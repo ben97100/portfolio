@@ -1,23 +1,24 @@
-import React from 'react';
+import { StrictMode, Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
-import ReactDOM from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
 
 import Rapport from './components/Rapport/Rapport';
 // Pages de détail chargées à la demande : la page d'accueil reste légère.
-const ProjectDetail = React.lazy(() => import('./components/ProjectDetail/ProjectDetail'));
-const RapportDetail = React.lazy(() => import('./components/Rapport/RapportDetail'));
+const ProjectDetail = lazy(() => import('./components/ProjectDetail/ProjectDetail'));
+const RapportDetail = lazy(() => import('./components/Rapport/RapportDetail'));
 import Introuvable from './components/Rapport/Introuvable';
 import './fonts.css';
 import './styles.css';
 
 import { LanguageContext } from './context/LanguageContext';
 import { signalerVisite } from './data/api';
+import type { Langue } from './types';
 
 // Anti-clickjacking : GitHub Pages ne permet pas l'en-tête X-Frame-Options, donc si un autre
 // site affiche le portfolio dans un cadre, on en sort.
 if (window.top !== window.self) {
   try {
-    window.top.location = window.self.location.href;
+    window.top!.location.href = window.self.location.href;
   } catch {
     document.documentElement.style.display = 'none';
   }
@@ -39,18 +40,18 @@ function AncienBlog() {
 }
 
 function App() {
-  const [language, setLanguage] = React.useState(() => {
+  const [language, setLanguage] = useState<Langue>(() => {
     const stored = localStorage.getItem('language');
     return stored === 'en' ? 'en' : 'fr';
   });
 
-  React.useEffect(() => localStorage.setItem('language', language), [language]);
-  const contexte = React.useMemo(() => ({ language, setLanguage }), [language]);
+  useEffect(() => localStorage.setItem('language', language), [language]);
+  const contexte = useMemo(() => ({ language, setLanguage }), [language]);
 
   return (
     <LanguageContext.Provider value={contexte}>
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
-        <React.Suspense fallback={<div className="rapport" aria-busy="true" />}>
+        <Suspense fallback={<div className="rapport" aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Rapport />} />
           {/* Ancienne adresse du portfolio : on garde les liens existants fonctionnels */}
@@ -61,10 +62,14 @@ function App() {
           <Route path="/blog/:id" element={<AncienBlog />} />
           <Route path="*" element={<Introuvable />} />
         </Routes>
-        </React.Suspense>
+        </Suspense>
       </BrowserRouter>
     </LanguageContext.Provider>
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

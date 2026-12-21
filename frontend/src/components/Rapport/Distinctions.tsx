@@ -1,5 +1,5 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import type { Langue } from '../../types';
 
 const TEXTES = {
   fr: {
@@ -31,8 +31,8 @@ const CERTIFS = [
   { nom: 'Python for Everybody', emetteur: 'University of Michigan', annee: '2023' },
 ];
 
-export default function Distinctions({ language }) {
-  const t = TEXTES[language] || TEXTES.fr;
+export default function Distinctions({ language }: { language: Langue }) {
+  const t = TEXTES[language];
   return (
     <section id="distinctions" className="r-section" aria-labelledby="distinctions-titre">
       <div className="r-head">

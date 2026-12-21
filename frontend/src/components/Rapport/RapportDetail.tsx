@@ -1,10 +1,12 @@
-import React, { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { LanguageContext } from '../../context/LanguageContext';
 import { chargerRapport, chargerRapports, rapportsDeSecours } from '../../data/api';
 import { dateLisible } from './Rapports';
+import type { RapportTechnique, TexteRapport } from '../../types';
+import { traduire } from '../../utils/textes';
 import Introuvable from './Introuvable';
 import './Rapport.css';
 
@@ -15,47 +17,47 @@ const TEXTES = {
 
 // Liens du Markdown : internes via le routeur, externes dans un nouvel onglet sécurisé.
 // react-markdown n'interprète jamais de HTML brut : pas d'injection de script possible.
-function Lien({ href = '', children }) {
+function Lien({ href = '', children }: { href?: string; children?: ReactNode }) {
   if (href.startsWith('/')) return <Link to={href} viewTransition>{children}</Link>;
   return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
 export default function RapportDetail() {
-  const { id } = useParams();
+  const { id = '' } = useParams();
   const { language } = useContext(LanguageContext);
-  const t = TEXTES[language] || TEXTES.fr;
-  const [rapport, setRapport] = useState(null);
-  const [etat, setEtat] = useState('chargement');
+  const t = TEXTES[language];
+  const [rapport, setRapport] = useState<RapportTechnique | null>(null);
+  const [etat, setEtat] = useState<'chargement' | 'ok' | 'erreur'>('chargement');
   const [liste, setListe] = useState(rapportsDeSecours);
 
   useEffect(() => {
     let actif = true;
     setEtat('chargement');
     window.scrollTo(0, 0);
-    chargerRapport(id).then((r) => {
+    void chargerRapport(id).then((r) => {
       if (!actif) return;
       setRapport(r);
       setEtat(r ? 'ok' : 'erreur');
     });
-    chargerRapports().then((l) => actif && setListe(l));
+    void chargerRapports().then((l) => actif && setListe(l));
     return () => {
       actif = false;
     };
   }, [id]);
 
   if (etat === 'erreur') return <Introuvable />;
-  const c = rapport ? rapport[language] || rapport.en || rapport.fr : null;
+  const c = rapport ? traduire<TexteRapport>(rapport, language) : null;
   const index = liste.findIndex((r) => r.id === id);
   const precedent = index > 0 ? liste[index - 1] : null;
   const suivant = index >= 0 && index < liste.length - 1 ? liste[index + 1] : null;
-  const titre = (r) => (r[language] || r.en || r.fr).title;
+  const titre = (r: RapportTechnique) => traduire<TexteRapport>(r, language).title;
 
   return (
     <div className="rapport">
       <main className="wrap r-page">
         <Link to="/#rapports" className="r-btn" viewTransition>{t.retour}</Link>
         {etat === 'chargement' && <p className="r-etat" role="status" style={{ marginTop: 32 }}>{t.chargement}</p>}
-        {etat === 'ok' && c && (
+        {etat === 'ok' && rapport && c && (
           <article>
             <p className="r-kicker" style={{ margin: '48px 0 24px' }}>
               {t.rapport} · {dateLisible(rapport.date, language)} · {t.par} {rapport.author}

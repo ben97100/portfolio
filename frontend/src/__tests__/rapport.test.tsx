@@ -1,15 +1,16 @@
-import React, { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, within, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { LanguageContext } from '../context/LanguageContext';
+import type { Langue } from '../types';
 import Rapport from '../components/Rapport/Rapport';
 import { FLAG } from '../components/Rapport/contact';
 import projets from '../../../backend/data/projects.json';
 import rapports from '../../../backend/data/posts.json';
 
-function AvecLangue({ children, langue = 'fr' }) {
-  const [language, setLanguage] = useState(langue);
+function AvecLangue({ children, langue = 'fr' }: { children: ReactNode; langue?: Langue }) {
+  const [language, setLanguage] = useState<Langue>(langue);
   return (
     <LanguageContext.Provider value={{ language, setLanguage }}>
       <MemoryRouter>{children}</MemoryRouter>
@@ -19,7 +20,7 @@ function AvecLangue({ children, langue = 'fr' }) {
 
 const rendre = () => render(<AvecLangue><Rapport /></AvecLangue>);
 
-function taper(commande) {
+function taper(commande: string) {
   const champ = screen.getByLabelText('Commande du terminal');
   fireEvent.change(champ, { target: { value: commande } });
   fireEvent.keyDown(champ, { key: 'Enter' });

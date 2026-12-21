@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import type { Langue } from '../../types';
 
 // Bouton « retour en haut » (ancien BackToTop), dans le style du rapport.
-export default function Haut({ language }) {
+export default function Haut({ language }: { language: Langue }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {

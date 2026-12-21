@@ -28,7 +28,7 @@ Quatre flags sont cachés sur le site. Choisis un nom d'agent dans la console (`
 ## Architecture
 
 ```text
-frontend/   React 19 + Vite 7, react-router 7 — publié sur GitHub Pages
+frontend/   React 19 + TypeScript strict + Vite 8, react-router 7 — publié sur GitHub Pages
 backend/    Express 5 + Mongoose 9 (MongoDB) — conteneur Docker sur Render, base MongoDB Atlas
 docs/       maquette du design
 ```
@@ -102,7 +102,8 @@ curl -H "Authorization: Bearer <jeton>" https://portfolio-api-ben97100.onrender.
 
 ```bash
 cd frontend
-npm run lint        # ESLint (React, hooks, accessibilité jsx-a11y)
+npm run typecheck   # TypeScript en mode strict
+npm run lint        # ESLint + typescript-eslint (React, hooks, accessibilité jsx-a11y)
 npm test            # Vitest + Testing Library
 npm run test:e2e    # Playwright sur le site construit, bureau et mobile, API coupée
 

@@ -1,4 +1,5 @@
-export function assetUrl(path) {
+/** Adresse d'un fichier de public/, en tenant compte du chemin de base (/portfolio/ sur GitHub Pages). */
+export function assetUrl(path?: string): string {
   if (!path) return '';
 
   if (/^https?:\/\//i.test(path) || path.startsWith('data:')) {

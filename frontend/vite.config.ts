@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve, dirname } from 'path'
 import { copyFileSync } from 'fs'
@@ -11,7 +11,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
  * on injecte une Content-Security-Policy en <meta> au build uniquement (le serveur de dev
  * de Vite a besoin de scripts inline). Seuls nos scripts, Google Fonts et l'API sont autorisés.
  */
-function securite(apiUrl) {
+function securite(apiUrl?: string): Plugin {
   let apiOrigin = ''
   try {
     apiOrigin = apiUrl ? new URL(apiUrl).origin : ''
@@ -34,7 +34,7 @@ function securite(apiUrl) {
   return {
     name: 'securite-portfolio',
     apply: 'build',
-    transformIndexHtml(html) {
+    transformIndexHtml(html: string) {
       return html.replace(
         '<meta charset="UTF-8" />',
         `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />\n    <meta name="referrer" content="strict-origin-when-cross-origin" />`,

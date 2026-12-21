@@ -1,7 +1,23 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { EMAIL, GITHUB, LINKEDIN } from './contact';
 import { FLAGS, soumettreFlag, chargerTableau } from '../../data/api';
+import { statut } from '../../data/http';
+import { traduire } from '../../utils/textes';
+import type { Langue, Projet, RapportTechnique } from '../../types';
+
+type TypeLigne = 'sortie' | 'commande' | 'erreur' | 'succes';
+interface Ligne {
+  type: TypeLigne;
+  texte: string;
+}
+
+interface ProprietesTerminal {
+  projets: Projet[];
+  rapports: RapportTechnique[];
+  language: Langue;
+  onFlag?: () => void;
+}
 
 const COMMANDES = ['help', 'whoami', 'ls', 'cat', 'open', 'rapports', 'read', 'stage', 'distinctions', 'contact', 'github', 'linkedin', 'agent', 'submit', 'flags', 'agents', 'clear'];
 const PSEUDO_VALIDE = /^[A-Za-z0-9_-]{3,20}$/;
@@ -43,22 +59,22 @@ const MSG = {
     whoami: ['Benoît Maillot — étudiant Epitech La Réunion, Bachelor 2e année.', 'Je construis, je surveille, j’attaque, je défends.'],
     stage: ['Recherche un stage du 5 avril au 31 juillet 2027.', 'Domaines : cybersécurité (blue/red team) ou développement.'],
     distinctions: ['1er de La Réunion de ma promo — Exegol (CTF offensif Epitech).', 'Détails : section Distinctions et rapport « bilan-exegol ».'],
-    introuvable: (c) => `commande introuvable : ${c}. Tape « help ».`,
-    inconnu: (d) => `introuvable : ${d}.`,
-    usage: (c) => `usage : ${c}`,
-    ouverture: (d) => `ouverture de ${d}…`,
+    introuvable: (c: string) => `commande introuvable : ${c}. Tape « help ».`,
+    inconnu: (d: string) => `introuvable : ${d}.`,
+    usage: (c: string) => `usage : ${c}`,
+    ouverture: (d: string) => `ouverture de ${d}…`,
     sudo: 'Tentative d’élévation de privilèges consignée au rapport. Bien essayé.',
     flagFichier: 'Permission refusée. Les flags ne sont pas rangés dans un fichier. Tape « flags » pour les indices.',
     rm: 'Opération refusée : ce rapport est en lecture seule.',
     contact: 'E-mail : ',
     nouvelOnglet: 'ouverture dans un nouvel onglet…',
     label: 'Commande du terminal',
-    pseudoOk: (p) => `Agent enregistré : ${p}. Tes flags seront inscrits à ton nom.`,
+    pseudoOk: (p: string) => `Agent enregistré : ${p}. Tes flags seront inscrits à ton nom.`,
     pseudoKo: 'Nom d’agent invalide : 3 à 20 caractères, lettres, chiffres, - ou _.',
     pseudoRequis: 'Choisis d’abord ton nom d’agent : agent <pseudo>',
     verif: 'Vérification…',
-    flagOk: (f, n, sur) => `Flag validé : « ${f} ».${n ? ` Score : ${n}/${sur}.` : ''}`,
-    flagDeja: (f) => `Flag « ${f} » déjà validé pour cet agent.`,
+    flagOk: (f: string, n?: number, sur?: number) => `Flag validé : « ${f} ».${n ? ` Score : ${n}/${sur}.` : ''}`,
+    flagDeja: (f: string) => `Flag « ${f} » déjà validé pour cet agent.`,
     flagKo: 'Flag invalide. Continue de chercher.',
     horsLigne: '(serveur injoignable : vérifié localement, pas encore inscrit au tableau)',
     tropVite: 'Trop de tentatives. Patiente quelques minutes.',
@@ -71,22 +87,22 @@ const MSG = {
     whoami: ['Benoît Maillot — Epitech student in Réunion Island, Bachelor year 2.', 'I build, monitor, attack and defend.'],
     stage: ['Looking for an internship from April 5 to July 31, 2027.', 'Fields: cybersecurity (blue/red team) or development.'],
     distinctions: ['1st in Réunion Island in my class — Exegol (Epitech offensive CTF).', 'Details: Distinctions section and the “bilan-exegol” report.'],
-    introuvable: (c) => `command not found: ${c}. Type “help”.`,
-    inconnu: (d) => `not found: ${d}.`,
-    usage: (c) => `usage: ${c}`,
-    ouverture: (d) => `opening ${d}…`,
+    introuvable: (c: string) => `command not found: ${c}. Type “help”.`,
+    inconnu: (d: string) => `not found: ${d}.`,
+    usage: (c: string) => `usage: ${c}`,
+    ouverture: (d: string) => `opening ${d}…`,
     sudo: 'Privilege escalation attempt logged in the report. Nice try.',
     flagFichier: 'Permission denied. Flags are not stored in a file. Type “flags” for hints.',
     rm: 'Operation denied: this report is read-only.',
     contact: 'Email: ',
     nouvelOnglet: 'opening in a new tab…',
     label: 'Terminal command',
-    pseudoOk: (p) => `Agent registered: ${p}. Your flags will be recorded under this name.`,
+    pseudoOk: (p: string) => `Agent registered: ${p}. Your flags will be recorded under this name.`,
     pseudoKo: 'Invalid agent name: 3 to 20 characters, letters, digits, - or _.',
     pseudoRequis: 'Choose your agent name first: agent <name>',
     verif: 'Checking…',
-    flagOk: (f, n, sur) => `Flag accepted: “${f}”.${n ? ` Score: ${n}/${sur}.` : ''}`,
-    flagDeja: (f) => `Flag “${f}” already captured by this agent.`,
+    flagOk: (f: string, n?: number, sur?: number) => `Flag accepted: “${f}”.${n ? ` Score: ${n}/${sur}.` : ''}`,
+    flagDeja: (f: string) => `Flag “${f}” already captured by this agent.`,
     flagKo: 'Invalid flag. Keep looking.',
     horsLigne: '(server unreachable: checked locally, not yet on the leaderboard)',
     tropVite: 'Too many attempts. Wait a few minutes.',
@@ -96,50 +112,51 @@ const MSG = {
   },
 };
 
-const lire = (cle, defaut) => {
+function lire<T>(cle: string, defaut: T): T {
   try {
-    return JSON.parse(localStorage.getItem(cle)) ?? defaut;
+    return (JSON.parse(localStorage.getItem(cle) ?? 'null') as T | null) ?? defaut;
   } catch {
     return defaut;
   }
-};
-const ecrire = (cle, valeur) => {
+}
+
+function ecrire(cle: string, valeur: unknown): void {
   try {
     localStorage.setItem(cle, JSON.stringify(valeur));
   } catch {
     /* stockage indisponible (navigation privée) : on continue sans mémoriser */
   }
-};
+}
 
-export default function Terminal({ projets, rapports, language, onFlag }) {
-  const m = MSG[language] || MSG.fr;
+export default function Terminal({ projets, rapports, language, onFlag }: ProprietesTerminal) {
+  const m = MSG[language];
   const navigate = useNavigate();
-  const [lignes, setLignes] = useState([{ type: 'sortie', texte: m.accueil }]);
+  const [lignes, setLignes] = useState<Ligne[]>([{ type: 'sortie', texte: m.accueil }]);
   const [saisie, setSaisie] = useState('');
-  const [historique, setHistorique] = useState([]);
+  const [historique, setHistorique] = useState<string[]>([]);
   const [position, setPosition] = useState(-1);
-  const [pseudo, setPseudo] = useState(() => lire('ctf-pseudo', ''));
-  const [trouves, setTrouves] = useState(() => lire('ctf-trouves', []));
-  const champ = useRef(null);
-  const ecran = useRef(null);
+  const [pseudo, setPseudo] = useState(() => lire<string>('ctf-pseudo', ''));
+  const [trouves, setTrouves] = useState(() => lire<string[]>('ctf-trouves', []));
+  const champ = useRef<HTMLInputElement>(null);
+  const ecran = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (ecran.current) ecran.current.scrollTop = ecran.current.scrollHeight;
   }, [lignes]);
 
-  const afficher = (nouvelles) => setLignes((l) => [...l, ...nouvelles].slice(-200));
-  const dire = (texte, type = 'sortie') => afficher([{ type, texte }]);
-  const titre = (o) => (o[language] || o.en || o.fr).title;
-  const projet = (id) => projets.find((p) => p.id === id);
-  const rapport = (id) => rapports.find((p) => p.id === id);
+  const afficher = (nouvelles: Ligne[]) => setLignes((l) => [...l, ...nouvelles].slice(-200));
+  const dire = (texte: string, type: TypeLigne = 'sortie') => afficher([{ type, texte }]);
+  const titre = (o: Projet | RapportTechnique) => traduire<{ title: string }>(o, language).title;
+  const projet = (id: string) => projets.find((p) => p.id === id);
+  const rapport = (id: string) => rapports.find((p) => p.id === id);
 
-  async function valider(flag) {
+  async function valider(flag: string): Promise<void> {
     if (!pseudo) return dire(m.pseudoRequis, 'erreur');
     dire(m.verif);
     try {
       const r = await soumettreFlag(flag, pseudo);
-      if (!r.ok) return dire(m.flagKo, 'erreur');
-      const nom = r.flag[language] || r.flag.fr;
+      if (!r.ok || !r.flag) return dire(m.flagKo, 'erreur');
+      const nom = r.flag[language];
       const deja = r.nouveau === false;
       if (!trouves.includes(r.flag.id)) {
         const liste = [...trouves, r.flag.id];
@@ -150,20 +167,18 @@ export default function Terminal({ projets, rapports, language, onFlag }) {
       if (r.horsLigne) dire(m.horsLigne);
       onFlag?.();
     } catch (err) {
-      dire(err.status === 429 ? m.tropVite : m.pseudoKo, 'erreur');
+      dire(statut(err) === 429 ? m.tropVite : m.pseudoKo, 'erreur');
     }
-    return undefined;
   }
 
-  async function tableau() {
+  async function tableau(): Promise<void> {
     const t = await chargerTableau();
     if (!t) return dire(m.tableauKo, 'erreur');
     if (!t.agents.length) return dire(m.tableauVide);
-    afficher(t.agents.map((a, i) => ({ type: 'sortie', texte: `${String(i + 1).padStart(2)}. ${a.pseudo.padEnd(20)} ${a.flags}/${t.sur}` })));
-    return undefined;
+    afficher(t.agents.map((a, i): Ligne => ({ type: 'sortie', texte: `${String(i + 1).padStart(2)}. ${a.pseudo.padEnd(20)} ${a.flags}/${t.sur}` })));
   }
 
-  function executer(brut) {
+  function executer(brut: string): void {
     const commande = brut.trim();
     const [nom = '', ...args] = commande.split(/\s+/);
     const arg = args.join(' ');
@@ -174,24 +189,24 @@ export default function Terminal({ projets, rapports, language, onFlag }) {
         break;
       case 'help':
       case 'aide':
-        afficher((AIDE[language] || AIDE.fr).map((texte) => ({ type: 'sortie', texte })));
+        afficher(AIDE[language].map((texte): Ligne => ({ type: 'sortie', texte })));
         break;
       case 'whoami':
-        afficher(m.whoami.map((texte) => ({ type: 'sortie', texte })));
+        afficher(m.whoami.map((texte): Ligne => ({ type: 'sortie', texte })));
         break;
       case 'ls':
         dire(projets.map((p) => p.id).join('   '));
         break;
       case 'rapports':
-        afficher(rapports.map((r) => ({ type: 'sortie', texte: `${r.id.padEnd(26)} ${titre(r)}` })));
+        afficher(rapports.map((r): Ligne => ({ type: 'sortie', texte: `${r.id.padEnd(26)} ${titre(r)}` })));
         break;
       case 'cat':
         if (!arg) dire(m.usage('cat <dossier>'), 'erreur');
         else if (/flag/i.test(arg)) dire(m.flagFichier, 'erreur');
         else if (!projet(arg)) dire(m.inconnu(arg), 'erreur');
         else {
-          const p = projet(arg);
-          const t = p[language] || p.en || p.fr;
+          const p = projet(arg)!;
+          const t = traduire(p, language);
           afficher([
             { type: 'sortie', texte: `== ${t.title.toUpperCase()} ==` },
             { type: 'sortie', texte: t.description },
@@ -211,10 +226,10 @@ export default function Terminal({ projets, rapports, language, onFlag }) {
         break;
       }
       case 'stage':
-        afficher(m.stage.map((texte) => ({ type: 'sortie', texte })));
+        afficher(m.stage.map((texte): Ligne => ({ type: 'sortie', texte })));
         break;
       case 'distinctions':
-        afficher(m.distinctions.map((texte) => ({ type: 'sortie', texte })));
+        afficher(m.distinctions.map((texte): Ligne => ({ type: 'sortie', texte })));
         break;
       case 'contact':
         dire(m.contact + EMAIL);
@@ -234,16 +249,16 @@ export default function Terminal({ projets, rapports, language, onFlag }) {
         break;
       case 'submit':
         if (!arg) dire(m.usage('submit <flag>'), 'erreur');
-        else valider(arg);
+        else void valider(arg);
         break;
       case 'flags':
         afficher(FLAGS.map((f) => ({
-          type: trouves.includes(f.id) ? 'succes' : 'sortie',
+          type: (trouves.includes(f.id) ? 'succes' : 'sortie') as TypeLigne,
           texte: `[${trouves.includes(f.id) ? 'x' : ' '}] ${(language === 'en' ? f.en : f.fr).padEnd(20)} ${trouves.includes(f.id) ? m.trouve : (language === 'en' ? f.indiceEn : f.indiceFr)}`,
         })));
         break;
       case 'agents':
-        tableau();
+        void tableau();
         break;
       case 'sudo':
         dire(m.sudo, 'erreur');
@@ -260,8 +275,8 @@ export default function Terminal({ projets, rapports, language, onFlag }) {
   }
 
   // Autocomplétion : commande, puis identifiant de dossier ou de rapport.
-  function completer() {
-    const [nom, ...reste] = saisie.split(' ');
+  function completer(): void {
+    const [nom = '', ...reste] = saisie.split(' ');
     if (reste.length === 0) {
       const choix = COMMANDES.filter((c) => c.startsWith(nom));
       if (choix.length === 1) setSaisie(`${choix[0]} `);
@@ -275,7 +290,7 @@ export default function Terminal({ projets, rapports, language, onFlag }) {
     else if (choix.length > 1) dire(choix.join('   '));
   }
 
-  function auClavier(e) {
+  function auClavier(e: KeyboardEvent<HTMLInputElement>): void {
     if (e.key === 'Enter') {
       e.preventDefault();
       executer(saisie);
@@ -290,12 +305,12 @@ export default function Terminal({ projets, rapports, language, onFlag }) {
       e.preventDefault();
       const p = Math.min(position + 1, historique.length - 1);
       setPosition(p);
-      setSaisie(historique[p]);
+      setSaisie(historique[p] ?? '');
     } else if (e.key === 'ArrowDown' && position >= 0) {
       e.preventDefault();
       const p = position - 1;
       setPosition(p);
-      setSaisie(p >= 0 ? historique[p] : '');
+      setSaisie(p >= 0 ? (historique[p] ?? '') : '');
     }
   }
 

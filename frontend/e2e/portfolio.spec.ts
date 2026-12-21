@@ -1,12 +1,12 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 // Le serveur Render peut dormir : on coupe l'API pour vérifier que le site tient seul.
 test.beforeEach(async ({ page }) => {
   await page.route(/\/api\//, (route) => route.abort());
 });
 
-function surveillerErreurs(page) {
-  const erreurs = [];
+function surveillerErreurs(page: Page): string[] {
+  const erreurs: string[] = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
   page.on('console', (m) => {
     // Les appels à l'API coupée sont attendus ; tout le reste (CSP, React) est une vraie erreur.
@@ -29,7 +29,7 @@ test('le CV public se télécharge et ne contient pas le téléphone', async ({ 
   await page.goto('/');
   const lien = page.getByRole('link', { name: /Télécharger le CV/i });
   await expect(lien).toBeVisible();
-  const reponse = await request.get(await lien.getAttribute('href'));
+  const reponse = await request.get((await lien.getAttribute('href')) ?? '');
   expect(reponse.ok()).toBeTruthy();
   expect(reponse.headers()['content-type']).toContain('application/pdf');
   const octets = (await reponse.body()).toString('latin1');
@@ -65,11 +65,11 @@ test('une adresse inconnue affiche la page 404 du rapport', async ({ page }) => 
 });
 
 test('mini-CTF : le flag de la console se valide dans le terminal', async ({ page }) => {
-  const messages = [];
+  const messages: string[] = [];
   page.on('console', (m) => messages.push(m.text()));
   await page.goto('/');
   const indice = messages.find((m) => m.includes('Pièce à conviction'));
-  const base64 = indice.match(/[A-Za-z0-9+/]{20,}={0,2}/)[0];
+  const base64 = indice?.match(/[A-Za-z0-9+/]{20,}={0,2}/)?.[0] ?? '';
   const flag = Buffer.from(base64, 'base64').toString();
 
   const champ = page.getByLabel('Commande du terminal');

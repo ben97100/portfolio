@@ -1,7 +1,9 @@
-import React, { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { LanguageContext } from '../../context/LanguageContext';
-import { assetUrl } from '../../utils/asset.js';
+import { assetUrl } from '../../utils/asset';
+import { traduire } from '../../utils/textes';
+import type { DetailsProjet, Projet, TexteProjet } from '../../types';
 import { chargerProjet, chargerProjets, projetsDeSecours } from '../../data/projets';
 import Introuvable from '../Rapport/Introuvable';
 import '../Rapport/Rapport.css';
@@ -14,7 +16,7 @@ const TEXTES = {
     stack: 'Stack',
     equipe: 'Équipe',
     solo: 'Solo',
-    personnes: (n) => `${n} personnes`,
+    personnes: (n: number) => `${n} personnes`,
     code: 'Voir le code sur GitHub',
     demo: 'Voir le site',
     precedent: 'Dossier précédent',
@@ -28,7 +30,7 @@ const TEXTES = {
     stack: 'Stack',
     equipe: 'Team',
     solo: 'Solo',
-    personnes: (n) => `${n} people`,
+    personnes: (n: number) => `${n} people`,
     code: 'View the code on GitHub',
     demo: 'Visit the site',
     precedent: 'Previous case',
@@ -38,23 +40,23 @@ const TEXTES = {
 };
 
 export default function ProjectDetail() {
-  const { id } = useParams();
+  const { id = '' } = useParams();
   const { language } = useContext(LanguageContext);
-  const t = TEXTES[language] || TEXTES.fr;
-  const [project, setProject] = useState(null);
-  const [etat, setEtat] = useState('chargement');
+  const t = TEXTES[language];
+  const [project, setProject] = useState<Projet | null>(null);
+  const [etat, setEtat] = useState<'chargement' | 'ok' | 'erreur'>('chargement');
   const [liste, setListe] = useState(projetsDeSecours);
 
   useEffect(() => {
     let actif = true;
     setEtat('chargement');
     window.scrollTo(0, 0);
-    chargerProjet(id).then((data) => {
+    void chargerProjet(id).then((data) => {
       if (!actif) return;
       setProject(data);
       setEtat(data ? 'ok' : 'erreur');
     });
-    chargerProjets().then((data) => actif && setListe(data));
+    void chargerProjets().then((data) => actif && setListe(data));
     return () => {
       actif = false;
     };
@@ -63,12 +65,12 @@ export default function ProjectDetail() {
   const index = liste.findIndex((p) => p.id === id);
   const precedent = index > 0 ? liste[index - 1] : null;
   const suivant = index >= 0 && index < liste.length - 1 ? liste[index + 1] : null;
-  const titre = (p) => (p[language] || p.en || p.fr).title;
+  const titre = (p: Projet) => traduire<TexteProjet>(p, language).title;
 
   if (etat === 'erreur') return <Introuvable />;
 
-  const texte = project ? project[language] || project.en || project.fr : null;
-  const details = project?.details ? project.details[language] || project.details.fr : null;
+  const texte = project ? traduire<TexteProjet>(project, language) : null;
+  const details = project?.details ? traduire<DetailsProjet>(project.details, language) : null;
 
   return (
     <div className="rapport">
@@ -77,7 +79,7 @@ export default function ProjectDetail() {
 
         {etat === 'chargement' && <p className="r-etat" role="status">{t.chargement}</p>}
 
-        {etat === 'ok' && texte && (
+        {etat === 'ok' && project && texte && (
           <article>
             <p className="r-kicker" style={{ marginBottom: 24 }}>{t.dossier} · {project.id}</p>
             <h1 className="display" style={{ fontSize: 'clamp(56px, 9vw, 120px)', lineHeight: 1.02, margin: 0 }}>{texte.title}</h1>
@@ -110,13 +112,13 @@ export default function ProjectDetail() {
                     <p>{details.role}</p>
                   </section>
                 )}
-                {details.realisations?.length > 0 && (
+                {!!details.realisations?.length && (
                   <section>
                     <h2>{t.sections.realisations.toUpperCase()}</h2>
                     <ul>{details.realisations.map((r) => <li key={r}>{r}</li>)}</ul>
                   </section>
                 )}
-                {details.resultats?.length > 0 && (
+                {!!details.resultats?.length && (
                   <section className="r-details__resultats">
                     <h2>{t.sections.resultats.toUpperCase()}</h2>
                     <ul>{details.resultats.map((r) => <li key={r}>{r}</li>)}</ul>

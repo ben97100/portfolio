@@ -1,17 +1,18 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import type { Langue, RapportTechnique, TexteRapport } from '../../types';
+import { traduire } from '../../utils/textes';
 
 const TEXTES = {
   fr: { titre: 'Rapports', sous: 'Synthèses techniques, sans spoiler', lire: 'Lire le rapport', note: 'Les flags et les solutions pas à pas restent privés : ces challenges servent encore aux promotions suivantes.' },
   en: { titre: 'Reports', sous: 'Technical write-ups, spoiler-free', lire: 'Read the report', note: 'Flags and step-by-step solutions stay private: these challenges are still used by later classes.' },
 };
 
-export function dateLisible(iso, language) {
+export function dateLisible(iso: string, language: Langue): string {
   return new Date(`${iso}T12:00:00`).toLocaleDateString(language === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-export default function Rapports({ rapports, language }) {
-  const t = TEXTES[language] || TEXTES.fr;
+export default function Rapports({ rapports, language }: { rapports: RapportTechnique[]; language: Langue }) {
+  const t = TEXTES[language];
   return (
     <section id="rapports" className="r-section" aria-labelledby="rapports-titre">
       <div className="r-head">
@@ -20,7 +21,7 @@ export default function Rapports({ rapports, language }) {
       </div>
       <ol className="r-rapports">
         {rapports.map((r, i) => {
-          const c = r[language] || r.en || r.fr;
+          const c = traduire<TexteRapport>(r, language);
           return (
             <li key={r.id}>
               <Link to={`/rapport/${r.id}`} viewTransition>
