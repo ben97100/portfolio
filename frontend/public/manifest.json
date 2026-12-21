@@ -6,7 +6,24 @@
   "display": "standalone",
   "background_color": "#efeadf",
   "theme_color": "#141414",
-  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
   "lang": "fr",
-  "categories": ["portfolio", "developer", "security"]
+  "categories": [
+    "portfolio",
+    "developer",
+    "security"
+  ]
 }

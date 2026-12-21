@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#8b5cf6"/>
-      <stop offset="100%" style="stop-color:#06b6d4"/>
-    </linearGradient>
-  </defs>
-  <circle cx="50" cy="50" r="45" fill="url(#grad)"/>
-  <text x="50" y="65" font-family="Arial Black, sans-serif" font-size="40" font-weight="bold" fill="white" text-anchor="middle">DJ</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#141414"/>
+  <rect x="6" y="6" width="52" height="52" fill="none" stroke="#ff3b1f" stroke-width="4"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Impact, 'Anton', 'Arial Narrow', sans-serif" font-size="34" fill="#efeadf" letter-spacing="1">BM</text>
+  <rect x="44" y="40" width="8" height="5" fill="#ff3b1f"/>
 </svg>
