@@ -14,13 +14,16 @@ Portfolio d'un étudiant Epitech (Bachelor, La Réunion) orienté cybersécurit�
 | Fiche signalétique | Profil, recherche de stage (5 avril → 31 juillet 2027), distinction Exegol |
 | Distinctions | 1er de La Réunion de ma promo au CTF Exegol, certifications |
 | Dossiers | 13 dossiers (dont le stage au CHU) filtrables (défense, attaque, IA, dev), chacun avec une fiche détaillée : contexte, rôle, réalisations, résultats. **Pièces à conviction** : vidéo du tableau de bord Wazuh pendant une attaque, captures réelles des projets lancés en local (Wazuh, Grafana, n8n, bancs de test) et mesures chiffrées (Lynis au CHU, fuites de Codename, robustesse du watermark d'Aegis sur 200 images) |
-| Replay | Les 114 vraies alertes Wazuh d'un rejeu de la chaîne d'attaques de Sentinel X, rejouées dans le navigateur (compteurs, niveaux, techniques MITRE ATT&CK) |
-| Rapports | Synthèses de write-ups CTF, **sans flag ni solution pas à pas** |
+| Replay | Les 114 vraies alertes Wazuh d'un rejeu de la chaîne d'attaques de Sentinel X, rejouées dans le navigateur (compteurs, niveaux) et placées sur une **matrice MITRE ATT&CK** qui s'allume au fil de l'attaque |
+| Salle d'entraînement (`/entrainement`) | Une page volontairement vulnérable à la XSS, isolée dans un cadre sandbox (sans `allow-same-origin`). Chaque essai passe dans la vraie règle Wazuh 100300 de Sentinel X, qui dit en direct si elle l'a détecté ou s'il l'a contournée. Bascule vers la version corrigée (`textContent`) |
+| Défiez mon agent (`/defi`) | Jeu de prompt injection : un agent Claude garde un mot de passe tiré au hasard sur le serveur. Trois niveaux, le dernier avec un filtre de sortie côté serveur. Actif seulement si `ANTHROPIC_API_KEY` est défini |
+| En ce moment (`/maintenant`) | Ce sur quoi je travaille, avec sa date de mise à jour (`frontend/src/data/maintenant.ts`) |
+| Rapports | Synthèses de write-ups CTF, **sans flag ni solution pas à pas**, et « Comment j'ai sécurisé ce portfolio » (modèle de menace, protections, erreurs corrigées) |
 | État du système | Compteurs en direct (visites, agents, flags) et activité GitHub récente |
 | Blindage | Les mesures de sécurité du site, avec la CSP réellement appliquée lue en direct dans le navigateur |
 | Console | Terminal : `help`, `ls`, `cat`, `open`, `read`, `agent`, `submit`, `flags`, `agents`… avec historique (↑ ↓) et complétion (Tab) |
 | Transmission | Formulaire de contact protégé (limite de débit, champ piège anti-robots), envoi par l'API de Resend |
-| Partout | Avatar 3D (Three.js, chargé à la demande) qui accueille et parle via la synthèse vocale du navigateur, palette de commandes **Ctrl+K**, mode nuit, flux RSS des rapports (`rapports.xml`) |
+| Partout | Avatar 3D (Three.js, chargé à la demande) qui accueille et parle via la synthèse vocale du navigateur, palette de commandes **Ctrl+K**, mode nuit, flux RSS des rapports (`rapports.xml`). L'avatar répond à des questions prêtes (projet, stage, Exegol, contact) ; il lit ma vraie voix si des enregistrements sont déposés dans `public/voix/<langue>/<sujet>.mp3`. Chaque dossier s'imprime ou s'enregistre en PDF proprement |
 
 Le site reste entièrement utilisable quand l'API dort (Render endort l'instance gratuite après ~15 min sans visite) : projets et rapports ont une copie de secours embarquée, et les flags se vérifient hors ligne par empreinte SHA-256. Les compteurs attendent le réveil du serveur puis s'affichent seuls, et le workflow `reveil-api.yml` garde l'API éveillée de 8 h à minuit (heure de La Réunion), dans le quota gratuit de Render.
 
@@ -74,6 +77,9 @@ Toutes les routes sont sous `/api`. Elles sont limitées à 300 requêtes par 15
 | GET | `/api/ctf/flags` | Liste et indices des flags (jamais les flags eux-mêmes) |
 | POST | `/api/ctf/submit` | `{ flag, pseudo }` → validation, 20 essais par 15 minutes |
 | GET | `/api/ctf/scoreboard` | Top 10 des agents |
+| GET | `/api/agent/etat` | Défi de l'agent : actif ou non, messages restants du jour, tentatives et réussites par niveau |
+| POST | `/api/agent/message` | `{ niveau, message }` → réponse de l'agent, 8 messages par 15 minutes, 600 caractères au plus |
+| POST | `/api/agent/deviner` | `{ niveau, mot }` → le mot de passe est-il le bon ? 10 essais par 15 minutes |
 | POST | `/api/contact` | `{ name, email, message }` → message enregistré et envoyé par e-mail, 5 par heure |
 | GET | `/api/admin/messages` | Messages reçus (jeton administrateur requis) |
 | PATCH | `/api/admin/messages/:id/lu` | Marquer un message comme lu |
@@ -90,6 +96,9 @@ Toutes les routes sont sous `/api`. Elles sont limitées à 300 requêtes par 15
 | `GITHUB_USER` | non | Compte dont on affiche l'activité (`ben97100` par défaut) |
 | `GITHUB_TOKEN` | non | Jeton en lecture seule, pour relever la limite de l'API GitHub |
 | `EXTRA_ORIGINS` | non | Origines CORS supplémentaires, séparées par des virgules |
+| `ANTHROPIC_API_KEY` | non | Active le défi de l'agent. Sans elle, `/defi` affiche « en pause » et le lien n'apparaît pas |
+| `AGENT_MODELE` | non | Modèle de l'agent (`claude-opus-5-5` par défaut) |
+| `AGENT_PLAFOND_JOUR` | non | Nombre maximal de messages par jour pour tout le site (150 par défaut) : plafonne la facture |
 
 Côté frontend, une seule variable : `VITE_API_URL`.
 
@@ -115,13 +124,14 @@ cd ../backend
 npm test            # node:test + supertest (MongoDB requis)
 ```
 
-La CI (`.github/workflows/ci.yml`) lance à chaque pull request : lint, tests et build du frontend, tests e2e Playwright, tests de l'API contre un vrai MongoDB, détection de secrets (gitleaks, tout l'historique) et audit des dépendances. La branche `main` est protégée : fusion uniquement par pull request avec tous les contrôles au vert.
+La CI (`.github/workflows/ci.yml`) lance à chaque pull request : lint, tests et build du frontend, tests e2e Playwright, tests de l'API contre un vrai MongoDB, détection de secrets (gitleaks, tout l'historique), audit des dépendances et **Lighthouse CI** (`frontend/lighthouserc.json`) : accessibilité et SEO à 95 au moins, bonnes pratiques à 90, sur quatre pages ; le rapport est joint au run. La branche `main` est protégée : fusion uniquement par pull request avec tous les contrôles au vert.
 
 ## Sécurité
 
 - CSP stricte injectée au build (GitHub Pages ne permet pas d'en-têtes HTTP), protection contre le clickjacking, aucune ressource externe (polices hébergées sur le site).
 - API : helmet, CORS sur liste blanche, corps limités à 10 ko, validation des entrées, filtres Mongo assainis, limites de débit, erreurs 500 sans détails.
 - Image Docker Node 22 qui tourne sans droits root, avec contrôle de santé.
+- Le défi de l'agent : le mot de passe est tiré au hasard au démarrage et ne quitte jamais le serveur ; une seule question par appel, sans historique ; plafond quotidien global.
 - Les failles se signalent en privé : voir [SECURITY.md](SECURITY.md).
 
 ## Déploiement
@@ -129,6 +139,7 @@ La CI (`.github/workflows/ci.yml`) lance à chaque pull request : lint, tests et
 - **Frontend** : automatique à chaque fusion dans `main` (`frontend-deploy.yml`), après les tests.
 - **Base de données** : cluster gratuit MongoDB Atlas. Créer un utilisateur dédié, autoriser l'accès réseau `0.0.0.0/0` (Render gratuit n'a pas d'IP fixe), copier la chaîne `mongodb+srv://…`.
 - **Backend** : Render > New > Blueprint > ce dépôt. `render.yaml` crée le service Docker gratuit ; saisir les secrets (`MONGO_URI`, `ADMIN_TOKEN`, etc.) quand Render les demande. Chaque fusion dans `main` redéploie l'API.
+- **Cloudflare Pages (prêt, inactif)** : `frontend/cloudflare/_headers` pose de vrais en-têtes HTTP (CSP avec `frame-ancestors`, HSTS, COOP…), ce que GitHub Pages ne permet pas. Pour l'activer : créer le projet `portfolio-ben97100`, ajouter les secrets `CLOUDFLARE_API_TOKEN` (droit Pages:Edit seul) et `CLOUDFLARE_ACCOUNT_ID`, la variable de dépôt `CLOUDFLARE_PAGES=true`, et l'origine Cloudflare dans `EXTRA_ORIGINS` sur Render.
 - **Données** : une fois, puis à chaque changement de `backend/data/` : `cd backend && MONGO_URI='<chaîne Atlas>' npm run migrate`.
 
 ## Licence

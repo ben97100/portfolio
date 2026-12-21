@@ -90,6 +90,13 @@ ${items}
 
 type Traduit = { fr: { title: string; description?: string; summary?: string } }
 
+/** Pages du site qui ne viennent pas des données (dossiers et rapports). */
+const PAGES_FIXES = [
+  { chemin: 'maintenant', titre: 'En ce moment', description: 'Ce sur quoi je travaille en ce moment : projets en cours, recherche de stage et chantiers du portfolio.' },
+  { chemin: 'defi', titre: 'Défiez mon agent : un jeu de prompt injection', description: 'Un agent Claude garde un mot de passe tiré au hasard sur le serveur. Trois niveaux, dont un filtre de sortie : fais-le parler.' },
+  { chemin: 'entrainement', titre: 'Salle d’entraînement : attaque, puis détecte', description: 'Une page volontairement vulnérable (XSS), isolée dans un cadre sandbox : attaque-la et regarde ma règle Wazuh de Sentinel X te détecter en direct.' },
+]
+
 /**
  * Une vraie page HTML par dossier et par rapport (dist/project/<id>.html…) : GitHub Pages
  * les sert avec le code 200 au lieu de passer par 404.html, et chacune a son titre, sa
@@ -105,6 +112,7 @@ function pagesStatiques(): Plugin {
       const pages = [
         ...lire('projects.json').map((p) => ({ chemin: `project/${p.id}`, titre: p.fr.title, description: p.fr.description ?? '' })),
         ...lire('posts.json').map((p) => ({ chemin: `rapport/${p.id}`, titre: p.fr.title, description: p.fr.summary ?? '' })),
+        ...PAGES_FIXES,
       ]
       for (const page of pages) {
         const titre = echapper(`${page.titre} | Benoît Maillot`)

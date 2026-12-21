@@ -435,3 +435,76 @@ html[data-theme="nuit"] .r-term { background: #0d0d0d; border-color: var(--trait
 .r-palette li[aria-selected="true"] small { color: var(--alerte); }
 .r-palette__vide { padding: 14px 18px; color: var(--gris); }
 .r-palette__aide { margin: 0; padding: 10px 18px; border-top: 1px solid var(--trait); font-size: 12px; color: var(--gris); }
+
+/* Matrice MITRE ATT&CK du replay */
+.r-mitre { margin-top: 20px; }
+.r-mitre h3 { font-size: 13px; letter-spacing: .16em; margin: 0 0 12px; }
+.r-mitre__grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.r-mitre__colonne h4 { margin: 0 0 6px; padding: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: var(--encre); color: var(--papier); min-height: 52px; }
+.r-mitre__colonne ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.r-mitre__case { border: 1px solid var(--trait); padding: 8px; font-size: 12px; display: grid; gap: 4px; background: var(--papier-clair); transition: background .4s, color .4s; }
+.r-mitre__case code { font-weight: 700; }
+.r-mitre__case small { color: var(--gris); }
+.r-mitre__case--touchee { background: color-mix(in srgb, var(--alerte) calc(var(--intensite, 0) * 45%), var(--papier-clair)); border-color: var(--alerte); box-shadow: inset 4px 0 0 var(--alerte); }
+.r-mitre__case--touchee small { color: var(--encre); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .r-mitre__case { transition: none; } }
+@media (max-width: 960px) { .r-mitre__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Salle d'entraînement (XSS) */
+.r-labo { padding-top: 48px; padding-bottom: 96px; }
+.r-labo > .r-kicker { margin-top: 32px; }
+.r-labo h1 { font-size: clamp(44px, 8vw, 96px); margin: 8px 0 20px; line-height: .95; }
+.r-labo__intro { max-width: 820px; line-height: 1.6; }
+.r-labo__mission { max-width: 820px; border-left: 4px solid var(--alerte); padding-left: 14px; }
+.r-labo__indices { margin: 0 0 28px; max-width: 820px; }
+.r-labo__indices summary { cursor: pointer; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; min-height: 44px; display: flex; align-items: center; }
+.r-labo__grille { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+.r-labo__cadre { display: block; width: 100%; height: 260px; border: 2px solid var(--encre); background: #fff; margin-top: 12px; }
+.r-labo__resultat { margin-top: 16px; border: 2px solid var(--alerte); padding: 14px 18px; background: var(--papier-clair); }
+.r-labo__resultat p { margin: 0 0 8px; }
+.r-labo__detection { border: 2px solid var(--encre); background: #0d0d0d; color: #e9e4d8; padding: 18px; }
+.r-labo__detection h2 { font-size: 13px; letter-spacing: .16em; margin: 0 0 8px; }
+.r-labo__detection .r-note { color: #a9a294; }
+.r-labo__detection ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.r-labo__essai { border-left: 3px solid #5f594e; padding: 6px 10px; display: grid; gap: 4px; font-size: 13px; overflow-wrap: anywhere; }
+.r-labo__essai span { color: #a9a294; font-size: 12px; }
+.r-labo__essai--alerte { border-left-color: #ff5a3c; background: rgba(255, 90, 60, .1); }
+.r-labo__essai--alerte span { color: #ff7a5c; font-weight: 700; }
+.r-labo__lecons { margin-top: 40px; max-width: 820px; }
+.r-labo__lecons h2 { font-size: 13px; letter-spacing: .16em; }
+.r-labo__lecons li { margin: 8px 0; line-height: 1.6; }
+@media (max-width: 860px) { .r-labo__grille { grid-template-columns: 1fr; } }
+.r-defi__form { display: grid; gap: 8px; margin: 0 0 20px; }
+.r-defi__form label { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+.r-defi__form textarea, .r-defi__form input { font: inherit; padding: 10px 12px; border: 2px solid var(--encre); background: var(--papier-clair); color: var(--encre); min-height: 44px; }
+.r-defi__form--ligne { grid-template-columns: 1fr auto; }
+.r-defi__form--ligne label { grid-column: 1 / -1; }
+.r-defi__form .r-btn { justify-self: start; }
+.r-defi__form button:disabled { opacity: .5; cursor: not-allowed; }
+.r-labo__essai .r-defi__reponse { color: #e9e4d8; font-size: 14px; white-space: pre-wrap; }
+
+/* Version imprimable d'un dossier (et PDF) : papier blanc, encre noire, quel que soit le thème. */
+.r-impression, .r-capture__impression { display: none; }
+@media print {
+  :root, html[data-theme="nuit"] { --papier: #fff; --papier-clair: #fff; --encre: #111; --alerte: #c42a12; --alerte-texte: #c42a12; --gris: #444; --trait: #999; color-scheme: light; }
+  html, body, html[data-theme="nuit"] body { background: #fff !important; }
+  .r-impression { display: block; font-size: 9pt; color: #444; border-bottom: 1px solid #999; padding-bottom: 8px; margin: 0 0 18px; }
+  .r-details__resultats { background: #fff !important; color: #111 !important; }
+  .r-mesures, .r-details section, .r-capture figcaption { break-inside: avoid; }
+  .r-capture img { max-height: 110mm; width: auto; max-width: 100%; object-fit: contain; }
+  .r-capture a { border: 0; background: none; }
+  .r-capture video { display: none; }
+  .r-capture__impression { display: block !important; width: 100%; height: auto; border: 1px solid #999; }
+  .r-avatar, .r-avatar-rappel { display: none !important; }
+  a[href^="http"]:not(.r-btn)::after { content: " (" attr(href) ")"; font-size: 8pt; color: #444; }
+  @page { margin: 14mm; }
+}
+
+/* Page « En ce moment » */
+.r-maintenant { list-style: none; margin: 32px 0 0; padding: 0; max-width: 820px; counter-reset: maintenant; border-top: 2px solid var(--encre); }
+.r-maintenant li { counter-increment: maintenant; padding: 22px 0 22px 56px; border-bottom: 1px dashed var(--trait); position: relative; }
+.r-maintenant li::before { content: counter(maintenant, decimal-leading-zero); position: absolute; left: 0; top: 22px; color: var(--alerte-texte); font-weight: 700; }
+.r-maintenant h2 { margin: 0 0 8px; font-size: 18px; }
+.r-maintenant p { margin: 0; line-height: 1.6; }
+.r-maintenant .r-lien { margin-top: 10px; }
+.r-labo > .r-filtres { margin-top: 24px; }

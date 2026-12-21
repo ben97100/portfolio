@@ -19,7 +19,7 @@ interface ProprietesTerminal {
   onFlag?: () => void;
 }
 
-const COMMANDES = ['help', 'whoami', 'ls', 'cat', 'open', 'rapports', 'read', 'replay', 'stage', 'distinctions', 'contact', 'github', 'linkedin', 'agent', 'submit', 'flags', 'agents', 'clear'];
+const COMMANDES = ['help', 'whoami', 'ls', 'cat', 'open', 'rapports', 'read', 'replay', 'labo', 'now', 'stage', 'distinctions', 'contact', 'github', 'linkedin', 'agent', 'submit', 'flags', 'agents', 'clear'];
 const PSEUDO_VALIDE = /^[A-Za-z0-9_-]{3,20}$/;
 
 const AIDE = {
@@ -30,6 +30,8 @@ const AIDE = {
     '  cat <dossier>       lire un dossier         open <dossier>  ouvrir sa fiche',
     '  rapports            lister les rapports     read <rapport>  ouvrir un rapport',
     '  replay              rejouer une vraie attaque détectée par Wazuh',
+    '  labo                salle d’entraînement : attaque une page, ma règle te détecte',
+    '  now                 ce sur quoi je travaille en ce moment',
     '  stage | distinctions | contact | github | linkedin',
     'Mini-CTF (4 flags cachés sur le site)',
     '  agent <pseudo>      choisir ton nom d’agent',
@@ -45,6 +47,8 @@ const AIDE = {
     '  cat <case>          read a case file        open <case>     open its record',
     '  rapports            list reports            read <report>   open a report',
     '  replay              replay a real attack detected by Wazuh',
+    '  labo                training room: attack a page, my rule detects you',
+    '  now                 what I am working on right now',
     '  stage | distinctions | contact | github | linkedin',
     'Mini-CTF (4 flags hidden on the site)',
     '  agent <name>        choose your agent name',
@@ -227,6 +231,14 @@ export default function Terminal({ projets, rapports, language, onFlag }: Propri
         }
         break;
       }
+      case 'now':
+        dire(m.ouverture('now'));
+        setTimeout(() => navigate('/maintenant', { viewTransition: true }), 300);
+        break;
+      case 'labo':
+        dire(m.ouverture('labo'));
+        setTimeout(() => navigate('/entrainement', { viewTransition: true }), 300);
+        break;
       case 'replay':
         dire(m.ouverture('replay'));
         document.getElementById('replay')?.scrollIntoView({ behavior: 'smooth' });
