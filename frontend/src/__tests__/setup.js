@@ -34,3 +34,20 @@ Object.defineProperty(window, 'matchMedia', {
 
 // Mock scrollTo
 window.scrollTo = () => {};
+
+// Stockage en mémoire : les versions récentes de Node masquent le localStorage de jsdom.
+function stockageMemoire() {
+  let donnees = {};
+  return {
+    getItem: (k) => (k in donnees ? donnees[k] : null),
+    setItem: (k, v) => { donnees[k] = String(v); },
+    removeItem: (k) => { delete donnees[k]; },
+    clear: () => { donnees = {}; },
+    key: (i) => Object.keys(donnees)[i] ?? null,
+    get length() { return Object.keys(donnees).length; },
+  };
+}
+for (const nom of ['localStorage', 'sessionStorage']) {
+  Object.defineProperty(globalThis, nom, { value: stockageMemoire(), configurable: true, writable: true });
+  Object.defineProperty(window, nom, { value: globalThis[nom], configurable: true, writable: true });
+}

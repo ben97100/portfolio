@@ -3,8 +3,15 @@ import { Link } from 'react-router-dom';
 import { LanguageContext } from '../../context/LanguageContext';
 import { assetUrl } from '../../utils/asset';
 import { chargerProjets, projetsDeSecours } from '../../data/projets';
+import { chargerRapports, rapportsDeSecours } from '../../data/api';
 import { EMAIL, GITHUB, LINKEDIN, FLAG, CV_DISPONIBLE } from './contact';
+import FadeIn from '../Animations/FadeIn';
 import Terminal from './Terminal';
+import Distinctions from './Distinctions';
+import Rapports from './Rapports';
+import Systeme from './Systeme';
+import Transmission from './Transmission';
+import Haut from './Haut';
 import './Rapport.css';
 
 // Filtres des dossiers : chaque filtre regroupe un ou plusieurs types (champ « kind » du projet).
@@ -21,7 +28,8 @@ const OUTILS = ['ACCESS GRANTED', 'WAZUH', 'GRAFANA', 'PROMETHEUS', 'OLLAMA', 'N
 const TEXTES = {
   fr: {
     bar: ["RAPPORT D'INTRUSION · DOSSIER N° BM-2026", 'CLASSIFICATION :', 'PUBLIC', 'ÉMIS À SAINT-ANDRÉ, LA RÉUNION'],
-    nav: { dossiers: 'Dossiers', arsenal: 'Arsenal', parcours: 'Parcours', console: 'Console', contact: 'Contact' },
+    nav: { dossiers: 'Dossiers', rapports: 'Rapports', arsenal: 'Arsenal', parcours: 'Parcours', console: 'Console', contact: 'Contact' },
+    menu: 'Menu',
     langue: 'Langue',
     evitement: 'Aller au contenu',
     filtres: { tous: 'Tous', defense: 'Défense', attaque: 'Attaque', ia: 'IA', dev: 'Dev' },
@@ -40,6 +48,7 @@ const TEXTES = {
       ['Défense', 'Wazuh, Grafana, Prometheus'],
       ['Attaque', 'OWASP, injection de prompt'],
       ['Dev', 'React, FastAPI, Java, Docker'],
+      ['Mention', '1er de La Réunion · Exegol'],
     ],
     statut: 'Statut',
     stage: 'En recherche de stage',
@@ -77,7 +86,8 @@ const TEXTES = {
   },
   en: {
     bar: ['INTRUSION REPORT · FILE NO. BM-2026', 'CLASSIFICATION:', 'PUBLIC', 'ISSUED IN SAINT-ANDRÉ, RÉUNION ISLAND'],
-    nav: { dossiers: 'Cases', arsenal: 'Arsenal', parcours: 'Timeline', console: 'Console', contact: 'Contact' },
+    nav: { dossiers: 'Cases', rapports: 'Reports', arsenal: 'Arsenal', parcours: 'Timeline', console: 'Console', contact: 'Contact' },
+    menu: 'Menu',
     langue: 'Language',
     evitement: 'Skip to content',
     filtres: { tous: 'All', defense: 'Defence', attaque: 'Offence', ia: 'AI', dev: 'Dev' },
@@ -96,6 +106,7 @@ const TEXTES = {
       ['Defence', 'Wazuh, Grafana, Prometheus'],
       ['Offence', 'OWASP, prompt injection'],
       ['Dev', 'React, FastAPI, Java, Docker'],
+      ['Honour', '1st in Réunion · Exegol'],
     ],
     statut: 'Status',
     stage: 'Looking for an internship',
@@ -167,7 +178,7 @@ function Dossier({ projet, numero, t, language }) {
           </>
         ) : null}
       </dl>
-      <Link className="r-case__open" to={`/project/${projet.id}`}>
+      <Link className="r-case__open" to={`/project/${projet.id}`} viewTransition>
         <span>{t.ouvrir}<span className="sr-only"> : {texte.title}</span></span>
         <span aria-hidden="true">→</span>
       </Link>
@@ -181,6 +192,9 @@ export default function Rapport() {
   // Les dossiers s'affichent tout de suite grâce à la copie intégrée, puis l'API les met à jour.
   const [projets, setProjets] = useState(projetsDeSecours);
   const [filtre, setFiltre] = useState('tous');
+  const [rapports, setRapports] = useState(rapportsDeSecours);
+  const [menuOuvert, setMenuOuvert] = useState(false);
+  const [flagsValides, setFlagsValides] = useState(0);
 
   useEffect(() => {
     document.documentElement.lang = language === 'en' ? 'en' : 'fr';
@@ -189,6 +203,7 @@ export default function Rapport() {
   useEffect(() => {
     let actif = true;
     chargerProjets().then((data) => actif && setProjets(data));
+    chargerRapports().then((data) => actif && setRapports(data));
     return () => {
       actif = false;
     };
@@ -216,13 +231,20 @@ export default function Rapport() {
       <header className="r-nav">
         <div className="wrap">
           <a className="r-logo display" href="#sujet">B.Maillot<span>_</span></a>
-          <nav aria-label="Navigation principale">
-            <ul>
-              <li><a href="#dossiers">{t.nav.dossiers}</a></li>
-              <li><a href="#arsenal">{t.nav.arsenal}</a></li>
-              <li><a href="#parcours">{t.nav.parcours}</a></li>
-              <li><a href="#console">{t.nav.console}</a></li>
-              <li><a href="#contact">{t.nav.contact}</a></li>
+          <button
+            type="button"
+            className="r-burger"
+            aria-expanded={menuOuvert}
+            aria-controls="menu-principal"
+            onClick={() => setMenuOuvert((o) => !o)}
+          >
+            <span aria-hidden="true">{menuOuvert ? '✕' : '≡'}</span> {t.menu}
+          </button>
+          <nav aria-label="Navigation principale" className={`r-menu${menuOuvert ? ' r-menu--ouvert' : ''}`}>
+            <ul id="menu-principal">
+              {['dossiers', 'rapports', 'arsenal', 'parcours', 'console', 'contact'].map((cle) => (
+                <li key={cle}><a href={`#${cle}`} onClick={() => setMenuOuvert(false)}>{t.nav[cle]}</a></li>
+              ))}
             </ul>
           </nav>
           <div className="r-lang" role="group" aria-label={t.langue}>
@@ -240,6 +262,8 @@ export default function Rapport() {
               <h1 className="display">Benoît<br />Maillot<em>.</em></h1>
               <p className="r-lead">
                 {t.lead[0]}
+                {/* Focusable pour que le passage caviardé se révèle aussi au clavier. */}
+                {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
                 <span className="r-redact" tabIndex={0} title={t.redactLabel}>{t.lead[1]}</span>
                 {t.lead[2]}
               </p>
@@ -268,6 +292,8 @@ export default function Rapport() {
         <Ticker />
 
         <div className="wrap">
+          <FadeIn><Distinctions language={language} /></FadeIn>
+
           <section id="dossiers" className="r-section" aria-labelledby="dossiers-titre">
             <div className="r-head">
               <h2 id="dossiers-titre" className="display">{t.dossiersTitre}</h2>
@@ -287,6 +313,9 @@ export default function Rapport() {
             </div>
           </section>
 
+          <FadeIn><Rapports rapports={rapports} language={language} /></FadeIn>
+
+          <FadeIn>
           <section id="arsenal" className="r-section" aria-labelledby="arsenal-titre">
             <div className="r-head">
               <h2 id="arsenal-titre" className="display">{t.arsenalTitre}</h2>
@@ -301,7 +330,9 @@ export default function Rapport() {
               ))}
             </div>
           </section>
+          </FadeIn>
 
+          <FadeIn>
           <section id="parcours" className="r-section" aria-labelledby="parcours-titre">
             <div className="r-head">
               <h2 id="parcours-titre" className="display">{t.parcoursTitre}</h2>
@@ -316,18 +347,23 @@ export default function Rapport() {
               ))}
             </ol>
           </section>
+          </FadeIn>
+
+          <FadeIn><Systeme language={language} rafraichir={flagsValides} /></FadeIn>
 
           <section id="console" className="r-section r-imprimer-non" aria-labelledby="console-titre">
             <div className="r-head">
               <h2 id="console-titre" className="display">{t.consoleTitre}</h2>
               <p>{t.consoleSous}</p>
             </div>
-            <Terminal projets={projets} language={language} />
+            <Terminal projets={projets} rapports={rapports} language={language} onFlag={() => setFlagsValides((n) => n + 1)} />
           </section>
+
+          <div id="contact"><Transmission language={language} /></div>
         </div>
       </main>
 
-      <footer id="contact" className="r-footer">
+      <footer className="r-footer">
         <div className="wrap">
           <p className="r-big display">{t.finGrand[0]}<br />{t.finGrand[1]}<em>.</em></p>
           <div className="r-footer__bas">
@@ -344,6 +380,7 @@ export default function Rapport() {
           </div>
         </div>
       </footer>
+      <Haut language={language} />
     </div>
   );
 }

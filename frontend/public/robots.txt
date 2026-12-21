@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Note interne, à ne pas indexer : synt{erfgr_qvfperg}
+# (les vieux chiffres de César ont la vie dure)
+
 Sitemap: https://friendly-umbrella-92v9jz6.pages.github.io/sitemap.xml
