@@ -508,3 +508,43 @@ html[data-theme="nuit"] .r-term { background: #0d0d0d; border-color: var(--trait
 .r-maintenant p { margin: 0; line-height: 1.6; }
 .r-maintenant .r-lien { margin-top: 10px; }
 .r-labo > .r-filtres { margin-top: 24px; }
+
+/* En 30 secondes : le résumé pour les recruteurs. */
+.r-resume__grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 24px; border: 2px solid var(--encre); background: var(--papier-clair); }
+.r-resume__grille > div { padding: 18px 20px; border-left: 1px solid var(--trait); }
+.r-resume__grille > div:first-child { border-left: 0; }
+.r-resume__grille dt { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--alerte-texte); margin: 0 0 8px; }
+.r-resume__grille dd { margin: 0; font-size: 14px; line-height: 1.6; }
+@media (max-width: 960px) {
+  .r-resume__grille { grid-template-columns: 1fr 1fr; }
+  .r-resume__grille > div:nth-child(3) { border-left: 0; }
+  .r-resume__grille > div:nth-child(n + 3) { border-top: 1px solid var(--trait); }
+}
+@media (max-width: 600px) {
+  .r-resume__grille { grid-template-columns: 1fr; }
+  .r-resume__grille > div { border-left: 0; }
+  .r-resume__grille > div + div { border-top: 1px solid var(--trait); }
+}
+
+/* Autres projets : liste compacte repliée sous les dossiers principaux. */
+.r-archives { margin-top: 28px; border-top: 2px solid var(--encre); }
+.r-archives summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; }
+.r-archives summary::after { content: '+'; margin-left: auto; font-size: 22px; }
+.r-archives[open] summary::after { content: '−'; }
+.r-archives ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 24px; }
+.r-archives li a { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--trait); color: var(--encre); text-decoration: none; }
+.r-archives li a:hover b { color: var(--alerte-texte); }
+.r-archives b { font-size: 15px; }
+.r-archives span { font-size: 13px; line-height: 1.5; }
+.r-archives small { font-size: 12px; color: var(--gris); }
+
+/* Sur mobile, le bandeau du haut tient sur une ligne. */
+@media (max-width: 640px) {
+  .r-bar span:not(:first-child) { display: none; }
+  .r-bar { font-size: 11px; letter-spacing: .1em; }
+}
+
+/* L'avatar occupe le coin bas droit : le bouton « Haut » passe à gauche. */
+.r-haut { right: auto; left: 24px; }
+.r-systeme__defi { margin: 16px 0 8px; padding: 12px 16px; border-left: 4px solid var(--alerte); background: var(--papier-clair); font-size: 14px; line-height: 1.6; }
+.r-systeme__defi a { font-weight: 700; color: var(--alerte-texte); }

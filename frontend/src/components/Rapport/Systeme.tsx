@@ -14,6 +14,9 @@ const TEXTES = {
     types: { push: 'push', create: 'création', pullrequest: 'pull request', release: 'version' } as Record<string, string>,
     commits: (n: number) => `${n} commit${n > 1 ? 's' : ''}`,
     anonyme: 'Visites comptées sans cookie ni adresse IP.',
+    defi: 'Quatre flags sont cachés sur ce site. Personne ne les a encore trouvés : sois le premier.',
+    defiLien: 'Ouvrir la console →',
+    fois: (n: number, type: string) => `${n} ${type}${n > 1 && !type.endsWith('s') ? 's' : ''}`,
   },
   en: {
     titre: 'System status',
@@ -26,6 +29,9 @@ const TEXTES = {
     types: { push: 'push', create: 'create', pullrequest: 'pull request', release: 'release' } as Record<string, string>,
     commits: (n: number) => `${n} commit${n > 1 ? 's' : ''}`,
     anonyme: 'Visits counted without cookies or IP addresses.',
+    defi: 'Four flags are hidden on this site. Nobody has found them yet: be the first.',
+    defiLien: 'Open the console →',
+    fois: (n: number, type: string) => `${n} ${type}${n > 1 && !type.endsWith('s') ? 's' : ''}`,
   },
 };
 
@@ -40,6 +46,30 @@ function depuis(iso: string, language: Langue): string {
   const rtf = new Intl.RelativeTimeFormat(language, { numeric: 'auto' });
   const [unite, duree] = UNITES.find(([, , limite]) => Math.abs(secondes) < limite) ?? UNITES[UNITES.length - 1]!;
   return rtf.format(Math.round(secondes / duree), unite);
+}
+
+interface Groupe {
+  type: string;
+  depot: string;
+  nombre: number;
+  commits: number;
+  date: string;
+}
+
+/** Regroupe les événements qui se suivent sur le même dépôt et du même type (« 9 pull requests »). */
+function regrouper(evenements: EvenementGithub[]): Groupe[] {
+  const groupes: Groupe[] = [];
+  for (const e of evenements) {
+    const dernier = groupes[groupes.length - 1];
+    if (dernier && dernier.type === e.type && dernier.depot === e.depot) {
+      dernier.nombre += 1;
+      dernier.commits += e.commits || 0;
+      if (e.date > dernier.date) dernier.date = e.date;
+    } else {
+      groupes.push({ type: e.type, depot: e.depot, nombre: 1, commits: e.commits || 0, date: e.date });
+    }
+  }
+  return groupes.slice(0, 5);
 }
 
 export default function Systeme({ language, rafraichir }: { language: Langue; rafraichir: number }) {
@@ -80,7 +110,10 @@ export default function Systeme({ language, rafraichir }: { language: Langue; ra
         <div>
           {stats ? (
             <dl className="r-compteurs">
-              {(Object.entries(t.compteurs) as [keyof Stats, string][]).map(([cle, libelle]) => (
+              {(Object.entries(t.compteurs) as [keyof Stats, string][])
+                // Un compteur à zéro donne l'air d'un site abandonné : il laisse la place à l'invitation.
+                .filter(([cle]) => !(stats.flagsTrouves === 0 && (cle === 'agents' || cle === 'flagsTrouves')))
+                .map(([cle, libelle]) => (
                 <div key={cle}>
                   <dt>{libelle}</dt>
                   <dd className="display">{new Intl.NumberFormat(language).format(stats[cle] ?? 0)}</dd>
@@ -89,6 +122,9 @@ export default function Systeme({ language, rafraichir }: { language: Langue; ra
             </dl>
           ) : (
             <p className="r-etat" role="status">{t.veille}</p>
+          )}
+          {stats?.flagsTrouves === 0 && (
+            <p className="r-systeme__defi">{t.defi} <a href="#console">{t.defiLien}</a></p>
           )}
           <p className="r-note">{t.anonyme}</p>
         </div>
@@ -99,9 +135,9 @@ export default function Systeme({ language, rafraichir }: { language: Langue; ra
           {activite && activite.length === 0 && <p className="r-note">{t.aucune}</p>}
           {activite && activite.length > 0 && (
             <ul>
-              {activite.map((e) => (
+              {regrouper(activite).map((e) => (
                 <li key={`${e.depot}-${e.date}`}>
-                  <span className="r-activite__type">{t.types[e.type] || e.type}</span>
+                  <span className="r-activite__type">{e.nombre > 1 ? t.fois(e.nombre, t.types[e.type] || e.type) : t.types[e.type] || e.type}</span>
                   <a href={`https://github.com/${e.depot}`} target="_blank" rel="noopener noreferrer">{e.depot.split('/')[1]}</a>
                   {e.type === 'push' && !!e.commits && <span className="r-note"> · {t.commits(e.commits)}</span>}
                   <time dateTime={e.date}>{depuis(e.date, language)}</time>
