@@ -2,19 +2,19 @@
   "name": "Benoît Maillot — Rapport d'intrusion",
   "short_name": "B.Maillot",
   "description": "Portfolio de Benoît Maillot, étudiant Epitech : cybersécurité et développement.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#efeadf",
   "theme_color": "#141414",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/apple-touch-icon.png",
+      "src": "apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
@@ -25,5 +25,6 @@
     "portfolio",
     "developer",
     "security"
-  ]
+  ],
+  "scope": "./"
 }

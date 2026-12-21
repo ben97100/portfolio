@@ -53,7 +53,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, 'VITE_')
   return {
     plugins: [react(), securite(process.env.VITE_API_URL || env.VITE_API_URL)],
-    base: '/',
+    // '/' pour le dépôt Epitech, '/portfolio/' pour ben97100.github.io/portfolio (voir le workflow de déploiement).
+    base: process.env.VITE_BASE || '/',
 
     // Alias pour imports plus propres
     resolve: {

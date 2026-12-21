@@ -49,7 +49,7 @@ function App() {
 
   return (
     <LanguageContext.Provider value={contexte}>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
         <React.Suspense fallback={<div className="rapport" aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Rapport />} />
