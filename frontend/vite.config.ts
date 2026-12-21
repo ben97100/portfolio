@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve, dirname } from 'path'
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -118,7 +118,10 @@ function pagesStatiques(): Plugin {
         const titre = echapper(`${page.titre} | Benoît Maillot`)
         const description = echapper(page.description)
         const url = `${SITE}/${page.chemin}`
-        const html = modele
+        // Aperçu de partage propre à la page s'il a été généré (npm run og), sinon l'image générale.
+        const apercu = `og/${page.chemin.replace('/', '-')}.png`
+        const image = existsSync(resolve(__dirname, 'public', apercu)) ? `${SITE}/${apercu}` : null
+        let html = modele
           .replace(/<title>[^<]*<\/title>/, `<title>${titre}</title>`)
           .replace(/(<meta name="description" content=")[^"]*/, `$1${description}`)
           .replace(/(<meta property="og:title" content=")[^"]*/, `$1${titre}`)
@@ -126,6 +129,11 @@ function pagesStatiques(): Plugin {
           .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
           .replace(/(<meta property="og:type" content=")[^"]*/, '$1article')
           .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`)
+        if (image) {
+          html = html
+            .replace(/(<meta property="og:image" content=")[^"]*/, `$1${image}`)
+            .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${image}`)
+        }
         // project/<id>.html : GitHub Pages la sert à l'adresse /project/<id>, sans redirection.
         const fichier = resolve(__dirname, 'dist', `${page.chemin}.html`)
         mkdirSync(dirname(fichier), { recursive: true })
