@@ -104,6 +104,32 @@ describe('API', () => {
       assert.ok(await Message.findOne({ email: 'rh@example.com' }));
     });
 
+    it('envoie le message par l’API Resend quand une clé est configurée', async () => {
+      const vrai = global.fetch;
+      const appels = [];
+      global.fetch = async (url, options) => {
+        appels.push({ url, corps: JSON.parse(options.body), auth: options.headers.Authorization });
+        return new Response('{"id":"test"}', { status: 200 });
+      };
+      process.env.RESEND_API_KEY = 're_test';
+      process.env.CONTACT_EMAIL = 'moi@example.com';
+      try {
+        const res = await request(app).post('/api/contact')
+          .send({ name: 'Recruteuse', email: 'rh2@example.com', message: 'Votre profil nous intéresse beaucoup.' });
+        assert.equal(res.statusCode, 201);
+        assert.equal(appels.length, 1);
+        assert.equal(appels[0].url, 'https://api.resend.com/emails');
+        assert.equal(appels[0].auth, 'Bearer re_test');
+        assert.deepEqual(appels[0].corps.to, ['moi@example.com']);
+        assert.equal(appels[0].corps.reply_to, 'rh2@example.com');
+        assert.equal((await Message.findOne({ email: 'rh2@example.com' })).emailEnvoye, true);
+      } finally {
+        global.fetch = vrai;
+        delete process.env.RESEND_API_KEY;
+        delete process.env.CONTACT_EMAIL;
+      }
+    });
+
     it('protège la boîte de réception par jeton', async () => {
       process.env.ADMIN_TOKEN = 'x'.repeat(40);
       const sans = await request(app).get('/api/admin/messages');
@@ -121,7 +147,10 @@ describe('API', () => {
       assert.equal(res.statusCode, 404);
     });
 
-    after(() => Message.deleteMany({ email: 'rh@example.com' }));
+    after(async () => {
+      await Message.deleteMany({ email: 'rh@example.com' });
+      await Message.deleteMany({ email: 'rh2@example.com' });
+    });
   });
 
   describe('Statistiques et GitHub', () => {
@@ -153,7 +182,7 @@ describe('API', () => {
     });
   });
 
-  // Pas d'envoi réel d'e-mail ici : on ne teste que les refus (aucun ne contacte Gmail).
+  // Pas d'envoi réel d'e-mail ici : on ne teste que les refus (aucun ne contacte de service d'e-mail).
   describe('Sécurité', () => {
     it('envoie les en-têtes de sécurité et masque la techno du serveur', async () => {
       const res = await request(app).get('/api/projects');

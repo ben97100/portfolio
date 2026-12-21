@@ -82,7 +82,8 @@ Toutes les routes sont sous `/api`. Elles sont limitées à 300 requêtes par 15
 | `MONGO_URI` | oui | Chaîne de connexion MongoDB |
 | `PORT` | non | Port d'écoute (5000 par défaut) |
 | `ADMIN_TOKEN` | non | Jeton des routes `/api/admin` : 32 caractères minimum, sinon ces routes répondent 404 |
-| `EMAIL_USER`, `EMAIL_PASS` | non | Compte SMTP Gmail (mot de passe d'application) pour recevoir les messages ; sans eux, les messages sont seulement enregistrés |
+| `RESEND_API_KEY`, `CONTACT_EMAIL` | non | Envoi des messages par l'API de Resend vers `CONTACT_EMAIL` (l'adresse du compte Resend). Seule option sur l'offre gratuite de Render, qui bloque le SMTP |
+| `EMAIL_USER`, `EMAIL_PASS` | non | Envoi SMTP par Gmail (mot de passe d'application), pour un hébergeur qui autorise le SMTP. Sans aucune de ces variables, les messages sont seulement enregistrés |
 | `GITHUB_USER` | non | Compte dont on affiche l'activité (`ben97100` par défaut) |
 | `GITHUB_TOKEN` | non | Jeton en lecture seule, pour relever la limite de l'API GitHub |
 | `EXTRA_ORIGINS` | non | Origines CORS supplémentaires, séparées par des virgules |

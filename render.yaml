@@ -21,9 +21,10 @@ services:
         sync: false
       - key: ADMIN_TOKEN
         sync: false
-      - key: EMAIL_USER
+      # E-mails du formulaire : Resend (API HTTPS), car l'offre gratuite bloque le SMTP de Gmail.
+      - key: RESEND_API_KEY
         sync: false
-      - key: EMAIL_PASS
+      - key: CONTACT_EMAIL
         sync: false
       - key: GITHUB_TOKEN
         sync: false

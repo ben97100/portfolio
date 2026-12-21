@@ -1,5 +1,7 @@
-// Formulaire de contact : le message est d'abord enregistré (jamais perdu), puis envoyé
-// par e-mail si EMAIL_USER et EMAIL_PASS sont configurés.
+// Formulaire de contact : le message est d'abord enregistré (jamais perdu), puis envoyé par e-mail.
+// - RESEND_API_KEY : envoi par l'API HTTPS de Resend. C'est la seule voie sur l'offre gratuite
+//   de Render, qui bloque les ports SMTP sortants.
+// - Sinon EMAIL_USER et EMAIL_PASS : envoi SMTP par Gmail (hébergeur qui autorise le SMTP).
 const express = require('express');
 const nodemailer = require('nodemailer');
 const { rateLimit } = require('express-rate-limit');
@@ -7,24 +9,51 @@ const Message = require('../models/Message');
 
 const router = express.Router();
 const EMAIL_VALIDE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-z]{2,24}$/i;
+const DELAI_ENVOI_MS = 10000;
 
 // 5 messages par heure et par IP au maximum (anti-spam).
 const limiteContact = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: 'draft-8', legacyHeaders: false });
 
-function envoyerEmail({ name, email, message }) {
-  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) return Promise.resolve(false);
+function contenu({ name, email, message }) {
+  return { subject: `Portfolio : message de ${name}`, text: `${message}\n\n— ${name} <${email}>` };
+}
+
+async function envoyerParResend(champs) {
+  // Sans domaine vérifié, Resend n'envoie qu'à l'adresse du compte : c'est justement le destinataire voulu.
+  const reponse = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.CONTACT_FROM || 'Portfolio <onboarding@resend.dev>',
+      to: [process.env.CONTACT_EMAIL],
+      reply_to: champs.email,
+      ...contenu(champs),
+    }),
+    signal: AbortSignal.timeout(DELAI_ENVOI_MS),
+  });
+  if (!reponse.ok) throw new Error(`Resend ${reponse.status}`);
+}
+
+function envoyerParGmail(champs) {
   const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
   });
   // L'expéditeur est toujours le compte du site : l'adresse du visiteur va dans replyTo.
-  return transporter
-    .sendMail({ from: process.env.EMAIL_USER, to: process.env.EMAIL_USER, replyTo: email, subject: `Portfolio : message de ${name}`, text: message })
-    .then(() => true)
-    .catch((err) => {
-      console.error('Contact mail failed:', err.message);
-      return false;
-    });
+  return transporter.sendMail({ from: process.env.EMAIL_USER, to: process.env.EMAIL_USER, replyTo: champs.email, ...contenu(champs) });
+}
+
+/** Envoie le message par e-mail. Renvoie true si l'envoi a réussi, false sinon (le message reste en base). */
+async function envoyerEmail(champs) {
+  try {
+    if (process.env.RESEND_API_KEY && process.env.CONTACT_EMAIL) await envoyerParResend(champs);
+    else if (process.env.EMAIL_USER && process.env.EMAIL_PASS) await envoyerParGmail(champs);
+    else return false;
+    return true;
+  } catch (err) {
+    console.error('Contact mail failed:', err.message);
+    return false;
+  }
 }
 
 router.post('/', limiteContact, async (req, res, next) => {
