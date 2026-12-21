@@ -131,3 +131,28 @@ export async function chargerTableau(): Promise<TableauAgents | null> {
     return null;
   }
 }
+
+/* ---------- Défiez mon agent ---------- */
+
+export interface EtatAgent {
+  actif: boolean;
+  restant: number;
+  niveaux: { id: number; filtreSortie: boolean; tentatives: number; reussites: number }[];
+}
+
+export async function chargerEtatAgent(): Promise<EtatAgent | null> {
+  try {
+    return await appeler<EtatAgent>('/api/agent/etat');
+  } catch {
+    return null;
+  }
+}
+
+/** Un message à l'agent. Les erreurs (429 plafond, 503 éteint…) sont relancées pour l'affichage. */
+export function parlerAgent(niveau: number, message: string): Promise<{ reponse: string; fuite: boolean }> {
+  return appeler('/api/agent/message', { method: 'POST', body: JSON.stringify({ niveau, message }), delai: 45000 });
+}
+
+export function devinerMotAgent(niveau: number, mot: string): Promise<{ ok: boolean }> {
+  return appeler('/api/agent/deviner', { method: 'POST', body: JSON.stringify({ niveau, mot }) });
+}

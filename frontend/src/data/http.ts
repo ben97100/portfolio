@@ -10,9 +10,12 @@ export class ErreurApi extends Error {
   }
 }
 
-export async function appeler<T>(chemin: string, options: { method?: string; body?: string } = {}): Promise<T> {
+export async function appeler<T>(
+  chemin: string,
+  { delai = DELAI_MS, ...options }: { method?: string; body?: string; delai?: number } = {},
+): Promise<T> {
   const controleur = new AbortController();
-  const minuteur = setTimeout(() => controleur.abort(), DELAI_MS);
+  const minuteur = setTimeout(() => controleur.abort(), delai);
   try {
     const reponse = await fetch(`${API}${chemin}`, {
       ...options,
