@@ -48,9 +48,11 @@ describe('Page « Rapport d’intrusion »', () => {
     expect(screen.getByRole('button', { name: 'Attaque' })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('ne propose pas le CV tant qu’il n’est pas prêt', () => {
+  it('propose le CV public en téléchargement', () => {
     rendre();
-    expect(screen.queryByText(/Télécharger le CV/i)).not.toBeInTheDocument();
+    const lien = screen.getByRole('link', { name: /Télécharger le CV/i });
+    expect(lien.getAttribute('href')).toMatch(/cv\.pdf$/);
+    expect(lien).toHaveAttribute('download');
   });
 
   it('bascule en anglais', () => {
