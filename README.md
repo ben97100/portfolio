@@ -2,7 +2,7 @@
 
 Portfolio d'un étudiant Epitech (Bachelor, La Réunion) orienté cybersécurité et développement, présenté comme un rapport d'intrusion : dossiers de projets, rapports techniques, console interactive et mini-CTF.
 
-- Site : <https://friendly-umbrella-92v9jz6.pages.github.io>
+- Site : <https://ben97100.github.io/portfolio>
 - API : <https://backend-fragrant-waterfall-1031.fly.dev>
 
 [![CI](https://github.com/ben97100/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ben97100/portfolio/actions/workflows/ci.yml)

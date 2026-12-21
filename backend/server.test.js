@@ -168,7 +168,7 @@ describe('API', () => {
     });
 
     it('autorise le CORS au site du portfolio', async () => {
-      const origine = 'https://friendly-umbrella-92v9jz6.pages.github.io';
+      const origine = 'https://ben97100.github.io';
       const res = await request(app).get('/api/projects').set('Origin', origine);
       assert.equal(res.headers['access-control-allow-origin'], origine);
     });

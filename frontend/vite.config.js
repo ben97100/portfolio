@@ -28,9 +28,7 @@ function securite(apiUrl) {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    // Pas de upgrade-insecure-requests : sur kazops.me (HTTP tant que GitHub n'a pas émis le
-    // certificat), il forçait le HTTPS et bloquait tous les fichiers du site. Toutes les ressources
-    // sont déjà servies par le site lui-même ou par l'API en HTTPS.
+    'upgrade-insecure-requests',
   ].join('; ')
 
   return {
