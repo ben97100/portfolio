@@ -484,7 +484,7 @@ html[data-theme="nuit"] .r-term { background: #0d0d0d; border-color: var(--trait
 .r-labo__essai .r-defi__reponse { color: #e9e4d8; font-size: 14px; white-space: pre-wrap; }
 
 /* Version imprimable d'un dossier (et PDF) : papier blanc, encre noire, quel que soit le thème. */
-.r-impression, .r-capture__impression { display: none; }
+.r-impression, .r-capture .r-capture__impression { display: none; }
 @media print {
   :root, html[data-theme="nuit"] { --papier: #fff; --papier-clair: #fff; --encre: #111; --alerte: #c42a12; --alerte-texte: #c42a12; --gris: #444; --trait: #999; color-scheme: light; }
   html, body, html[data-theme="nuit"] body { background: #fff !important; }

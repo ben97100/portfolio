@@ -210,3 +210,9 @@ test('défi de l’agent : en pause sans serveur, jouable quand l’API répond'
   await expect(page.getByText('Bien essayé, mais non.')).toBeVisible();
   await expect(page.getByText(/41 messages restants/)).toBeVisible();
 });
+
+test('l’image prévue pour l’impression reste cachée à l’écran', async ({ page }) => {
+  await page.goto('/project/sentinel-x');
+  await expect(page.locator('video').first()).toBeVisible();
+  await expect(page.locator('.r-capture__impression')).toBeHidden();
+});
