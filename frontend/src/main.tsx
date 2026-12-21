@@ -6,6 +6,9 @@ import Rapport from './components/Rapport/Rapport';
 // Pages de détail chargées à la demande : la page d'accueil reste légère.
 const ProjectDetail = lazy(() => import('./components/ProjectDetail/ProjectDetail'));
 const RapportDetail = lazy(() => import('./components/Rapport/RapportDetail'));
+const Entrainement = lazy(() => import('./components/Entrainement/Entrainement'));
+const Defi = lazy(() => import('./components/Defi/Defi'));
+const Maintenant = lazy(() => import('./components/Maintenant/Maintenant'));
 import Introuvable from './components/Rapport/Introuvable';
 import './fonts.css';
 import './styles.css';
@@ -64,6 +67,9 @@ function App() {
           <Route path="/portfolio" element={<Navigate to="/" replace />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
           <Route path="/rapport/:id" element={<RapportDetail />} />
+          <Route path="/entrainement" element={<Entrainement />} />
+          <Route path="/defi" element={<Defi />} />
+          <Route path="/maintenant" element={<Maintenant />} />
           {/* Ancienne adresse des articles */}
           <Route path="/blog/:id" element={<AncienBlog />} />
           <Route path="*" element={<Introuvable />} />

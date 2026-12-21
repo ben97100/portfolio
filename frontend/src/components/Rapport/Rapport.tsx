@@ -93,6 +93,7 @@ const TEXTES = {
     ],
     finGrand: ['Accès', 'autorisé'],
     fin: 'Fin du rapport',
+    maintenant: 'En ce moment',
     contacter: 'Me contacter',
   },
   en: {
@@ -154,6 +155,7 @@ const TEXTES = {
     ],
     finGrand: ['Access', 'granted'],
     fin: 'End of report',
+    maintenant: 'Right now',
     contacter: 'Contact me',
   },
 };
@@ -416,6 +418,7 @@ export default function Rapport() {
               <a className="r-btn r-btn--plein" href={`mailto:${EMAIL}`}>{t.contacter}</a>
               <a className="r-btn" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
               <a className="r-btn" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <Link className="r-btn" to="/maintenant" viewTransition>{t.maintenant}</Link>
             </span>
           </div>
         </div>
