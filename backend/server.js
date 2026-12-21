@@ -37,6 +37,9 @@ const allowedOrigins = [
   'http://localhost:5175',
   'http://localhost:4173',
   'https://ben97100.github.io',
+  // Site de ben97100/portfolio, servi via le domaine personnalisé kazops.me (HTTP tant que le certificat n'est pas émis).
+  'https://kazops.me',
+  'http://kazops.me',
   'https://friendly-umbrella-92v9jz6.pages.github.io',
   ...(process.env.EXTRA_ORIGINS ? process.env.EXTRA_ORIGINS.split(',') : []),
 ];

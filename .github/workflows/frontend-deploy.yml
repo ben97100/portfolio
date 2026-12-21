@@ -56,6 +56,10 @@ jobs:
     - name: Build
       run: npm run build
       working-directory: ./frontend
+      env:
+        # Le même code est publié à la racine d'un domaine (dépôt Epitech)
+        # ou sous /portfolio/ (ben97100.github.io/portfolio).
+        VITE_BASE: ${{ github.repository == 'ben97100/portfolio' && '/portfolio/' || '/' }}
 
     - name: Setup Pages
       uses: actions/configure-pages@v4
