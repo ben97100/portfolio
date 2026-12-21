@@ -1,101 +1,130 @@
-# 🎵 Benoit Maillot Portfolio
+# Rapport d'intrusion — portfolio de Benoît Maillot
 
-Portfolio interactif développeur & DJ créé avec React.
+Portfolio d'un étudiant Epitech (Bachelor, La Réunion) orienté cybersécurité et développement, présenté comme un rapport d'intrusion : dossiers de projets, rapports techniques, console interactive et mini-CTF.
 
-## ✨ Fonctionnalités
+- Site : <https://friendly-umbrella-92v9jz6.pages.github.io>
+- API : <https://backend-fragrant-waterfall-1031.fly.dev>
 
-- 🗺️ Carte interactive avec Leaflet
-- 🎵 Audio Player avec visualiseur
-- 💻 Terminal interactif
-- 🌍 Multilingue FR/EN
-- 📱 Responsive
-- 📧 Formulaire de contact (EmailJS)
+[![CI](https://github.com/ben97100/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ben97100/portfolio/actions/workflows/ci.yml)
 
-## 🛠️ Stack
+## Ce que fait le site
 
-- React 19
-- Vite 7
-- Leaflet
-- EmailJS
+| Section | Contenu |
+| --- | --- |
+| Fiche signalétique | Profil, recherche de stage (5 avril → 31 juillet 2027), distinction Exegol |
+| Distinctions | 1er de La Réunion de ma promo au CTF Exegol, certifications |
+| Dossiers | 12 projets filtrables (défense, attaque, IA, dev), chacun avec une fiche détaillée : contexte, rôle, réalisations, résultats |
+| Rapports | Synthèses de write-ups CTF, **sans flag ni solution pas à pas** |
+| État du système | Compteurs en direct (visites, agents, flags) et activité GitHub récente |
+| Console | Terminal : `help`, `ls`, `cat`, `open`, `read`, `agent`, `submit`, `flags`, `agents`… avec historique (↑ ↓) et complétion (Tab) |
+| Transmission | Formulaire de contact protégé (limite de débit, champ piège anti-robots) |
 
-## 🚀 Installation
+Le site reste entièrement utilisable quand l'API dort (Fly.io éteint la machine au repos) : projets et rapports ont une copie de secours embarquée, et les flags se vérifient hors ligne par empreinte SHA-256.
+
+### Mini-CTF
+
+Quatre flags sont cachés sur le site. Choisis un nom d'agent dans la console (`agent <pseudo>`), puis valide-les avec `submit <flag>`. La commande `flags` donne les indices, `agents` affiche le tableau des scores. Le serveur ne connaît que les empreintes SHA-256 des flags.
+
+## Architecture
+
+```text
+frontend/   React 19 + Vite 7, react-router 7 — publié sur GitHub Pages
+backend/    Express 5 + Mongoose 9 (MongoDB) — conteneur Docker sur Fly.io
+docs/       maquette du design
+```
+
+## Démarrer en local
+
+Prérequis : Node 22, Docker (pour MongoDB).
+
+```bash
+# Base de données
+docker run -d --name mongo-portfolio -p 27017:27017 mongo:7
+
+# API (port 5000)
+cd backend
+npm ci
+MONGO_URI=mongodb://localhost:27017/portfolio npm run migrate   # charge projets et rapports
+MONGO_URI=mongodb://localhost:27017/portfolio npm start
+
+# Site (port 5173)
+cd ../frontend
+npm ci
+VITE_API_URL=http://localhost:5000 npm run dev
+```
+
+Ou en une commande : `docker compose up --build` (site sur le port 5174, API sur le port 3001).
+
+## API
+
+Toutes les routes sont sous `/api`. Elles sont limitées à 300 requêtes par 15 minutes et par IP, avec des limites plus strictes sur les routes d'écriture.
+
+| Méthode | Route | Rôle |
+| --- | --- | --- |
+| GET | `/api/health` | État du serveur et de la base |
+| GET | `/api/projects`, `/api/projects/:id` | Projets (FR/EN, détails) |
+| GET | `/api/skills` | Compétences |
+| GET | `/api/posts`, `/api/posts/:id` | Rapports techniques (la liste n'inclut pas le contenu) |
+| POST | `/api/visite` | Ajoute une visite au compteur du jour (une par session), sans cookie ni IP stockée |
+| GET | `/api/stats` | Visites, agents, flags capturés, nombre de projets et de rapports |
+| GET | `/api/github` | Activité publique GitHub récente (cache de 30 minutes) |
+| GET | `/api/ctf/flags` | Liste et indices des flags (jamais les flags eux-mêmes) |
+| POST | `/api/ctf/submit` | `{ flag, pseudo }` → validation, 20 essais par 15 minutes |
+| GET | `/api/ctf/scoreboard` | Top 10 des agents |
+| POST | `/api/contact` | `{ name, email, message }` → message enregistré et envoyé par e-mail, 5 par heure |
+| GET | `/api/admin/messages` | Messages reçus (jeton administrateur requis) |
+| PATCH | `/api/admin/messages/:id/lu` | Marquer un message comme lu |
+
+### Variables d'environnement du backend
+
+| Variable | Obligatoire | Rôle |
+| --- | --- | --- |
+| `MONGO_URI` | oui | Chaîne de connexion MongoDB |
+| `PORT` | non | Port d'écoute (5000 par défaut) |
+| `ADMIN_TOKEN` | non | Jeton des routes `/api/admin` : 32 caractères minimum, sinon ces routes répondent 404 |
+| `EMAIL_USER`, `EMAIL_PASS` | non | Compte SMTP Gmail (mot de passe d'application) pour recevoir les messages ; sans eux, les messages sont seulement enregistrés |
+| `GITHUB_USER` | non | Compte dont on affiche l'activité (`ben97100` par défaut) |
+| `GITHUB_TOKEN` | non | Jeton en lecture seule, pour relever la limite de l'API GitHub |
+| `EXTRA_ORIGINS` | non | Origines CORS supplémentaires, séparées par des virgules |
+
+Côté frontend, une seule variable : `VITE_API_URL`.
+
+### Lire les messages reçus
+
+```bash
+# Générer le jeton une fois, puis le donner à Fly.io
+openssl rand -hex 32
+fly secrets set ADMIN_TOKEN=<jeton> -a backend-fragrant-waterfall-1031
+
+curl -H "Authorization: Bearer <jeton>" https://backend-fragrant-waterfall-1031.fly.dev/api/admin/messages
+```
+
+## Tests et qualité
 
 ```bash
 cd frontend
-npm install
-npm run dev
+npm run lint        # ESLint (React, hooks, accessibilité jsx-a11y)
+npm test            # Vitest + Testing Library
+npm run test:e2e    # Playwright sur le site construit, bureau et mobile, API coupée
+
+cd ../backend
+npm test            # node:test + supertest (MongoDB requis)
 ```
 
-### Backend (local)
+La CI (`.github/workflows/ci.yml`) lance à chaque pull request : lint, tests et build du frontend, tests e2e Playwright, tests de l'API contre un vrai MongoDB, détection de secrets (gitleaks, tout l'historique) et audit des dépendances. La branche `main` est protégée : fusion uniquement par pull request avec tous les contrôles au vert.
 
-Ouvrir un terminal pour le backend :
+## Sécurité
 
-```bash
-cd backend
-npm install
-npm start
-```
+- CSP stricte injectée au build (GitHub Pages ne permet pas d'en-têtes HTTP), protection contre le clickjacking, aucune ressource externe (polices hébergées sur le site).
+- API : helmet, CORS sur liste blanche, corps limités à 10 ko, validation des entrées, filtres Mongo assainis, limites de débit, erreurs 500 sans détails.
+- Image Docker Node 22 qui tourne sans droits root, avec contrôle de santé.
+- Les failles se signalent en privé : voir [SECURITY.md](SECURITY.md).
 
-Le backend écoute par défaut sur le port `5000`.
+## Déploiement
 
-Si vous utilisez MongoDB localement, exportez la variable d'environnement `MONGO_URI` (ex: `mongodb://localhost:27017/portfolio`).
+- **Frontend** : automatique à chaque fusion dans `main` (`frontend-deploy.yml`), après les tests.
+- **Backend** : `cd backend && fly deploy`, puis `npm run migrate` avec le `MONGO_URI` de production pour mettre à jour projets et rapports.
 
-## 📦 Build
+## Licence
 
-```bash
-npm run build
-```
-
-Le dossier `dist/` est prêt à être déployé sur Vercel/Netlify.
-
-## 📝 Configuration
-
-### EmailJS (pour le formulaire de contact)
-
-1. Crée un compte sur [emailjs.com](https://www.emailjs.com/)
-2. Modifie `src/componants/Contact/Contact.jsx` avec tes clés
-
-### Données personnelles
-
-Modifie les fichiers dans `src/data/` :
-- `contact.js` - Réseaux sociaux, email
-- `experiences.js` - Tes expériences
-- `projects.js` - Tes projets
-- `skills.js` - Tes compétences
-
-## 🔧 Variables d'environnement utiles
-
-- `MONGO_URI` : chaîne de connexion MongoDB (ex: `mongodb://localhost:27017/portfolio`)
-- `EMAIL_USER` et `EMAIL_PASS` : identifiants pour l'envoi d'emails (si utilisé)
-
-Crée un fichier `.env` dans le dossier `backend/` contenant au minimum `MONGO_URI`.
-
-## ✅ Tests
-
-Front-end (Vitest + RTL) :
-
-```bash
-cd frontend
-npx vitest run
-```
-
-Back-end (Jest + Supertest) :
-
-```bash
-cd backend
-npm test
-```
-
-> Note : dans le CI GitHub Actions, le workflow `backend-ci.yml` démarre un service MongoDB et utilise la variable `MONGO_URI: mongodb://localhost:27017/testdb`.
-
-## 🛠 Changements récents
-
-- Normalisation des catégories de projets pour corriger le filtrage.
-- Masquage de la section `Certifications` si elle est vide (message localisé).
-- Ajustements CSS pour `Projects`, `Skills`, et ajout de styles pour `Blog`.
-- Tests frontend rendus robustes contre les environnements sans `document`.
-- Fermeture propre de la connexion Mongoose dans les tests backend pour éviter que Jest ne bloque en CI.
-
----
-
-Si vous voulez que je pousse ces changements vers le remote (`git push`), dites-le moi.
+Tous droits réservés : voir [LICENSE](LICENSE). Le code est consultable, mais ni le contenu ni le design ne peuvent être réutilisés sans autorisation. Polices Anton et JetBrains Mono sous licence SIL OFL (`frontend/public/fonts/OFL.txt`).
