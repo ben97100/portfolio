@@ -186,15 +186,18 @@ export default function Avatar({ language }: { language: Langue }) {
     };
   }, [ferme]);
 
+  // Visible seulement hors de l'en-tête (y compris quand on y remonte) ; salut une seule fois.
   useEffect(() => {
-    if (ferme || salue.current) return undefined;
+    if (ferme) return undefined;
     const surDefilement = () => {
-      if (window.scrollY < window.innerHeight * 0.6) return;
-      salue.current = true;
-      setApparu(true);
-      setBulle(true);
-      window.removeEventListener('scroll', surDefilement);
+      const dehors = window.scrollY >= window.innerHeight * 0.6;
+      setApparu(dehors);
+      if (dehors && !salue.current) {
+        salue.current = true;
+        setBulle(true);
+      }
     };
+    surDefilement();
     window.addEventListener('scroll', surDefilement, { passive: true });
     return () => window.removeEventListener('scroll', surDefilement);
   }, [ferme]);
