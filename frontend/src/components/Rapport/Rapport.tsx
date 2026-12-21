@@ -262,6 +262,8 @@ export default function Rapport() {
 
   useEffect(() => {
     document.documentElement.lang = language === 'en' ? 'en' : 'fr';
+    // Titre de l'onglet dans la langue choisie (il restait en français en anglais).
+    document.title = language === 'en' ? 'Benoît Maillot | Developer & cybersecurity' : 'Benoît Maillot | Développeur & cybersécurité';
   }, [language]);
 
   useEffect(() => {
