@@ -157,6 +157,11 @@ export default function Terminal({ projets, rapports, language, onFlag }: Propri
     executerRef.current = executer;
   });
 
+  // Changement de langue : le message d'accueil suit, tant que la session n'a pas commencé.
+  useEffect(() => {
+    setLignes((l) => (l.length === 1 && l[0]?.type === 'sortie' ? [{ type: 'sortie', texte: m.accueil }] : l));
+  }, [m.accueil]);
+
   useEffect(() => {
     const zone = ecran.current;
     if (!zone || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;

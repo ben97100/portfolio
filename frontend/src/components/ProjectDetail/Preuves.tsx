@@ -2,8 +2,8 @@ import type { Capture, Langue, Mesures } from '../../types';
 import { assetUrl, captureReduite, srcsetCapture } from '../../utils/asset';
 
 const TEXTES = {
-  fr: { captures: 'Pièces à conviction', ouvrir: 'Ouvrir la capture en taille réelle', mesures: 'Mesures' },
-  en: { captures: 'Exhibits', ouvrir: 'Open the full-size capture', mesures: 'Measurements' },
+  fr: { captures: 'Pièces à conviction', ouvrir: 'Ouvrir la capture en taille réelle', mesures: 'Mesures', piece: 'Pièce' },
+  en: { captures: 'Exhibits', ouvrir: 'Open the full-size capture', mesures: 'Measurements', piece: 'Exhibit' },
 };
 
 /** Captures d'écran réelles du projet : chaque image s'ouvre en taille réelle dans un nouvel onglet. */
@@ -38,7 +38,7 @@ export function Captures({ captures, language }: { captures: Capture[]; language
             </a>
           )}
           <figcaption>
-            <span className="r-capture__num">PIÈCE {String(i + 1).padStart(2, '0')}</span> {c[language]}
+            <span className="r-capture__num">{t.piece.toUpperCase()} {String(i + 1).padStart(2, '0')}</span> {c[language]}
           </figcaption>
         </figure>
       ))}

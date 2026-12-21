@@ -11,6 +11,7 @@ const TEXTES = {
     exegolTexte: '20 flags capturés et documentés en write-ups : injection, cracking, reverse et fuzzing, jusqu’à root.',
     lire: 'Lire le bilan',
     certifs: 'Certifications',
+    tampon: ['Classé', 'premier'],
   },
   en: {
     titre: 'Distinctions',
@@ -21,6 +22,7 @@ const TEXTES = {
     exegolTexte: '20 flags captured and documented in write-ups: injection, cracking, reverse and fuzzing, all the way to root.',
     lire: 'Read the wrap-up',
     certifs: 'Certifications',
+    tampon: ['Ranked', 'first'],
   },
 };
 
@@ -48,7 +50,7 @@ export default function Distinctions({ language }: { language: Langue }) {
             <p>{t.exegolTexte}</p>
             <Link className="r-lien" to="/rapport/bilan-exegol" viewTransition>{t.lire} →</Link>
           </div>
-          <div className="r-medaille__tampon display" aria-hidden="true">Classé<small>premier</small></div>
+          <div className="r-medaille__tampon display" aria-hidden="true">{t.tampon[0]}<small>{t.tampon[1]}</small></div>
         </article>
         <div className="r-certifs">
           <h3>{t.certifs.toUpperCase()}</h3>
