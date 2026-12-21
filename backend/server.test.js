@@ -5,6 +5,9 @@ const { describe, it, after } = require('node:test');
 const assert = require('node:assert/strict');
 const request = require('supertest');
 const mongoose = require('mongoose');
+
+// Aucun appel payant pendant les tests : le défi de l'agent démarre toujours sans clé.
+delete process.env.ANTHROPIC_API_KEY;
 const app = require('./server');
 const Message = require('./models/Message');
 const Solve = require('./models/Solve');
@@ -160,6 +163,18 @@ describe('API', () => {
       const apres = await request(app).get('/api/stats');
       assert.equal(apres.body.visites, avant + 1);
       assert.ok(apres.body.projets > 0);
+    });
+
+    it('note la provenance d’une visite dans une liste fermée', async () => {
+      const Visit = require('./models/Visit');
+      const jour = new Date().toISOString().slice(0, 10);
+      const avant = (await Visit.findOne({ jour }).lean())?.sources || {};
+      await request(app).post('/api/visite').send({ source: 'linkedin' });
+      await request(app).post('/api/visite').send({ source: '<script>' });
+      const apres = (await Visit.findOne({ jour }).lean()).sources;
+      assert.equal(apres.linkedin, (avant.linkedin || 0) + 1);
+      assert.equal(apres.autre, (avant.autre || 0) + 1);
+      assert.equal(apres['<script>'], undefined);
     });
 
     it('relaie l’activité GitHub et la garde en cache', async () => {

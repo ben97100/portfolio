@@ -13,10 +13,13 @@ const CACHE_GITHUB_MS = 30 * 60 * 1000;
 let cacheGithub = { quand: 0, donnees: null };
 
 const aujourdhui = () => new Date().toISOString().slice(0, 10);
+const SOURCES = new Set(['direct', 'linkedin', 'github', 'google', 'epitech', 'autre']);
 
 router.post('/visite', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false }), async (req, res, next) => {
   try {
-    await Visit.updateOne({ jour: aujourdhui() }, { $inc: { total: 1 } }, { upsert: true });
+    // Liste fermée : toute autre valeur devient « autre », rien d'arbitraire n'est stocké.
+    const source = SOURCES.has(req.body?.source) ? req.body.source : 'autre';
+    await Visit.updateOne({ jour: aujourdhui() }, { $inc: { total: 1, [`sources.${source}`]: 1 } }, { upsert: true });
     res.status(204).end();
   } catch (err) {
     next(err);

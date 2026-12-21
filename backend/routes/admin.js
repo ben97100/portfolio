@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const Message = require('../models/Message');
+const Visit = require('../models/Visit');
 
 const router = express.Router();
 
@@ -19,6 +20,19 @@ router.use((req, res, next) => {
   const b = crypto.createHash('sha256').update(attendu).digest();
   if (!crypto.timingSafeEqual(a, b)) return res.status(401).json({ error: 'Unauthorized' });
   return next();
+});
+
+// Provenance des visites sur 30 jours (LinkedIn, GitHub, direct…), réservée à l'administrateur.
+router.get('/visites', async (req, res, next) => {
+  try {
+    const depuis = new Date(Date.now() - 29 * 86400000).toISOString().slice(0, 10);
+    const jours = await Visit.find({ jour: { $gte: depuis } }).sort({ jour: -1 }).lean();
+    const sources = {};
+    for (const j of jours) for (const [cle, n] of Object.entries(j.sources || {})) sources[cle] = (sources[cle] || 0) + n;
+    res.json({ total: jours.reduce((n, j) => n + j.total, 0), sources, jours: jours.map(({ jour, total }) => ({ jour, total })) });
+  } catch (err) {
+    next(err);
+  }
 });
 
 router.get('/messages', async (req, res, next) => {

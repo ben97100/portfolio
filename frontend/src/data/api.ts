@@ -32,6 +32,24 @@ export function attendreReveil(): Promise<boolean> {
   return reveil;
 }
 
+/** D'où vient le visiteur : seul le nom du site précédent compte, jamais l'adresse complète. */
+export function provenance(referent = document.referrer, adresse = window.location.search): string {
+  const utm = new URLSearchParams(adresse).get('utm_source')?.toLowerCase();
+  let hote = '';
+  try {
+    hote = referent ? new URL(referent).hostname : '';
+  } catch {
+    hote = '';
+  }
+  const indice = `${utm ?? ''} ${hote}`;
+  if (/linkedin|lnkd/.test(indice)) return 'linkedin';
+  if (/github/.test(indice) && !hote.endsWith('github.io')) return 'github';
+  if (/google|bing|duckduckgo|qwant|ecosia/.test(indice)) return 'google';
+  if (/epitech/.test(indice)) return 'epitech';
+  if (!utm && (!hote || hote === window.location.hostname)) return 'direct';
+  return 'autre';
+}
+
 /** Réveille le serveur Render dès l'arrivée sur le site, et compte la visite (une par session, anonyme). */
 export function signalerVisite(): void {
   void attendreReveil();
@@ -41,7 +59,7 @@ export function signalerVisite(): void {
   } catch {
     return;
   }
-  appeler('/api/visite', { method: 'POST' }).catch(() => {});
+  appeler('/api/visite', { method: 'POST', body: JSON.stringify({ source: provenance() }) }).catch(() => {});
 }
 
 /* ---------- Rapports techniques ---------- */
