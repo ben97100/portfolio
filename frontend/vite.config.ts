@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve, dirname } from 'path'
-import { copyFileSync, readFileSync, writeFileSync } from 'fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -88,11 +88,50 @@ ${items}
   }
 }
 
+type Traduit = { fr: { title: string; description?: string; summary?: string } }
+
+/**
+ * Une vraie page HTML par dossier et par rapport (dist/project/<id>.html…) : GitHub Pages
+ * les sert avec le code 200 au lieu de passer par 404.html, et chacune a son titre, sa
+ * description et son aperçu de partage. React prend ensuite le relais comme sur l'accueil.
+ */
+function pagesStatiques(): Plugin {
+  return {
+    name: 'pages-statiques',
+    apply: 'build',
+    closeBundle() {
+      const lire = (f: string) => JSON.parse(readFileSync(resolve(__dirname, '../backend/data', f), 'utf8')) as ({ id: string } & Traduit)[]
+      const modele = readFileSync(resolve(__dirname, 'dist/index.html'), 'utf8')
+      const pages = [
+        ...lire('projects.json').map((p) => ({ chemin: `project/${p.id}`, titre: p.fr.title, description: p.fr.description ?? '' })),
+        ...lire('posts.json').map((p) => ({ chemin: `rapport/${p.id}`, titre: p.fr.title, description: p.fr.summary ?? '' })),
+      ]
+      for (const page of pages) {
+        const titre = echapper(`${page.titre} | Benoît Maillot`)
+        const description = echapper(page.description)
+        const url = `${SITE}/${page.chemin}`
+        const html = modele
+          .replace(/<title>[^<]*<\/title>/, `<title>${titre}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*/, `$1${description}`)
+          .replace(/(<meta property="og:title" content=")[^"]*/, `$1${titre}`)
+          .replace(/(<meta property="og:description" content=")[^"]*/, `$1${description}`)
+          .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
+          .replace(/(<meta property="og:type" content=")[^"]*/, '$1article')
+          .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`)
+        // project/<id>.html : GitHub Pages la sert à l'adresse /project/<id>, sans redirection.
+        const fichier = resolve(__dirname, 'dist', `${page.chemin}.html`)
+        mkdirSync(dirname(fichier), { recursive: true })
+        writeFileSync(fichier, html)
+      }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, 'VITE_')
   return {
-    plugins: [react(), securite(process.env.VITE_API_URL || env.VITE_API_URL), fluxRss()],
+    plugins: [react(), securite(process.env.VITE_API_URL || env.VITE_API_URL), fluxRss(), pagesStatiques()],
     // '/' pour le dépôt Epitech, '/portfolio/' pour ben97100.github.io/portfolio (voir le workflow de déploiement).
     base: process.env.VITE_BASE || '/',
 
