@@ -1,61 +1,9 @@
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* Ajoutez ici vos styles personnalisés si besoin */
-::selection {
-  background-color: rgba(100, 255, 218, 0.2);
-  color: var(--cyan);
-}
-
-/* =========================================
-   GLOBAL STATES (Gérés par ton Settings.jsx)
-   ========================================= */
-
-/* Mode Clair (si activé) */
-body.light {
-  --bg-navy: #ffffff;
-  --bg-light-navy: #f5f5f5;
-  --text-main: #333333;
-  --text-dim: #666666;
-  --white: #000000;
-}
-
-/* Contraste Élevé */
-body.high-contrast {
-  background: #000 !important;
-  color: #fff !important;
-}
-
-body.high-contrast * {
-  border-color: #fff !important;
-  color: #fff !important;
-  background-color: #000 !important;
-}
-
-body.high-contrast a {
-  text-decoration: underline !important;
-}
-
-/* =========================================
-   ANIMATIONS GLOBALES
-   ========================================= */
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-.scroll-indicator { 
-  animation: bounce 2s infinite; 
-  display: inline-block;
-  color: var(--cyan);
-}
-
-/* Classe utilitaire pour les titres de section */
-.section-title {
-  font-size: clamp(26px, 5vw, 32px); /* Taille fluide selon l'écran */
-  color: var(--white);
-  margin-bottom: 2rem;
-  text-align: center;
+/* Base globale minimale : tout le design vit dans components/Rapport/Rapport.css. */
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: #efeadf; }
+::selection { background: #ff3b1f; color: #141414; }
+img { max-width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

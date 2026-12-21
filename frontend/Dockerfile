@@ -1,5 +1,5 @@
 # --- Étape 1: Build de l'application React ---
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 
 # Définir le répertoire de travail
 WORKDIR /app
