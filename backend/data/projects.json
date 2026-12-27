@@ -35,7 +35,7 @@
         "resultats": [
           "Score d'audit Lynis passé de 74 à 80/100 en traitant les recommandations par ordre d'impact",
           "Une base PostgreSQL corrompue par un arrêt brutal de la VM, diagnostiquée puis remise en service : depuis, j'applique les procédures d'arrêt à la lettre",
-          "Une méthode retenue : un POC minimal validé d'abord, le durcissement et le paramétrage ensuite"
+          "Une méthode retenue : un POC minimal proposé d'abord, le durcissement et le paramétrage ensuite"
         ]
       },
       "en": {
@@ -49,7 +49,7 @@
         "resultats": [
           "Lynis audit score raised from 74 to 80/100 by handling recommendations in order of impact",
           "A PostgreSQL database corrupted by a hard VM shutdown, diagnosed and brought back: since then I follow shutdown procedures to the letter",
-          "A method I kept: validate a minimal POC first, then harden and tune"
+          "A method I kept: propose a minimal POC first, then harden and tune"
         ]
       }
     },
@@ -197,7 +197,7 @@
         "realisations": [
           "Partie 1 (suppression) : décodage de 200 images marquées, puis attaques simples (JPEG, redimensionnement, flou, bruit, recadrage) et avancées",
           "Comparaison avec le modèle de suppression officiel d'Adobe, et courbe effacement / qualité d'image",
-          "Partie 2 (falsification) : analyse du sceau du ministère et écriture d'un sealer en Python pur, testé en direct à la soutenance"
+          "Partie 2 (falsification) : analyse du sceau du ministère et écriture d'un sealer en Python pur (en cours)"
         ],
         "resultats": [
           "Sur les 200 images, le watermark résiste au flou (96 %), à une légère rotation (96 %) et à une compression JPEG modérée (84 % en qualité 50)",
@@ -211,7 +211,7 @@
         "realisations": [
           "Part 1 (removal): decoding 200 watermarked images, then simple attacks (JPEG, resize, blur, noise, crop) and advanced ones",
           "Comparison with Adobe's official removal model, and an erasure / image quality curve",
-          "Part 2 (spoofing): analysis of the ministry seal and a pure-Python sealer, tested live during the defence"
+          "Part 2 (spoofing): analysis of the ministry seal and a pure-Python sealer (in progress)"
         ],
         "resultats": [
           "Over the 200 images, the watermark survives blur (96%), a slight rotation (96%) and moderate JPEG compression (84% at quality 50)",
