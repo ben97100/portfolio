@@ -13,6 +13,10 @@ RUN npm ci
 # Copier tout le code source du frontend
 COPY . .
 
+# Données partagées avec l'API, importées par ../../../backend/data depuis /app/src/data.
+# Contexte nommé fourni par docker-compose (ou --build-context backend-data=backend/data).
+COPY --from=backend-data . /backend/data
+
 # Construire l'application pour la production
 # La variable VITE_API_URL sera passée au moment du build par docker-compose
 ARG VITE_API_URL
@@ -25,8 +29,8 @@ FROM nginx:stable-alpine
 # Copier les fichiers statiques construits depuis l'étape de build
 COPY --from=build /app/dist /usr/share/nginx/html
 
-# Copier une configuration Nginx personnalisée si nécessaire (optionnel)
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Routes React : un lien direct ou un rechargement ne doit pas renvoyer un 404 Nginx
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Exposer le port 80
 EXPOSE 80

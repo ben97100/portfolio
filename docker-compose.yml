@@ -6,9 +6,10 @@ services:
       dockerfile: Dockerfile
     container_name: portfolio-backend
     restart: unless-stopped
-    # Utilise les variables du fichier .env du backend
+    # Utilise les variables du fichier .env du backend s'il existe (toutes sont facultatives ici)
     env_file:
-      - ./backend/.env
+      - path: ./backend/.env
+        required: false
     environment:
       # Remplace le MONGO_URI pour utiliser le service 'mongo' de Docker
       # au lieu d'une adresse externe.
@@ -26,11 +27,14 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      # Le site embarque backend/data/*.json (copie de secours, RSS, pages statiques),
+      # hors du contexte ./frontend : on le fournit comme contexte nommé.
+      additional_contexts:
+        backend-data: ./backend/data
       args:
-        # Passe l'URL de l'API au moment du build.
-        # 'backend' est le nom du service défini ci-dessus.
-        # Docker gère la résolution de nom.
-        VITE_API_URL: http://backend:5000
+        # URL de l'API vue par le navigateur, donc depuis la machine hôte :
+        # le nom de service 'backend' n'est résolu que dans le réseau Docker.
+        VITE_API_URL: http://localhost:3001
     container_name: portfolio-frontend
     restart: unless-stopped
     ports:
