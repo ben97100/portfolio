@@ -116,6 +116,8 @@ test('replay : les vraies alertes Wazuh défilent et les critiques sont comptée
 test('palette Ctrl+K : chercher un dossier et l’ouvrir au clavier', async ({ page, isMobile }) => {
   test.skip(isMobile, 'raccourci clavier réservé au bureau');
   await page.goto('/');
+  // Le raccourci n'existe qu'une fois React monté : on attend le contenu avant d'appuyer.
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.keyboard.press('Control+k');
   await page.getByRole('combobox').fill('sentinel');
   await page.keyboard.press('Enter');
@@ -170,7 +172,7 @@ test('chaque dossier a sa vraie page HTML (code 200, titre et adresse canonique 
     expect(reponse.status(), chemin).toBe(200);
     const html = await reponse.text();
     expect(html).toMatch(/<title>[^<]+\| Benoît Maillot<\/title>/);
-    expect(html).toContain(`rel="canonical" href="https://ben97100.github.io/portfolio${chemin}"`);
+    expect(html).toContain(`rel="canonical" href="https://portfolio-ben97100.pages.dev${chemin}"`);
   }
 });
 

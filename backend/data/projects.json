@@ -619,7 +619,7 @@
       "title": "Portfolio",
       "description": "This website: bilingual React/Vite frontend, Express + MongoDB API, containerised with Docker and deployed through CI/CD (GitHub Actions)."
     },
-    "link": "https://ben97100.github.io/portfolio/",
+    "link": "https://portfolio-ben97100.pages.dev/",
     "github": "https://github.com/ben97100/portfolio",
     "kind": "web",
     "team": 1

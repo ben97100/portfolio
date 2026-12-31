@@ -48,7 +48,7 @@ function securite(apiUrl?: string): Plugin {
   }
 }
 
-const SITE = 'https://ben97100.github.io/portfolio'
+const SITE = 'https://portfolio-ben97100.pages.dev'
 
 const echapper = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
