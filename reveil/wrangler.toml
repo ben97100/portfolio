@@ -1,0 +1,20 @@
+# Worker planifié qui garde l'API Render éveillée (déployé par .github/workflows/deploy-reveil.yml).
+name = "portfolio-reveil-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Aucune URL publique : le Worker n'est déclenché que par son cron.
+workers_dev = false
+preview_urls = false
+
+[vars]
+URL_SANTE = "https://portfolio-api-ben97100.onrender.com/api/health"
+
+# L'offre gratuite de Render endort le service après ~15 min sans requête. Un appel toutes les
+# 10 minutes, de 4 h à 20 h UTC (8 h → minuit à La Réunion), consomme environ 500 h par mois,
+# sous le quota gratuit de 750 h.
+[triggers]
+crons = ["*/10 4-19 * * *"]
+
+[observability]
+enabled = true
