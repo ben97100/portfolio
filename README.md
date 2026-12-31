@@ -2,7 +2,8 @@
 
 Portfolio d'un étudiant Epitech (Bachelor, La Réunion) orienté cybersécurité et développement, présenté comme un rapport d'intrusion : dossiers de projets, rapports techniques, console interactive et mini-CTF.
 
-- Site : <https://ben97100.github.io/portfolio>
+- Site : <https://portfolio-ben97100.pages.dev> (Cloudflare Pages)
+- Miroir : <https://ben97100.github.io/portfolio> (GitHub Pages), pour les anciens liens ; ses balises canoniques pointent vers Cloudflare
 - API : <https://portfolio-api-ben97100.onrender.com> (Render, offre gratuite)
 
 [![CI](https://github.com/ben97100/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ben97100/portfolio/actions/workflows/ci.yml)
@@ -34,7 +35,7 @@ Quatre flags sont cachés sur le site. Choisis un nom d'agent dans la console (`
 ## Architecture
 
 ```text
-frontend/   React 19 + TypeScript strict + Vite 8, react-router 7 — publié sur GitHub Pages
+frontend/   React 19 + TypeScript strict + Vite 8, react-router 7 — publié sur Cloudflare Pages (miroir sur GitHub Pages)
 backend/    Express 5 + Mongoose 9 (MongoDB) — conteneur Docker sur Render, base MongoDB Atlas
 docs/       maquette du design
 ```
@@ -130,7 +131,7 @@ La CI (`.github/workflows/ci.yml`) lance à chaque pull request : lint, tests et
 
 ## Sécurité
 
-- CSP stricte injectée au build (GitHub Pages ne permet pas d'en-têtes HTTP), protection contre le clickjacking, aucune ressource externe (polices hébergées sur le site).
+- CSP stricte, en en-tête HTTP sur Cloudflare Pages (`frontend/cloudflare/_headers`) et en `<meta>` injectée au build pour le miroir GitHub Pages, protection contre le clickjacking, aucune ressource externe (polices hébergées sur le site).
 - API : helmet, CORS sur liste blanche, corps limités à 10 ko, validation des entrées, filtres Mongo assainis, limites de débit, erreurs 500 sans détails.
 - Image Docker Node 22 qui tourne sans droits root, avec contrôle de santé.
 - Le défi de l'agent : le mot de passe est tiré au hasard au démarrage et ne quitte jamais le serveur ; une seule question par appel, sans historique ; plafond quotidien global.
@@ -138,10 +139,10 @@ La CI (`.github/workflows/ci.yml`) lance à chaque pull request : lint, tests et
 
 ## Déploiement
 
-- **Frontend** : automatique à chaque fusion dans `main` (`frontend-deploy.yml`), après les tests.
+- **Frontend** : automatique à chaque fusion dans `main` qui touche `frontend/` ou `backend/data/`, sur Cloudflare Pages (`deploy-cloudflare.yml`, adresse principale) et sur GitHub Pages (`frontend-deploy.yml`, miroir, après les tests unitaires).
 - **Base de données** : cluster gratuit MongoDB Atlas. Créer un utilisateur dédié, autoriser l'accès réseau `0.0.0.0/0` (Render gratuit n'a pas d'IP fixe), copier la chaîne `mongodb+srv://…`.
 - **Backend** : Render > New > Blueprint > ce dépôt. `render.yaml` crée le service Docker gratuit ; saisir les secrets (`MONGO_URI`, `ADMIN_TOKEN`, etc.) quand Render les demande. Chaque fusion dans `main` redéploie l'API.
-- **Cloudflare Pages (prêt, inactif)** : `frontend/cloudflare/_headers` pose de vrais en-têtes HTTP (CSP avec `frame-ancestors`, HSTS, COOP…), ce que GitHub Pages ne permet pas. Pour l'activer : créer le projet `portfolio-ben97100`, ajouter les secrets `CLOUDFLARE_API_TOKEN` (droit Pages:Edit seul) et `CLOUDFLARE_ACCOUNT_ID`, la variable de dépôt `CLOUDFLARE_PAGES=true`, et l'origine Cloudflare dans `EXTRA_ORIGINS` sur Render.
+- **Cloudflare Pages** : `frontend/cloudflare/_headers` pose de vrais en-têtes HTTP (CSP avec `frame-ancestors`, HSTS, COOP…), ce que GitHub Pages ne permet pas. Configuration du dépôt : secrets `CLOUDFLARE_API_TOKEN` (droit Pages:Edit seul) et `CLOUDFLARE_ACCOUNT_ID`, variable `CLOUDFLARE_PAGES=true`. Le projet `portfolio-ben97100` est créé au premier déploiement. Sur Render, `EXTRA_ORIGINS` doit contenir `https://portfolio-ben97100.pages.dev`, sans slash final ni espace.
 - **Données** : une fois, puis à chaque changement de `backend/data/` : `cd backend && MONGO_URI='<chaîne Atlas>' npm run migrate`.
 
 ## Licence

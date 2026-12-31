@@ -99,7 +99,7 @@ export default function ProjectDetail() {
             <p className="r-impression">
               {t.impression}
               <br />
-              benoit.maillot@epitech.eu · https://ben97100.github.io/portfolio/project/{project.id}
+              benoit.maillot@epitech.eu · https://portfolio-ben97100.pages.dev/project/{project.id}
             </p>
             <p className="r-kicker" style={{ marginBottom: 24 }}>{t.dossier} · {project.id}</p>
             <h1 className="display" style={{ fontSize: 'clamp(56px, 9vw, 120px)', lineHeight: 1.02, margin: 0 }}>{texte.title}</h1>
